@@ -1,0 +1,590 @@
+{
+ "format": "dziennik-zadan",
+ "version": 3,
+ "app": "0n0 WorkLog",
+ "appVersion": "0.6.2",
+ "savedAt": "2026-11-29T15:00:00.000Z",
+ "tasks": [
+  {
+   "id": "Tdemo0038",
+   "title": "Migracja bazy raportowej do PostgreSQL 16",
+   "ticket": "OPS-412",
+   "tags": [
+    "db",
+    "migration"
+   ],
+   "description": "Zrzut, odtworzenie i weryfikacja bazy **raportowej** na nowym klastrze.\n\n- [x] zrzut schematu\n- [x] odtworzenie na `pg16-rep-01`\n- [ ] porównanie liczby wierszy\n- [ ] przełączenie connection stringa",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-29 09:05:00",
+   "modified": "",
+   "links": [],
+   "cards": [
+    "Kdemo0012"
+   ],
+   "events": [
+    {
+     "id": "Edemo0041",
+     "time": "2026-11-29 09:05:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0042",
+     "time": "2026-11-29 09:50:00",
+     "type": "note",
+     "text": "Zrzut schematu gotowy (`pg_dump -s`), 412 tabel. Odtwarzanie na nowym klastrze w toku.",
+     "images": [
+      "Idemo0001"
+     ]
+    },
+    {
+     "id": "Edemo0043",
+     "time": "2026-11-29 10:30:00",
+     "type": "pause",
+     "text": "Automatyczna pauza – przejście do: Incydent: timeouty API po wydaniu 2.14",
+     "images": []
+    },
+    {
+     "id": "Edemo0044",
+     "time": "2026-11-29 11:40:00",
+     "type": "resume",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0045",
+     "time": "2026-11-29 12:15:00",
+     "type": "pause",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0046",
+     "time": "2026-11-29 14:20:00",
+     "type": "resume",
+     "text": "Powrót po incydencie. Odtwarzanie trwało **38 min** – porównuję liczby wierszy:\n\n| tabela | stara | nowa |\n|---|---|---|\n| orders | 1 204 331 | 1 204 331 |\n| events | 88 120 004 | *liczenie…* |",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0039",
+   "title": "Incydent: timeouty API po wydaniu 2.14",
+   "ticket": "INC-2291",
+   "tags": [
+    "incident",
+    "api"
+   ],
+   "description": "p95 opóźnienia `/api/orders` wzrósł ze 180 ms do 4 s.",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-29 10:30:00",
+   "modified": "",
+   "links": [
+    {
+     "type": "consequence",
+     "id": "Tdemo0031",
+     "title": "Wdrożenie wydania 2.14 na produkcję"
+    }
+   ],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0047",
+     "time": "2026-11-29 10:30:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0048",
+     "time": "2026-11-29 10:55:00",
+     "type": "note",
+     "text": "Przyczyna: nowe wydanie otwiera połączenie z bazą na każde żądanie – ignoruje rozmiar puli. Zob. [procedura](https://example.com/runbook/api-timeouts).",
+     "images": []
+    },
+    {
+     "id": "Edemo0049",
+     "time": "2026-11-29 11:35:00",
+     "type": "done",
+     "text": "Hotfix 2.14.1 wdrożony, opóźnienia wróciły do normy. Post-mortem w poniedziałek.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0040",
+   "title": "Code review: moduł płatności PR #88",
+   "ticket": "PR-88",
+   "tags": [
+    "review"
+   ],
+   "description": "Nacisk na obsługę błędów i ponowienia.",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-29 13:00:00",
+   "modified": "",
+   "links": [],
+   "cards": [
+    "Kdemo0019"
+   ],
+   "events": [
+    {
+     "id": "Edemo0050",
+     "time": "2026-11-29 13:00:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0051",
+     "time": "2026-11-29 14:20:00",
+     "type": "pause",
+     "text": "> Ponowienia bez backoffu mogą zalać dostawcę.\n\nZostawiłem 6 komentarzy, czekam na poprawki.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0037",
+   "title": "Cotygodniowe spotkanie zespołu",
+   "ticket": "",
+   "tags": [
+    "meeting"
+   ],
+   "description": "",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-29 08:30:00",
+   "modified": "",
+   "links": [],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0035",
+     "time": "2026-11-29 08:30:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0036",
+     "time": "2026-11-29 09:00:00",
+     "type": "done",
+     "text": "Ustalone: okno migracji **wt 22:00–24:00**, zamrożenie zmian w piątek.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0031",
+   "title": "Wdrożenie wydania 2.14 na produkcję",
+   "ticket": "REL-214",
+   "tags": [
+    "release",
+    "deploy"
+   ],
+   "description": "Zmiany: przygotowanie SSO, nowy eksport zamówień, aktualizacje zależności.",
+   "changeDate": "2026-11-27 14:00",
+   "status": "",
+   "created": "2026-11-27 13:30:00",
+   "modified": "",
+   "links": [],
+   "cards": [
+    "Kdemo0013"
+   ],
+   "events": [
+    {
+     "id": "Edemo0029",
+     "time": "2026-11-27 13:30:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0030",
+     "time": "2026-11-27 16:20:00",
+     "type": "done",
+     "text": "Wdrożone na 4 węzły, testy dymne zielone.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0034",
+   "title": "Wycofanie zmiany TTL cache Redis",
+   "ticket": "CHG-1187",
+   "tags": [
+    "redis",
+    "rollback"
+   ],
+   "description": "Krótszy TTL powodował lawinę zapytań w wieczornym szczycie.",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-27 09:10:00",
+   "modified": "",
+   "links": [
+    {
+     "type": "rollback",
+     "id": "Tdemo0025",
+     "title": "Zmiana ustawień TTL cache Redis"
+    }
+   ],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0032",
+     "time": "2026-11-27 09:10:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0033",
+     "time": "2026-11-27 09:55:00",
+     "type": "done",
+     "text": "TTL przywrócony do 600 s, trafienia w cache znów 94 %.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0025",
+   "title": "Zmiana ustawień TTL cache Redis",
+   "ticket": "CHG-1187",
+   "tags": [
+    "redis",
+    "cache"
+   ],
+   "description": "Skrócenie TTL danych produktów z 600 s do 60 s.",
+   "changeDate": "2026-11-26 20:00",
+   "status": "",
+   "created": "2026-11-26 13:10:00",
+   "modified": "",
+   "links": [],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0023",
+     "time": "2026-11-26 13:10:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0024",
+     "time": "2026-11-26 14:05:00",
+     "type": "done",
+     "text": "",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0028",
+   "title": "Raport pojemności za Q4",
+   "ticket": "",
+   "tags": [
+    "report"
+   ],
+   "description": "Wzrost CPU, dysków i baz w ostatnim kwartale + prognoza.",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-26 14:30:00",
+   "modified": "",
+   "links": [],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0026",
+     "time": "2026-11-26 14:30:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0027",
+     "time": "2026-11-26 16:45:00",
+     "type": "pause",
+     "text": "Wykresy dysków gotowe, brakuje prognozy CPU.",
+     "images": []
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "Kdemo0012",
+   "title": "Migracja do PostgreSQL 16",
+   "description": "Przeniesienie wszystkich baz raportowych na nowy klaster PostgreSQL 16.",
+   "col": 2,
+   "stage": "W trakcie",
+   "due": "2026-12-08",
+   "created": "2026-11-16 09:00:00",
+   "modified": "2026-11-16 09:00:00",
+   "order": 0,
+   "notes": [
+    {
+     "id": "Ndemo0010",
+     "time": "2026-11-16 09:00:00",
+     "text": "Utworzono w stanie: Backlog",
+     "sys": true
+    },
+    {
+     "id": "Ndemo0011",
+     "time": "2026-11-26 16:00:00",
+     "text": "Plan migracji uzgodniony z zespołem raportowym – okno **wtorek 22:00**."
+    }
+   ],
+   "files": [
+    "Idemo0001"
+   ],
+   "links": [
+    {
+     "id": "Ldemo0002",
+     "url": "https://www.postgresql.org/docs/16/upgrading.html",
+     "title": "PostgreSQL 16 – upgrading"
+    }
+   ],
+   "blockers": [
+    {
+     "id": "Bdemo0008",
+     "text": "Czekamy na regułę firewalla od zespołu sieci",
+     "opened": "2026-11-27 11:20:00",
+     "resolved": "",
+     "resolution": "",
+     "where": "W realizacji · W trakcie"
+    },
+    {
+     "id": "Bdemo0009",
+     "text": "Brak rozszerzenia `pg_partman` na nowym klastrze",
+     "opened": "2026-11-24 15:10:00",
+     "resolved": "2026-11-25 12:40:00",
+     "resolution": "Rozszerzenie doinstalowane przez zespół DBA.",
+     "where": "Do zrobienia · Gotowe do startu"
+    }
+   ],
+   "checklist": [
+    {
+     "id": "Cdemo0003",
+     "text": "Spis baz i właścicieli",
+     "done": true,
+     "doneAt": "2026-11-20 10:00:00"
+    },
+    {
+     "id": "Cdemo0004",
+     "text": "Testowe odtworzenie na nowym klastrze",
+     "done": true,
+     "doneAt": "2026-11-21 10:00:00"
+    },
+    {
+     "id": "Cdemo0005",
+     "text": "Porównanie wydajności (20 najcięższych zapytań)",
+     "done": false,
+     "doneAt": ""
+    },
+    {
+     "id": "Cdemo0006",
+     "text": "Akceptacja okna migracji",
+     "done": false,
+     "doneAt": ""
+    },
+    {
+     "id": "Cdemo0007",
+     "text": "Przełączenie connection stringów + monitoring",
+     "done": false,
+     "doneAt": ""
+    }
+   ],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0013",
+   "title": "Wydanie 2.14",
+   "description": "Wydanie kwartalne.",
+   "col": 4,
+   "stage": "Wdrożone",
+   "due": "",
+   "created": "2026-11-10 10:00:00",
+   "modified": "2026-11-10 10:00:00",
+   "order": 0,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0014",
+   "title": "Nowe dashboardy monitoringu",
+   "description": "Jeden dashboard na usługę: opóźnienia, błędy, nasycenie.",
+   "col": 0,
+   "stage": "Do analizy",
+   "due": "",
+   "created": "2026-11-18 10:00:00",
+   "modified": "2026-11-18 10:00:00",
+   "order": 0,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0015",
+   "title": "Logowanie SSO do narzędzi wewnętrznych",
+   "description": "Zastąpienie kont lokalnych firmowym SSO.",
+   "col": 1,
+   "stage": "Zaplanowane",
+   "due": "2026-12-15",
+   "created": "2026-11-12 10:00:00",
+   "modified": "2026-11-12 10:00:00",
+   "order": 0,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0019",
+   "title": "Refaktoryzacja modułu płatności",
+   "description": "Rozdzielenie adapterów dostawców, ponowienia z backoffem.",
+   "col": 3,
+   "stage": "Testy",
+   "due": "",
+   "created": "2026-11-19 10:00:00",
+   "modified": "2026-11-19 10:00:00",
+   "order": 0,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [
+    {
+     "id": "Cdemo0016",
+     "text": "Adaptery rozdzielone na dostawców",
+     "done": true,
+     "doneAt": "2026-11-20 10:00:00"
+    },
+    {
+     "id": "Cdemo0017",
+     "text": "Ponowienia z wykładniczym backoffem",
+     "done": true,
+     "doneAt": "2026-11-21 10:00:00"
+    },
+    {
+     "id": "Cdemo0018",
+     "text": "Testy kontraktowe",
+     "done": false,
+     "doneAt": ""
+    }
+   ],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0021",
+   "title": "Polityka retencji logów",
+   "description": "Okres przechowywania logów aplikacyjnych i audytowych.",
+   "col": 1,
+   "stage": "Zablokowane",
+   "due": "",
+   "created": "2026-11-14 10:00:00",
+   "modified": "2026-11-14 10:00:00",
+   "order": 1,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [
+    {
+     "id": "Bdemo0020",
+     "text": "Czekamy na decyzję działu prawnego w sprawie logów audytowych",
+     "opened": "2026-11-20 09:30:00",
+     "resolved": "",
+     "resolution": "",
+     "where": "Do zrobienia · Zablokowane"
+    }
+   ],
+   "checklist": [],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0022",
+   "title": "Aktualizacja runnerów CI",
+   "description": "Przeniesienie runnerów na nowy obraz z Node 22.",
+   "col": 0,
+   "stage": "Nowe",
+   "due": "",
+   "created": "2026-11-25 10:00:00",
+   "modified": "2026-11-25 10:00:00",
+   "order": 1,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [],
+   "archived": false
+  }
+ ],
+ "board": {
+  "cols": [
+   {
+    "name": "Backlog",
+    "stages": [
+     "Nowe",
+     "Do analizy",
+     "Zaakceptowane"
+    ]
+   },
+   {
+    "name": "Do zrobienia",
+    "stages": [
+     "Zaplanowane",
+     "Gotowe do startu",
+     "Zablokowane"
+    ]
+   },
+   {
+    "name": "W realizacji",
+    "stages": [
+     "W trakcie",
+     "Czeka na odpowiedź",
+     "Zablokowane"
+    ]
+   },
+   {
+    "name": "Weryfikacja",
+    "stages": [
+     "Testy",
+     "Czeka na akceptację",
+     "Do poprawy"
+    ]
+   },
+   {
+    "name": "Zakończone",
+    "stages": [
+     "Wdrożone",
+     "Zamknięte",
+     "Anulowane"
+    ]
+   }
+  ]
+ },
+ "images": [
+  {
+   "id": "Idemo0001",
+   "path": "pliki/2026-11/Idemo0001.md",
+   "name": "plan-migracji.md",
+   "type": "text/markdown",
+   "size": 92,
+   "kind": "file",
+   "created": "2026-11-29 09:50:00",
+   "data": "data:text/markdown;base64,IyBQbGFuIG1pZ3JhY2ppCgoxLiBaYW1yb8W8ZW5pZSB6YXBpc8OzdwoyLiBLb8WEY293eSB6cnp1dAozLiBPZHR3b3J6ZW5pZQo0LiBQcnplxYLEhWN6ZW5pZQo="
+  }
+ ]
+}

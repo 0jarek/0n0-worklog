@@ -1,0 +1,61 @@
+# Historia zmian – 0n0 WorkLog
+
+Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
+(dane ze starszych wersji są przenoszone automatycznie).
+
+## 0.6.2 – 2026-11-29
+- Przygotowanie do publikacji na GitHubie: README (EN/PL) ze zrzutami ekranu, licencja MIT,
+  przykładowe dane `demo/demo-en.json` i `demo/demo-pl.json`, `index.html` dla GitHub Pages.
+- Raport dnia: nazwa miesiąca w nagłówku małą literą („Niedziela, 29 listopada 2026”).
+
+## 0.6.1 – 2026-11-29
+- Hasło przeniesione pod logo `0n0/worklog_` – krótsze („zero instalacji · serwera · chmury”), dopasowane
+  automatycznie do szerokości logo w każdym motywie i języku; pasek górny nie zmienia wysokości.
+
+## 0.6.0 – 2026-11-29
+- **Motywy kolorystyczne** (Ustawienia, podgląd na żywo): Domyślny (wg systemu), Domyślny jasny, Domyślny ciemny,
+  Terminal, root#, Synthwave, Blue Console, Amber, Arctic, Sepia. Motywy terminalowe mają czcionkę konsoli,
+  poświatę i delikatne linie ekranu CRT. Kolory zdefiniowane zmiennymi CSS – nowy motyw to jeden blok.
+
+## 0.5.1 – 2026-11-29
+- Nowa nazwa: **0n0 WorkLog** (od domeny 0n0.pl), plik `0n0-worklog.html`, logo `0n0/worklog_`.
+  Dane z poprzednich wersji przechodzą automatycznie.
+
+## 0.5.0 – 2026-11-29
+- **Markdown** w notatkach na osi czasu, opisach zadań i kart, notatkach kart, blokerach, liście oczekiwań
+  i raporcie dnia: pogrubienie, kursywa, przekreślenie, kod i bloki kodu, nagłówki, listy (zagnieżdżone,
+  numerowane, listy zadań `- [ ]`), cytaty, linki `[tekst](adres)`, linie poziome, proste tabele.
+- Pasek formatowania nad polami tekstowymi oraz skróty Ctrl+B / Ctrl+I / Ctrl+K.
+- Opisy zadań i kart wyświetlane sformatowane – kliknięcie przełącza w edycję.
+- Wyniki wyszukiwania podświetlane także w sformatowanym tekście.
+- Własny renderer bez zewnętrznych bibliotek (działa offline); HTML wpisany w treść nigdy nie jest wykonywany.
+
+## 0.4.0 – 2026-11-29
+- Nowa nazwa: **WorkLog Zero** (zero instalacji · zero serwera · zero chmury), plik `WorkLogZero.html`.
+- **Wersje językowe**: polski, angielski, niemiecki. Wszystkie teksty w osobnych plikach `lang/*.js`.
+  Język wybierany automatycznie wg przeglądarki albo ręcznie w Ustawieniach.
+- **Tryby przechowywania** wybierane przy pierwszym uruchomieniu (i w Ustawieniach):
+  tylko przeglądarka / hybrydowo (zapis do folderu przyciskiem) / folder (autozapis każdej zmiany,
+  wykrywanie nowszej wersji w folderze i konfliktów między komputerami).
+- Przycisk „Wybierz folder…” przy pierwszym zapisie – można wskazać nowy albo istniejący folder z dziennikiem.
+- Kanban: **blokery i wyzwania** (data pojawienia się i rozwiązania – edytowalne, czas trwania,
+  etap, na którym wystąpił, opis rozwiązania, historia na karcie), filtr „tylko z blokerami”.
+- Kanban: **lista oczekiwań / kluczowych punktów** z odhaczaniem i paskiem postępu.
+- W zadaniu: liczba otwartych blokerów przy powiązanej karcie.
+- Przypomnienie o kopii zapasowej w trybie „tylko przeglądarka”.
+
+## 0.3.0 – 2026-11-29
+- Tablica **Kanban** (5 stanów, etapy w każdym stanie, przeciąganie kart, archiwum).
+- Karty: opis, termin, notatki z historią zmian, linki, pliki, powiązane zadania z dziennika z podglądem.
+- Powiązanie zadań z kartami w obie strony; zmiana etapu karty z poziomu zadania.
+- Do notatek można dołączać **dowolne pliki**, nie tylko obrazy; adresy w treści stają się linkami.
+
+## 0.2.0 – 2026-11-29
+- Aplikacja jako jeden plik HTML (bez PowerShella i bez serwera), dane w przeglądarce + zapis do folderu.
+- Zadania: start / pauza / wznowienie / zakończenie z godzinami, kilka zadań naraz (autopauza),
+  powiązania (kontynuacja, skutek, poprawka, wycofanie), łańcuch zadań, data zmiany, nr zgłoszenia.
+- Notatki ze zrzutami (Ctrl+V, plik, zrzut ekranu z kadrowaniem), edycja zdarzeń, „inna godzina zdarzenia”.
+- Raport dnia z osią czasu i kopiowaniem jako tekst; wyszukiwarka bez polskich znaków.
+
+## 0.1.0 – 2026-11-29
+- Pierwsza wersja: dziennik działań w PowerShell (WinForms) + przeglądarka HTML (folder `v1/`).

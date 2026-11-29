@@ -1,0 +1,590 @@
+{
+ "format": "dziennik-zadan",
+ "version": 3,
+ "app": "0n0 WorkLog",
+ "appVersion": "0.6.2",
+ "savedAt": "2026-11-29T15:00:00.000Z",
+ "tasks": [
+  {
+   "id": "Tdemo0038",
+   "title": "Migrate reporting DB to PostgreSQL 16",
+   "ticket": "OPS-412",
+   "tags": [
+    "db",
+    "migration"
+   ],
+   "description": "Dump, restore and verify the **reporting** database on the new cluster.\n\n- [x] dump schema\n- [x] restore on `pg16-rep-01`\n- [ ] compare row counts\n- [ ] switch the connection string",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-29 09:05:00",
+   "modified": "",
+   "links": [],
+   "cards": [
+    "Kdemo0012"
+   ],
+   "events": [
+    {
+     "id": "Edemo0041",
+     "time": "2026-11-29 09:05:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0042",
+     "time": "2026-11-29 09:50:00",
+     "type": "note",
+     "text": "Schema dump done (`pg_dump -s`), 412 tables. Restore started on the new cluster.",
+     "images": [
+      "Idemo0001"
+     ]
+    },
+    {
+     "id": "Edemo0043",
+     "time": "2026-11-29 10:30:00",
+     "type": "pause",
+     "text": "Auto-pause – switched to: Incident: API timeouts after release 2.14",
+     "images": []
+    },
+    {
+     "id": "Edemo0044",
+     "time": "2026-11-29 11:40:00",
+     "type": "resume",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0045",
+     "time": "2026-11-29 12:15:00",
+     "type": "pause",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0046",
+     "time": "2026-11-29 14:20:00",
+     "type": "resume",
+     "text": "Back after the incident. Restore finished in **38 min** – now comparing row counts:\n\n| table | old | new |\n|---|---|---|\n| orders | 1 204 331 | 1 204 331 |\n| events | 88 120 004 | *counting…* |",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0039",
+   "title": "Incident: API timeouts after release 2.14",
+   "ticket": "INC-2291",
+   "tags": [
+    "incident",
+    "api"
+   ],
+   "description": "p95 latency of `/api/orders` jumped from 180 ms to 4 s.",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-29 10:30:00",
+   "modified": "",
+   "links": [
+    {
+     "type": "consequence",
+     "id": "Tdemo0031",
+     "title": "Deploy release 2.14 to production"
+    }
+   ],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0047",
+     "time": "2026-11-29 10:30:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0048",
+     "time": "2026-11-29 10:55:00",
+     "type": "note",
+     "text": "Cause found: the new release opens a DB connection per request – pool size was ignored. See [runbook](https://example.com/runbook/api-timeouts).",
+     "images": []
+    },
+    {
+     "id": "Edemo0049",
+     "time": "2026-11-29 11:35:00",
+     "type": "done",
+     "text": "Hotfix 2.14.1 deployed, latency back to normal. Post-mortem scheduled for Monday.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0040",
+   "title": "Code review: payment module PR #88",
+   "ticket": "PR-88",
+   "tags": [
+    "review"
+   ],
+   "description": "Focus on error handling and retries.",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-29 13:00:00",
+   "modified": "",
+   "links": [],
+   "cards": [
+    "Kdemo0019"
+   ],
+   "events": [
+    {
+     "id": "Edemo0050",
+     "time": "2026-11-29 13:00:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0051",
+     "time": "2026-11-29 14:20:00",
+     "type": "pause",
+     "text": "> Retries without backoff can hammer the provider.\n\nLeft 6 comments, waiting for changes.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0037",
+   "title": "Weekly team sync",
+   "ticket": "",
+   "tags": [
+    "meeting"
+   ],
+   "description": "",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-29 08:30:00",
+   "modified": "",
+   "links": [],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0035",
+     "time": "2026-11-29 08:30:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0036",
+     "time": "2026-11-29 09:00:00",
+     "type": "done",
+     "text": "Agreed: migration window **Tue 22:00–24:00**, freeze on Friday.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0031",
+   "title": "Deploy release 2.14 to production",
+   "ticket": "REL-214",
+   "tags": [
+    "release",
+    "deploy"
+   ],
+   "description": "Release notes: SSO preparation, new order export, dependency updates.",
+   "changeDate": "2026-11-27 14:00",
+   "status": "",
+   "created": "2026-11-27 13:30:00",
+   "modified": "",
+   "links": [],
+   "cards": [
+    "Kdemo0013"
+   ],
+   "events": [
+    {
+     "id": "Edemo0029",
+     "time": "2026-11-27 13:30:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0030",
+     "time": "2026-11-27 16:20:00",
+     "type": "done",
+     "text": "Deployed to all 4 nodes, smoke tests green.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0034",
+   "title": "Roll back Redis cache TTL change",
+   "ticket": "CHG-1187",
+   "tags": [
+    "redis",
+    "rollback"
+   ],
+   "description": "Shorter TTL caused cache stampedes during the evening peak.",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-27 09:10:00",
+   "modified": "",
+   "links": [
+    {
+     "type": "rollback",
+     "id": "Tdemo0025",
+     "title": "Change Redis cache TTL settings"
+    }
+   ],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0032",
+     "time": "2026-11-27 09:10:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0033",
+     "time": "2026-11-27 09:55:00",
+     "type": "done",
+     "text": "TTL restored to 600 s, hit rate back to 94 %.",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0025",
+   "title": "Change Redis cache TTL settings",
+   "ticket": "CHG-1187",
+   "tags": [
+    "redis",
+    "cache"
+   ],
+   "description": "Reduce TTL for product data from 600 s to 60 s.",
+   "changeDate": "2026-11-26 20:00",
+   "status": "",
+   "created": "2026-11-26 13:10:00",
+   "modified": "",
+   "links": [],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0023",
+     "time": "2026-11-26 13:10:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0024",
+     "time": "2026-11-26 14:05:00",
+     "type": "done",
+     "text": "",
+     "images": []
+    }
+   ]
+  },
+  {
+   "id": "Tdemo0028",
+   "title": "Prepare Q4 capacity report",
+   "ticket": "",
+   "tags": [
+    "report"
+   ],
+   "description": "CPU, storage and DB growth for the last quarter + forecast.",
+   "changeDate": "",
+   "status": "",
+   "created": "2026-11-26 14:30:00",
+   "modified": "",
+   "links": [],
+   "cards": [],
+   "events": [
+    {
+     "id": "Edemo0026",
+     "time": "2026-11-26 14:30:00",
+     "type": "start",
+     "text": "",
+     "images": []
+    },
+    {
+     "id": "Edemo0027",
+     "time": "2026-11-26 16:45:00",
+     "type": "pause",
+     "text": "Storage graphs done, CPU forecast still missing.",
+     "images": []
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "Kdemo0012",
+   "title": "PostgreSQL 16 migration",
+   "description": "Move all reporting databases to the new PostgreSQL 16 cluster.",
+   "col": 2,
+   "stage": "Working",
+   "due": "2026-12-08",
+   "created": "2026-11-16 09:00:00",
+   "modified": "2026-11-16 09:00:00",
+   "order": 0,
+   "notes": [
+    {
+     "id": "Ndemo0010",
+     "time": "2026-11-16 09:00:00",
+     "text": "Created in state: Backlog",
+     "sys": true
+    },
+    {
+     "id": "Ndemo0011",
+     "time": "2026-11-26 16:00:00",
+     "text": "Migration plan agreed with the reporting team – window **Tuesday 22:00**."
+    }
+   ],
+   "files": [
+    "Idemo0001"
+   ],
+   "links": [
+    {
+     "id": "Ldemo0002",
+     "url": "https://www.postgresql.org/docs/16/upgrading.html",
+     "title": "PostgreSQL 16 – upgrading"
+    }
+   ],
+   "blockers": [
+    {
+     "id": "Bdemo0008",
+     "text": "Waiting for firewall rule from the network team",
+     "opened": "2026-11-27 11:20:00",
+     "resolved": "",
+     "resolution": "",
+     "where": "In progress · Working"
+    },
+    {
+     "id": "Bdemo0009",
+     "text": "Missing extension `pg_partman` on the new cluster",
+     "opened": "2026-11-24 15:10:00",
+     "resolved": "2026-11-25 12:40:00",
+     "resolution": "Extension installed by the DBA team.",
+     "where": "To do · Ready to start"
+    }
+   ],
+   "checklist": [
+    {
+     "id": "Cdemo0003",
+     "text": "Inventory of databases and owners",
+     "done": true,
+     "doneAt": "2026-11-20 10:00:00"
+    },
+    {
+     "id": "Cdemo0004",
+     "text": "Test restore on the new cluster",
+     "done": true,
+     "doneAt": "2026-11-21 10:00:00"
+    },
+    {
+     "id": "Cdemo0005",
+     "text": "Performance comparison (top 20 queries)",
+     "done": false,
+     "doneAt": ""
+    },
+    {
+     "id": "Cdemo0006",
+     "text": "Migration window approved",
+     "done": false,
+     "doneAt": ""
+    },
+    {
+     "id": "Cdemo0007",
+     "text": "Switch connection strings + monitoring",
+     "done": false,
+     "doneAt": ""
+    }
+   ],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0013",
+   "title": "Release 2.14",
+   "description": "Quarterly release.",
+   "col": 4,
+   "stage": "Deployed",
+   "due": "",
+   "created": "2026-11-10 10:00:00",
+   "modified": "2026-11-10 10:00:00",
+   "order": 0,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0014",
+   "title": "Monitoring dashboards revamp",
+   "description": "One dashboard per service: latency, errors, saturation.",
+   "col": 0,
+   "stage": "To analyse",
+   "due": "",
+   "created": "2026-11-18 10:00:00",
+   "modified": "2026-11-18 10:00:00",
+   "order": 0,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0015",
+   "title": "SSO login for internal tools",
+   "description": "Replace local accounts with company SSO.",
+   "col": 1,
+   "stage": "Planned",
+   "due": "2026-12-15",
+   "created": "2026-11-12 10:00:00",
+   "modified": "2026-11-12 10:00:00",
+   "order": 0,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0019",
+   "title": "Payment module refactor",
+   "description": "Split the provider adapters, add retries with backoff.",
+   "col": 3,
+   "stage": "Testing",
+   "due": "",
+   "created": "2026-11-19 10:00:00",
+   "modified": "2026-11-19 10:00:00",
+   "order": 0,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [
+    {
+     "id": "Cdemo0016",
+     "text": "Adapters split per provider",
+     "done": true,
+     "doneAt": "2026-11-20 10:00:00"
+    },
+    {
+     "id": "Cdemo0017",
+     "text": "Retries with exponential backoff",
+     "done": true,
+     "doneAt": "2026-11-21 10:00:00"
+    },
+    {
+     "id": "Cdemo0018",
+     "text": "Contract tests",
+     "done": false,
+     "doneAt": ""
+    }
+   ],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0021",
+   "title": "Log retention policy",
+   "description": "Define retention for application and audit logs.",
+   "col": 1,
+   "stage": "Blocked",
+   "due": "",
+   "created": "2026-11-14 10:00:00",
+   "modified": "2026-11-14 10:00:00",
+   "order": 1,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [
+    {
+     "id": "Bdemo0020",
+     "text": "Waiting for the legal department decision on audit logs",
+     "opened": "2026-11-20 09:30:00",
+     "resolved": "",
+     "resolution": "",
+     "where": "To do · Blocked"
+    }
+   ],
+   "checklist": [],
+   "archived": false
+  },
+  {
+   "id": "Kdemo0022",
+   "title": "Upgrade CI runners",
+   "description": "Move runners to the new image with Node 22.",
+   "col": 0,
+   "stage": "New",
+   "due": "",
+   "created": "2026-11-25 10:00:00",
+   "modified": "2026-11-25 10:00:00",
+   "order": 1,
+   "notes": [],
+   "files": [],
+   "links": [],
+   "blockers": [],
+   "checklist": [],
+   "archived": false
+  }
+ ],
+ "board": {
+  "cols": [
+   {
+    "name": "Backlog",
+    "stages": [
+     "New",
+     "To analyse",
+     "Accepted"
+    ]
+   },
+   {
+    "name": "To do",
+    "stages": [
+     "Planned",
+     "Ready to start",
+     "Blocked"
+    ]
+   },
+   {
+    "name": "In progress",
+    "stages": [
+     "Working",
+     "Waiting for reply",
+     "Blocked"
+    ]
+   },
+   {
+    "name": "Review",
+    "stages": [
+     "Testing",
+     "Awaiting approval",
+     "Rework"
+    ]
+   },
+   {
+    "name": "Done",
+    "stages": [
+     "Deployed",
+     "Closed",
+     "Cancelled"
+    ]
+   }
+  ]
+ },
+ "images": [
+  {
+   "id": "Idemo0001",
+   "path": "pliki/2026-11/Idemo0001.md",
+   "name": "migration-plan.md",
+   "type": "text/markdown",
+   "size": 70,
+   "kind": "file",
+   "created": "2026-11-29 09:50:00",
+   "data": "data:text/markdown;base64,IyBNaWdyYXRpb24gcGxhbgoKMS4gRnJlZXplIHdyaXRlcwoyLiBGaW5hbCBkdW1wCjMuIFJlc3RvcmUKNC4gU3dpdGNoCg=="
+  }
+ ]
+}

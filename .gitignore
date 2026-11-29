@@ -1,0 +1,16 @@
+# Your own journal data – never commit it
+dane.json
+dane.poprzednie.json
+zrzuty/
+pliki/
+0n0-worklog-*.json
+!demo/*.json
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
