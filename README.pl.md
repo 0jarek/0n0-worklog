@@ -120,8 +120,8 @@ Kod to zwykły JavaScript w pliku `0n0-worklog.html`.
 ## Jak powstała
 
 0n0 WorkLog powstał z pomocą AI (Claude Code). Pomysł, wymagania, decyzje projektowe
-i testy: 0n0.pl. Znalazłeś błąd? [Zgłoś go](../../issues).
+i testy: [@0jarek](https://github.com/0jarek). Znalazłeś błąd? [Zgłoś go](../../issues).
 
 ## Licencja
 
-[MIT](LICENSE) © 0n0.pl
+[MIT](LICENSE) © [0jarek](https://github.com/0jarek)
