@@ -3,7 +3,7 @@
 **Dziennik dnia pracy i tablica Kanban w jednym pliku HTML.**
 zero instalacji · zero serwera · zero chmury
 
-[English](README.md) · [Historia zmian](CHANGELOG.pl.md) · [Demo online](https://0jarek.github.io/0n0-worklog/)
+[English](README.md) · [Historia zmian](CHANGELOG.pl.md) · [Demo online](https://worklog.0n0.pl/)
 
 ![Widok zadań](docs/screenshots/tasks-pl.png)
 

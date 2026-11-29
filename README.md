@@ -3,7 +3,7 @@
 **A work-day journal and Kanban board in a single HTML file.**
 zero install · zero server · zero cloud
 
-[Polski](README.pl.md) · [Changelog](CHANGELOG.md) · [Live demo](https://0jarek.github.io/0n0-worklog/)
+[Polski](README.pl.md) · [Changelog](CHANGELOG.md) · [Live demo](https://worklog.0n0.pl/)
 
 ![Tasks view](docs/screenshots/tasks.png)
 
