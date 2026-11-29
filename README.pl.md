@@ -117,6 +117,11 @@ Cały kod to `0n0-worklog.html` + `lang/*.js`, więc możesz go przeczytać.
 Nie ma budowania ani zależności: edytujesz HTML / JS i odświeżasz stronę.
 Kod to zwykły JavaScript w pliku `0n0-worklog.html`.
 
+## Jak powstała
+
+0n0 WorkLog powstał z pomocą AI (Claude Code). Pomysł, wymagania, decyzje projektowe
+i testy: 0n0.pl. Znalazłeś błąd? [Zgłoś go](../../issues).
+
 ## Licencja
 
 [MIT](LICENSE) © 0n0.pl

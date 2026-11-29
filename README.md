@@ -129,6 +129,11 @@ Pull requests with new languages are welcome.
 There is no build step and there are no dependencies: edit the HTML / JS and reload the page.
 The code is plain JavaScript inside `0n0-worklog.html`.
 
+## How it was made
+
+0n0 WorkLog was built with the help of AI (Claude Code). The idea, requirements, design decisions
+and testing are by 0n0.pl. Found a bug? Please [open an issue](../../issues).
+
 ## License
 
 [MIT](LICENSE) © 0n0.pl
