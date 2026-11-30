@@ -30,8 +30,9 @@ nothing that needs admin rights, no account and no server. Your data never leave
 - Fast **search** across everything, accent-insensitive (`zolw` finds `żółw`).
 - **Recurring tasks** with iCalendar-style rules ("last Saturday of the month", "1st working day", every 2 weeks on Mon & Thu…),
   end after N times or on a date; missed dates are offered for confirmation at startup.
-- **Leave / absences** and **public holidays** for 39 countries – Europe, USA, Canada, China, India, Israel, Japan, Philippines, Turkey (calculated offline) – recurring tasks respect them,
-  the day report marks them.
+- **Leave / absences** and **public holidays** for 39 countries – Europe, USA, Canada, China, India, Israel,
+  Japan, Philippines, Turkey (calculated offline, incl. lunar calendars) – recurring tasks respect them,
+  the day report marks them. ⋯ → Public holidays also answers "where is it a day off on this date?".
 
 **Kanban board**
 - 5 states, configurable **stages** inside each state, drag & drop, archive.
@@ -43,15 +44,21 @@ nothing that needs admin rights, no account and no server. Your data never leave
 **Everywhere**
 - **Markdown** in notes, descriptions, blockers and checklists, with a formatting toolbar
   and Ctrl+B / Ctrl+I / Ctrl+K. The renderer is built in and never executes HTML from your text.
-- **Languages**: English, Polski, Deutsch. Picked from the browser language or chosen manually;
+- **Languages**: English, Polski, Deutsch, Italiano, Español, Français. Picked from the browser language or chosen manually;
   every text lives in `lang/*.js`.
-- **10 colour themes** including Terminal, root#, Synthwave, Amber and Sepia.
+- **Date & time format** of your choice: `DD.MM.YYYY` (default), `DD/MM/YYYY`, `YYYY-MM-DD`, `MM/DD/YYYY`…,
+  24-hour or 12-hour clock – the app's own date picker, independent of the browser language.
+- **10 colour themes** (⋯ → Colour theme) including Terminal, root#, Synthwave, Amber and Sepia.
+- **Safe with several windows and computers**: one active tab per browser, a folder lock (`data.lock`) against
+  a second browser / incognito window / computer, clear conflict resolution and auto-save to the folder.
 
 ![Kanban board](docs/screenshots/kanban.png)
 
 | Card with blockers and checklist | Day report |
 |---|---|
 | ![Card](docs/screenshots/card.png) | ![Day report](docs/screenshots/day.png) |
+
+![Recurring task](docs/screenshots/recurring.png)
 
 ## Quick start
 
@@ -72,18 +79,24 @@ You choose on first start and can change it later in **⋯ → Settings**:
 | Mode | How it works | Good for |
 |---|---|---|
 | **Browser only** | Everything is stored in the browser (IndexedDB) and survives restarts. Back up with *Export*. | Trying it out; Firefox / Safari |
-| **Hybrid** *(recommended)* | Work in the browser, click **Save** to write everything to a folder on disk. | Daily use |
-| **Folder** | Every change is auto-saved to the folder. If another computer saved a newer version, you are asked which one to keep. | A folder synced by OneDrive / Dropbox / a network share |
+| **Hybrid** *(recommended)* | Work in the browser; **Save** and auto-save (every 10 min by default) write everything to a folder on disk. | Daily use |
+| **Folder** | Changes are auto-saved to the folder (every 5 min by default, or immediately). The folder is locked (`data.lock`, also in Hybrid mode) – a second browser won't write to it while the first one uses it. On a conflict you see what differs, and the discarded version goes to `conflicts/`. | A folder synced by OneDrive / Dropbox / a network share |
 
 The journal folder is plain files you can back up or put in a synced folder:
 
 ```
 my-journal/
-├── dane.json            # all tasks, cards, board settings
-├── dane.poprzednie.json # previous version (one-step backup)
-├── zrzuty/2026-11/      # screenshots
-└── pliki/2026-11/       # other attachments
+├── data.json            # all tasks, cards, board settings, recurring tasks, absences
+├── data.previous.json   # previous version (one-step backup)
+├── data.lock            # lock: who is using the folder right now
+├── conflicts/           # copies of versions discarded in a conflict (importable)
+├── screenshots/2026-11/ # screenshots
+└── files/2026-11/       # other attachments
 ```
+
+Within one browser the app works in a single tab – another tab shows “Use here”. Folders from versions
+before 0.9.3 (`dane.json`, `zrzuty/`…) are renamed automatically on first access; this conversion
+is available until 0.11.x.
 
 ## Browser support
 
@@ -92,7 +105,8 @@ my-journal/
 | Edge, Chrome, Opera, Vivaldi (desktop) | Full, including saving to a folder (File System Access API) |
 | Firefox, Safari | *Browser only* mode with export/import to a `.json` file |
 
-Data is kept per browser. Edge and Chrome do not share it.
+Data is kept per browser (and per profile). Edge and Chrome do not share it, and a private / incognito
+window starts with empty storage – pick the same folder there and the folder lock will warn you.
 
 ## Privacy
 
@@ -122,9 +136,11 @@ Every theme is one block of CSS variables in `0n0-worklog.html` (`[data-theme="�
 
 ## Adding a language
 
-1. Copy `lang/en.js` to e.g. `lang/fr.js` and change `WORKLOG_LANG.en` to `WORKLOG_LANG.fr`.
-2. Translate the values. Keep the keys and `{placeholders}` as they are.
-3. Add `<script src="lang/fr.js"></script>` next to the other language scripts in `0n0-worklog.html`.
+Available: English, Polski, Deutsch, Italiano, Español, Français.
+
+1. Copy `lang/en.js` to e.g. `lang/pt.js` and change `WORKLOG_LANG.en` to `WORKLOG_LANG.pt` (plus `_name`, `_locale`).
+2. Translate the values. Keep the keys and `{placeholders}` as they are (`|` separates plural / weekday forms).
+3. Add `<script src="lang/pt.js"></script>` next to the other language scripts in `0n0-worklog.html`.
 
 Pull requests with new languages are welcome.
 

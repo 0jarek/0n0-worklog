@@ -493,6 +493,10 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 .offday{border-left:4px solid var(--acc);background:var(--accbg)}
 .offday.off-sick{border-left-color:var(--cancel)}.offday.off-hol{border-left-color:var(--pause);background:var(--pausebg)}
 #dSide button.off small{color:var(--acc)}
+#tabgate{position:fixed;inset:0;z-index:200;background:rgba(10,14,20,.55);display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px}
+#tabgate .mbox{max-width:520px}
+#banner .btn{margin-left:6px}
+.pre{white-space:pre-line;max-height:60vh;overflow:auto}
 .about{text-align:center}
 .about .brand.big{display:inline-block;margin:4px 0 6px}
 .about .brand.big .logo{font-size:22px;line-height:30px;padding:0 10px}
@@ -516,6 +520,9 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 <script src="lang/pl.js"></script>
 <script src="lang/en.js"></script>
 <script src="lang/de.js"></script>
+<script src="lang/it.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/fr.js"></script>
 </head>
 <body>
 <header>
@@ -529,6 +536,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
     <button class="btn" id="btnMenu" data-i18n-title="menu.more">⋯</button>
     <div class="menu" id="menu" hidden>
       <button data-m="settings" data-i18n="menu.settings"></button>
+      <button data-m="theme" data-i18n="menu.theme"></button>
       <button data-m="load" data-i18n="menu.load"></button>
       <hr>
       <button data-m="recurring" data-i18n="menu.recurring"></button>
@@ -626,7 +634,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.8.0';
+const APP_VERSION = '0.9.7';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1193,7 +1201,8 @@ const S = {
   cur: null, view: 'tasks', q: '', flt: 'open', kq: '', kArch: false, kBlk: false,
   pending: [], dirty: false, changeNo: 0, dir: null, autoPause: true, deleted: [],
   mode: 'hybrid', lastSync: '', lastSaveAt: 0, needConnect: false, conflict: false, saving: false, lastExport: 0,
-  dayMs: dayStart(Date.now()), modal: null, recurring: [], absences: [], holidays: null
+  dayMs: dayStart(Date.now()), modal: null, recurring: [], absences: [], holidays: null, autosave: { folder: 300, hybrid: 600 }, dirtySince: 0,
+  ready: false, inactive: false, lockedBy: null
 };
 const rev = new Map(), infoCache = new Map(), hayCache = new Map(), urlCache = new Map();
 const curTask = () => S.tasks.get(S.cur) || null;
@@ -1284,9 +1293,10 @@ function chainOf(x) {
 
 /* Zapis zmian */
 function markDirty() {
+  if (!S.dirty) S.dirtySince = Date.now();
   S.dirty = true; S.changeNo++;
   meta('dirty', true);
-  if (S.mode === 'folder') scheduleAutosave();
+  if (S.mode !== 'browser') scheduleAutosave();
   updateSaveBtn();
 }
 async function saveTask(x) {
@@ -1331,7 +1341,7 @@ async function storeImage(blob, name, whenMs, path) {
   const safe = String(name || 'file').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').slice(-80);
   const rec = {
     id, name: name || '', type: blob.type || 'application/octet-stream', size: blob.size, kind, created: toStr(Date.now()),
-    path: path || (kind === 'image' ? 'zrzuty/' + month + '/' + id + '.' + extOf(blob.type, name) : 'pliki/' + month + '/' + id + '_' + safe), saved: false
+    path: path || (kind === 'image' ? 'screenshots/' + month + '/' + id + '.' + extOf(blob.type, name) : 'files/' + month + '/' + id + '_' + safe), saved: false
   };
   await idb.put('blobs', { id, full: blob, thumb });
   await idb.put('images', rec);
@@ -1743,7 +1753,7 @@ function choice(title, text, buttons) {
     const prev = !m.hidden && m.firstElementChild ? { box: m.firstElementChild, modal: S.modal } : null;
     let close = null;
     const done = v => { if (prev) { m.replaceChildren(prev.box); S.modal = prev.modal; m.hidden = false; } else close(); res(v); };
-    const r = modal('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p><div class="mbtns">' +
+    const r = modal('<h2>' + esc(title) + '</h2><p class="pre">' + esc(text) + '</p><div class="mbtns">' +
       buttons.map(([v, l, c]) => '<button class="btn ' + (c || '') + '" data-v="' + esc(v) + '">' + esc(l) + '</button>').join('') + '</div>',
       { onCancel: () => done('') });
     close = r.close;
@@ -1981,22 +1991,74 @@ async function writeFile(dir, path, data) {
   const w = await (await d.getFileHandle(parts[parts.length - 1], { create: true })).createWritable();
   await w.write(data); await w.close();
 }
+/* Nazwy w folderze dziennika. Do 0.9.2 były polskie – migrateFolder() przenosi starą strukturę na nową.
+   TODO 0.12: usunąć obsługę starych folderów (LEGACY, migrateFolder, normPath, 'dziennik-zadan' w DATA_FORMATS, klucz fs.migrated). */
+const F = { data: 'data.json', prev: 'data.previous.json', lock: 'data.lock', shots: 'screenshots', files: 'files', conflicts: 'conflicts' };
+const LEGACY = { data: 'dane.json', prev: 'dane.poprzednie.json', lock: 'dane.lock', dirs: { zrzuty: F.shots, pliki: F.files, konflikty: F.conflicts } };
+const DATA_FORMATS = ['0n0-worklog', 'dziennik-zadan'];
+const normPath = p => String(p || '').replace(/^(zrzuty|pliki|konflikty)\//, (m, d) => LEGACY.dirs[d] + '/');
+async function dirExists(dir, name) { try { await dir.getDirectoryHandle(name); return true; } catch (e) { return false; } }
+// przeniesienie pliku (move(), a gdy przeglądarka go nie ma – kopia + usunięcie)
+async function moveFile(fromDir, name, toDir, newName) {
+  const h = await fromDir.getFileHandle(name);
+  try { await toDir.getFileHandle(newName); await fromDir.removeEntry(name); return; } catch (e) { } // cel już istnieje – zostaw nowszy
+  if (h.move) { try { await h.move(toDir, newName); return; } catch (e) { } }
+  const w = await (await toDir.getFileHandle(newName, { create: true })).createWritable();
+  await w.write(await h.getFile()); await w.close();
+  await fromDir.removeEntry(name);
+}
+async function moveDir(fromDir, toDir) {
+  for await (const [n, h] of fromDir.entries()) {
+    if (h.kind === 'directory') await moveDir(h, await toDir.getDirectoryHandle(n, { create: true }));
+    else await moveFile(fromDir, n, toDir, n);
+  }
+}
+const migrated = new WeakSet();
+async function migrateFolder(dir) {
+  if (!dir || migrated.has(dir)) return false;
+  let changed = false;
+  try {
+    if (await fileExists(dir, LEGACY.data)) {
+      if (!(await fileExists(dir, F.data))) {
+        const d = JSON.parse(await (await readFile(dir, LEGACY.data)).text());
+        for (const im of d.images || []) im.path = normPath(im.path);
+        d.format = DATA_FORMATS[0]; // savedAt bez zmian – inaczej inne urządzenie zobaczyłoby konflikt
+        await writeFile(dir, F.data, JSON.stringify(d, null, 1));
+      }
+      await dir.removeEntry(LEGACY.data); changed = true;
+    }
+    if (await fileExists(dir, LEGACY.prev)) {
+      if (!(await fileExists(dir, F.prev))) await writeFile(dir, F.prev, await (await readFile(dir, LEGACY.prev)).text());
+      await dir.removeEntry(LEGACY.prev); changed = true;
+    }
+    if (await fileExists(dir, LEGACY.lock)) { await dir.removeEntry(LEGACY.lock); changed = true; }
+    for (const [old, neu] of Object.entries(LEGACY.dirs)) {
+      if (!(await dirExists(dir, old))) continue;
+      await moveDir(await dir.getDirectoryHandle(old), await dir.getDirectoryHandle(neu, { create: true }));
+      await dir.removeEntry(old, { recursive: true }); changed = true;
+    }
+    migrated.add(dir);
+  } catch (e) { console.warn('migrateFolder', e); }
+  if (changed) toast(t('fs.migrated', { name: dir.name }), false, 6000);
+  return changed;
+}
 async function readRemote(dir) {
-  if (!(await fileExists(dir, 'dane.json'))) return null;
-  return JSON.parse(await (await readFile(dir, 'dane.json')).text());
+  await migrateFolder(dir);
+  if (!(await fileExists(dir, F.data))) return null;
+  return JSON.parse(await (await readFile(dir, F.data)).text());
 }
 function cleanTask(x) {
   return { id: x.id, title: x.title, ticket: x.ticket, tags: x.tags, description: x.description, changeDate: x.changeDate, status: x.status, created: x.created, modified: x.modified, links: x.links, cards: x.cards, events: x.events, recur: x.recur || undefined };
 }
 function buildData() {
   return {
-    format: 'dziennik-zadan', version: 4, app: APP_NAME, appVersion: APP_VERSION, savedAt: new Date().toISOString(),
+    format: DATA_FORMATS[0], version: 4, app: APP_NAME, appVersion: APP_VERSION, savedAt: new Date().toISOString(), savedBy: { id: DEVICE.id, name: DEVICE.name },
     tasks: [...S.tasks.values()].map(cleanTask),
     cards: [...S.cards.values()],
     board: S.board,
     recurring: S.recurring,
     absences: S.absences,
-    settings: { holidays: S.holidays },
+    settings: { holidays: S.holidays, autosave: S.autosave },
     images: [...S.images.values()].map(r => ({ id: r.id, path: r.path, name: r.name, type: r.type, size: r.size, kind: r.kind || 'image', created: r.created }))
   };
 }
@@ -2006,6 +2068,7 @@ async function pickFolder() {
   let dir;
   try { dir = await window.showDirectoryPicker({ id: '0n0-worklog', mode: 'readwrite' }); } catch (e) { return null; }
   if (!(await ensurePerm(dir))) { toast(t('fs.noPerm'), true); return null; }
+  if (!(await lockGate(dir))) return null;
   let remote = null;
   try { remote = await readRemote(dir); } catch (e) { toast(t('fs.badFile'), true); return null; }
   if (remote) {
@@ -2026,6 +2089,8 @@ async function saveToFolder(opts) {
   opts = opts || {};
   if (!fsOK) { if (!opts.silent) toast(t('fs.unsupported'), true); return; }
   if (S.saving) { if (!opts.silent) toast(t('fs.busySaving')); return; }
+  if (S.inactive) return;
+  if (S.mode === 'folder' && S.lockedBy) { if (!opts.silent) toast(t('lock.blockedSave', { name: lockWho(S.lockedBy) }), true); return; }
   try {
     if (!S.dir || opts.pickNew) { const r = await pickFolder(); if (!r || r.loaded) return; }
     const dir = S.dir;
@@ -2037,10 +2102,16 @@ async function saveToFolder(opts) {
     try { remote = await readRemote(dir); } catch (e) { remote = null; }
     if (remote && S.lastSync && remote.savedAt && remote.savedAt !== S.lastSync && !opts.force) {
       if (opts.silent) { S.conflict = true; updateSaveBtn(); return; }
-      const ch = await choice(t('sync.conflictTitle'), t('sync.conflictText', { name: dir.name, date: fmtDT(Date.parse(remote.savedAt) || pt(remote.savedAt)) }),
-        [['load', t('sync.useFolder')], ['over', t('sync.useLocal'), 'primary'], ['', t('common.cancel')]]);
+      const ch = await conflictChoice(dir, remote);
       if (ch === 'load') return loadFromDir(dir, { remote, noConfirm: true });
       if (ch !== 'over') return;
+    }
+    if (S.mode === 'hybrid' && !(await folderLock({ noSync: true }))) {
+      if (opts.silent) return;
+      const ch = await choice(t('lock.pickTitle'), t('lock.saveText', { folder: dir.name, name: lockWho(S.lockedBy), since: lockSince(S.lockedBy) }),
+        [['', t('common.cancel'), 'primary'], ['take', t('lock.takeAnyway')]]);
+      if (ch !== 'take') return;
+      await folderLock({ force: true, noSync: true });
     }
     S.saving = true; updateSaveBtn();
     const changeAtStart = S.changeNo;
@@ -2053,15 +2124,15 @@ async function saveToFolder(opts) {
       await writeFile(dir, rec.path, b.full);
       rec.saved = true; await idb.put('images', rec); n++;
     }
-    for (const p of S.deleted) {
+    for (const p of S.deleted.map(normPath)) {
       try { const parts = p.split('/'); let d = dir; for (const y of parts.slice(0, -1)) d = await d.getDirectoryHandle(y); await d.removeEntry(parts[parts.length - 1]); } catch (e) { }
     }
     S.deleted = []; await meta('deleted', []);
-    if (await fileExists(dir, 'dane.json')) await writeFile(dir, 'dane.poprzednie.json', await (await readFile(dir, 'dane.json')).text());
+    if (await fileExists(dir, F.data)) await writeFile(dir, F.prev, await (await readFile(dir, F.data)).text());
     const data = buildData();
-    await writeFile(dir, 'dane.json', JSON.stringify(data, null, 1));
+    await writeFile(dir, F.data, JSON.stringify(data, null, 1));
     S.lastSync = data.savedAt; await meta('lastSync', S.lastSync);
-    S.lastSaveAt = Date.now(); S.conflict = false;
+    S.lastSaveAt = Date.now(); S.conflict = false; stopAutosave();
     if (S.changeNo === changeAtStart) { S.dirty = false; await meta('dirty', false); }
     if (!opts.silent) toast(t('fs.saved', { name: dir.name, n: S.tasks.size }) + (n ? ' ' + t('fs.savedFiles', { n }) : ''));
   } catch (e) {
@@ -2069,14 +2140,32 @@ async function saveToFolder(opts) {
     toast(t('fs.saveErr', { msg: (e && e.message) || e }), true);
   } finally {
     busy(); S.saving = false; updateSaveBtn();
-    if (S.mode === 'folder' && S.dirty && !S.needConnect && !S.conflict) scheduleAutosave();
+    if (S.mode !== 'browser' && S.dirty && !S.needConnect && !S.conflict) scheduleAutosave();
   }
 }
-let autoTimer = 0;
+/* Autozapis do folderu: interwał w sekundach wg trybu (0 = wyłączony), zapisywany w data.json (settings.autosave) */
+const AS_DEFAULT = { folder: 300, hybrid: 600 };
+const AS_OPTS = { folder: [2, 60, 120, 300, 600, 900, 1800], hybrid: [0, 60, 120, 300, 600, 900, 1800] };
+const normAutosave = a => ({ folder: AS_OPTS.folder.includes(+(a && a.folder)) ? +a.folder : AS_DEFAULT.folder, hybrid: AS_OPTS.hybrid.includes(+(a && a.hybrid)) ? +a.hybrid : AS_DEFAULT.hybrid });
+const asLabel = v => (v === 0 ? t('as.off') : v <= 2 ? t('as.instant') : t('as.min', { n: v / 60 }));
+const asDelay = () => (S.mode === 'browser' ? 0 : S.autosave[S.mode] * 1000);
+let autoTimer = 0, autoAt = 0;
 function scheduleAutosave() {
-  clearTimeout(autoTimer);
-  autoTimer = setTimeout(() => { if (S.mode === 'folder' && S.dir) saveToFolder({ silent: true }); }, 2000);
+  const d = asDelay();
+  if (!d || !S.dir) { clearTimeout(autoTimer); autoAt = 0; return; }
+  if (d <= 2000) clearTimeout(autoTimer); // „natychmiast”: 2 s po ostatniej zmianie
+  else if (autoAt) return; // dłuższy interwał liczony od pierwszej niezapisanej zmiany (ciągła praca go nie odsuwa)
+  autoAt = Date.now() + d;
+  autoTimer = setTimeout(() => {
+    autoAt = 0;
+    if (S.mode !== 'browser' && S.dir && S.dirty && !S.lockedBy && !S.inactive && !S.needConnect && !S.conflict) saveToFolder({ silent: true });
+  }, d);
 }
+function stopAutosave() { clearTimeout(autoTimer); autoAt = 0; }
+// wyjście z karty / programu: zapisz zmiany starsze niż minuta (zamknięcie karty nie daje gwarancji zapisu)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && S.ready && !S.inactive && S.dirty && S.dir && asDelay() && !S.lockedBy && !S.needConnect && !S.conflict && !S.saving && Date.now() - (S.dirtySince || 0) > 60000) saveToFolder({ silent: true });
+});
 // tryb „folder”: połączenie (zgoda przeglądarki) + sprawdzenie, czy w folderze nie ma nowszych danych
 async function connectFolder() {
   if (!S.dir) { const r = await pickFolder(); if (!r || r.loaded) { renderAll(); return; } }
@@ -2084,13 +2173,18 @@ async function connectFolder() {
   S.needConnect = false;
   await syncFolder();
 }
-async function syncFolder() {
+async function syncFolder(opts) {
+  opts = opts || {};
+  if (S.inactive) return;
+  if (!opts.locked && !(await folderLock({ noSync: true }))) {
+    toast(t('lock.blocked', { name: lockWho(S.lockedBy), folder: S.dir.name }), true, 6000);
+    return;
+  }
   let remote = null;
   try { remote = await readRemote(S.dir); } catch (e) { toast(t('fs.badFile'), true); return; }
   if (remote && remote.savedAt && remote.savedAt !== S.lastSync) {
     if (S.tasks.size && (S.dirty || !S.lastSync)) {
-      const ch = await choice(t('sync.conflictTitle'), t('sync.conflictText', { name: S.dir.name, date: fmtDT(Date.parse(remote.savedAt) || pt(remote.savedAt)) }),
-        [['load', t('sync.useFolder')], ['over', t('sync.useLocal'), 'primary'], ['', t('common.cancel')]]);
+      const ch = await conflictChoice(S.dir, remote);
       if (ch === 'load') return loadFromDir(S.dir, { remote, noConfirm: true });
       if (ch === 'over') return saveToFolder({ force: true });
       S.conflict = true; updateSaveBtn(); return;
@@ -2102,8 +2196,171 @@ async function syncFolder() {
   if (S.dirty || !remote) await saveToFolder({ silent: false, force: !remote });
   updateSaveBtn();
 }
+/* =========================================================================
+   Wiele kart i urządzeń: aktywna karta (Web Locks), blokada folderu (data.lock), konflikty
+   ========================================================================= */
+function autoDeviceName() {
+  const u = navigator.userAgent;
+  const b = /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Browser';
+  const o = /Windows/.test(u) ? 'Windows' : /Android/.test(u) ? 'Android' : /Mac OS X/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : '';
+  return b + (o ? ' · ' + o : '');
+}
+const DEVICE = (() => {
+  let id = '', name = '';
+  try { id = localStorage.getItem('worklog.device.id') || ''; name = localStorage.getItem('worklog.device.name') || ''; } catch (e) { }
+  if (!id) { id = 'D' + uid(); try { localStorage.setItem('worklog.device.id', id); } catch (e) { } }
+  return { id, get name() { return name || autoDeviceName(); }, set name(v) { name = String(v || '').trim(); try { localStorage.setItem('worklog.device.name', name); } catch (e) { } }, get custom() { return name; } };
+})();
+
+/* --- aktywna karta: tylko jedna karta przeglądarki pracuje na danych --- */
+const TAB_LOCK = '0n0-worklog-active';
+let tabBC = null;
+try { tabBC = new BroadcastChannel('0n0-worklog'); } catch (e) { }
+function tabGateBox(kind) {
+  let g = $('#tabgate');
+  if (!g) { g = document.createElement('div'); g.id = 'tabgate'; document.body.appendChild(g); }
+  g.innerHTML = '<div class="mbox"><h2>' + t('tab.' + kind + '.title') + '</h2><p>' + t('tab.' + kind + '.text') + '</p><div class="mbtns"><span class="spacer"></span><button class="btn primary" id="tabHere">' + t('tab.useHere') + '</button></div></div>';
+  return g;
+}
+// czeka, aż ta karta zostanie aktywną (od razu, jeśli żadna inna karta nie jest otwarta)
+function tabGate() {
+  if (!navigator.locks) return Promise.resolve();
+  return new Promise(done => {
+    let ok = false;
+    const hold = () => { if (!ok) { ok = true; const g = $('#tabgate'); if (g) g.remove(); done(); } return new Promise(() => {}); }; // trzymana do zamknięcia karty
+    navigator.locks.request(TAB_LOCK, { ifAvailable: true }, l => (l ? hold() : null)).then(() => {
+      if (ok) return;
+      tabGateBox('other').addEventListener('click', e => {
+        if (e.target.id !== 'tabHere') return;
+        e.target.disabled = true;
+        if (tabBC) tabBC.postMessage({ type: 'takeover' });
+        navigator.locks.request(TAB_LOCK, hold);
+      });
+    }, () => done());
+  });
+}
+// inna karta przejmuje: zapisz, co trzeba, i przeładuj (po przeładowaniu ta karta pokaże nakładkę)
+if (tabBC) tabBC.onmessage = async e => {
+  if (!e.data || e.data.type !== 'takeover' || !S.ready || S.inactive) return;
+  S.inactive = true;
+  try { if (S.mode === 'folder' && S.dir && S.dirty && !S.lockedBy) await saveToFolder({ silent: true }); } catch (er) { }
+  location.reload();
+};
+
+/* --- blokada folderu: data.lock --- */
+const LOCK_FILE = F.lock, LOCK_BEAT = 60000, LOCK_STALE = 180000;
+let lockTimer = 0;
+async function readLock(dir) {
+  try { if (!(await fileExists(dir, LOCK_FILE))) return null; return JSON.parse(await (await readFile(dir, LOCK_FILE)).text()); } catch (e) { return null; }
+}
+const lockFresh = l => l && l.beat && Date.now() - Date.parse(l.beat) < LOCK_STALE;
+async function writeLock(dir, since) {
+  const now = new Date().toISOString();
+  await writeFile(dir, LOCK_FILE, JSON.stringify({ id: DEVICE.id, name: DEVICE.name, since: since || now, beat: now, app: APP_NAME + ' ' + APP_VERSION }));
+}
+// kto trzyma blokadę – ta sama nazwa urządzenia = inne okno/profil tej przeglądarki (np. incognito)
+const lockWho = l => t(l.name === DEVICE.name ? 'lock.sameName' : 'lock.otherDevice', { name: l.name });
+const lockSince = l => fmtDT(Date.parse(l.since || l.beat));
+// true = folder jest nasz (albo blokady nie da się / nie trzeba sprawdzać)
+async function folderLock(opts) {
+  opts = opts || {};
+  if (S.mode === 'browser' || !S.dir || S.inactive) return true;
+  if ((await permState(S.dir)) !== 'granted') return true;
+  const l = await readLock(S.dir);
+  if (l && l.id !== DEVICE.id && lockFresh(l) && !opts.force) {
+    S.lockedBy = l; startLockTimer(); updateSaveBtn(); return false;
+  }
+  await writeLock(S.dir, l && l.id === DEVICE.id ? l.since : '');
+  const was = S.lockedBy; S.lockedBy = null; startLockTimer(); updateSaveBtn();
+  if (was && !opts.noSync) { toast(t('lock.free', { folder: S.dir.name })); if (S.mode === 'folder') await syncFolder({ locked: true }); }
+  return true;
+}
+function startLockTimer() {
+  clearInterval(lockTimer);
+  lockTimer = setInterval(async () => {
+    if (S.mode === 'browser' || !S.dir || S.inactive || S.needConnect) return;
+    if ((await permState(S.dir)) !== 'granted') return;
+    if (S.lockedBy) { await folderLock(); return; } // czekamy, aż folder się zwolni
+    const l = await readLock(S.dir);
+    if (l && l.id !== DEVICE.id && lockFresh(l)) { S.lockedBy = l; updateSaveBtn(); toast(t('lock.lost', { name: lockWho(l) }), true); return; }
+    try { await writeLock(S.dir, l && l.id === DEVICE.id ? l.since : ''); } catch (e) { }
+  }, LOCK_BEAT);
+}
+async function releaseFolderLock() {
+  clearInterval(lockTimer);
+  if (!S.dir || S.lockedBy) return;
+  try { const l = await readLock(S.dir); if (l && l.id === DEVICE.id) await S.dir.removeEntry(LOCK_FILE); } catch (e) { }
+}
+// tryb hybrydowy: połączenie z folderem od razu (zgoda → blokada → czy w folderze nie ma nowszej wersji)
+async function hybridConnect() {
+  if (S.mode !== 'hybrid' || !S.dir || S.inactive) return;
+  if (!(await ensurePerm(S.dir))) { toast(t('fs.noPerm'), true); return; }
+  S.needConnect = false;
+  if (!(await folderLock({ noSync: true }))) { updateSaveBtn(); return; }
+  let remote = null;
+  try { remote = await readRemote(S.dir); } catch (e) { toast(t('fs.badFile'), true); updateSaveBtn(); return; }
+  if (remote && remote.savedAt && remote.savedAt !== S.lastSync) {
+    if (S.dirty && S.tasks.size) {
+      const ch = await conflictChoice(S.dir, remote);
+      if (ch === 'load') await loadFromDir(S.dir, { remote, noConfirm: true });
+      else if (ch === 'over') await saveToFolder({ force: true });
+      else { S.conflict = true; }
+    } else { await loadFromDir(S.dir, { remote, noConfirm: true, quiet: true }); toast(t('sync.loaded', { name: S.dir.name })); }
+  }
+  updateSaveBtn();
+}
+async function takeLock() {
+  const l = S.lockedBy; if (!l) return;
+  if (!confirm(t('lock.takeConfirm', { name: lockWho(l), time: fmtDT(Date.parse(l.beat)) }))) return;
+  await folderLock({ force: true, noSync: true });
+  S.lockedBy = null;
+  if (S.mode === 'folder') await syncFolder({ locked: true }); else updateSaveBtn();
+}
+// przed otwarciem folderu (wybór / wczytanie): czy ktoś go nie używa? true = można
+async function lockGate(dir) {
+  const l = await readLock(dir);
+  if (!l || l.id === DEVICE.id || !lockFresh(l)) return true;
+  const ch = await choice(t('lock.pickTitle'), t('lock.pickText', { folder: dir.name, name: lockWho(l), since: lockSince(l) }),
+    [['', t('common.cancel'), 'primary'], ['take', t('lock.takeAnyway')]]);
+  if (ch !== 'take') return false;
+  try { await writeLock(dir); } catch (e) { }
+  return true;
+}
+addEventListener('pagehide', () => { if (S.mode !== 'browser' && !S.inactive) releaseFolderLock(); });
+
+/* --- konflikt: kto, kiedy, co się różni; przegrana wersja trafia do conflicts/ --- */
+function diffSummary(remote) {
+  const rt = new Map((remote.tasks || []).map(x => [x.id, x])), rc = new Map((remote.cards || []).map(c => [c.id, c]));
+  const there = [], here = [];
+  const cmp = (loc, rem, label) => {
+    for (const [id, r] of rem) { const l = loc.get(id); if (!l) there.push(label(r)); else if ((r.modified || '') > (l.modified || '')) there.push(label(r)); }
+    for (const [id, l] of loc) { const r = rem.get(id); if (!r) here.push(label(l)); else if ((l.modified || '') > (r.modified || '')) here.push(label(l)); }
+  };
+  cmp(S.tasks, rt, x => x.title || '—');
+  cmp(S.cards, rc, c => '▦ ' + (c.title || '—'));
+  return { there, here };
+}
+async function backupConflict(dir, data, who) {
+  const d = new Date(), stamp = ymd(d.getTime()) + '_' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+  const name = F.conflicts + '/data-' + stamp + '-' + String(who || '').replace(/[^\w.-]+/g, '_').slice(0, 40) + '.json';
+  try { await writeFile(dir, name, JSON.stringify(data, null, 1)); return name; } catch (e) { return ''; }
+}
+// zwraca 'load' | 'over' | '' (anuluj); przed decyzją zapisuje kopię wersji, która zostanie zastąpiona
+async function conflictChoice(dir, remote) {
+  const who = (remote.savedBy && remote.savedBy.name) || t('conflict.unknown');
+  const when = fmtDT(Date.parse(remote.savedAt) || pt(remote.savedAt));
+  const df = diffSummary(remote);
+  const list = (a) => a.length ? a.slice(0, 6).map(x => '• ' + x).join('\n') + (a.length > 6 ? '\n• … +' + (a.length - 6) : '') : t('conflict.nothing');
+  const ch = await choice(t('sync.conflictTitle'),
+    t('conflict.text', { name: dir.name, who, when }) + '\n\n' + t('conflict.there', { n: df.there.length }) + '\n' + list(df.there) + '\n\n' + t('conflict.here', { n: df.here.length, device: DEVICE.name }) + '\n' + list(df.here) + '\n\n' + t('conflict.backup'),
+    [['load', t('sync.useFolder')], ['over', t('sync.useLocal'), 'primary'], ['', t('common.cancel')]]);
+  if (ch === 'load') await backupConflict(dir, buildData(), DEVICE.name);
+  if (ch === 'over') await backupConflict(dir, remote, who);
+  return ch;
+}
+
 async function replaceAll(data, getBlob) {
-  if (!data || data.format !== 'dziennik-zadan' || !Array.isArray(data.tasks)) throw new Error(t('fs.notJournal'));
+  if (!data || !DATA_FORMATS.includes(data.format) || !Array.isArray(data.tasks)) throw new Error(t('fs.notJournal'));
   busy(t('fs.loading'));
   await idb.clear('tasks'); await idb.clear('images'); await idb.clear('blobs'); await idb.clear('cards');
   for (const u of urlCache.values()) URL.revokeObjectURL(u);
@@ -2114,10 +2371,12 @@ async function replaceAll(data, getBlob) {
   S.recurring = (Array.isArray(data.recurring) ? data.recurring : []).map(normalizeRecur); await meta('recurring', S.recurring);
   S.absences = Array.isArray(data.absences) ? data.absences : []; await meta('absences', S.absences);
   if (data.settings && 'holidays' in data.settings) { S.holidays = data.settings.holidays; await meta('holidays', S.holidays); }
+  if (data.settings && data.settings.autosave) { S.autosave = normAutosave(data.settings.autosave); await meta('autosave', S.autosave); }
   let i = 0, missing = 0;
   const imgs = data.images || [];
   for (const im of imgs) {
     i++; if (i % 10 === 0) busy(t('fs.loadingFiles', { i, n: imgs.length }));
+    im.path = normPath(im.path);
     let blob = null;
     try { blob = await getBlob(im); } catch (e) { blob = null; }
     const kind = im.kind || 'image';
@@ -2138,6 +2397,7 @@ async function loadFromDir(dir, opts) {
       try { dir = await window.showDirectoryPicker({ id: '0n0-worklog', mode: 'readwrite' }); } catch (e) { return; }
     }
     if (!(await ensurePerm(dir))) return toast(t('fs.noPermAccess'), true);
+    if (!opts.remote && !(await lockGate(dir))) return;
     const data = opts.remote || await readRemote(dir);
     if (!data) return toast(t('fs.noData', { name: dir.name }), true);
     if (!opts.noConfirm && S.tasks.size && !confirm(t('fs.replaceConfirm', { name: dir.name }) + (S.dirty ? '\n\n' + t('fs.replaceDirty') : ''))) return;
@@ -2193,14 +2453,18 @@ function updateSaveBtn() {
   if (S.mode === 'browser') { b.hidden = true; renderBanner(); return; }
   b.hidden = false;
   if (!S.dir) { b.innerHTML = t('save.choose'); b.title = t('save.choose.tip'); }
+  else if (S.mode === 'hybrid' && S.needConnect) { b.innerHTML = t('save.connect'); b.classList.add('warn'); b.title = t('save.connect.tip', { folder: S.dir.name }); }
+  else if (S.mode === 'hybrid' && S.lockedBy) { b.innerHTML = '🔒 ' + t('lock.btn'); b.classList.add('warn'); b.title = t('lock.blocked', { name: lockWho(S.lockedBy), folder: S.dir.name }); }
+  else if (S.mode === 'hybrid' && S.conflict) { b.innerHTML = t('save.conflict'); b.classList.add('warn'); b.title = t('banner.conflict', { folder: S.dir.name }); }
   else if (S.mode === 'hybrid') {
     b.innerHTML = t('save.btn') + (S.dirty ? '<span class="dirty"></span>' : '');
-    b.title = t(S.dirty ? 'save.tip.dirty' : 'save.tip.clean', { folder: S.dir.name });
+    b.title = t(S.dirty ? 'save.tip.dirty' : 'save.tip.clean', { folder: S.dir.name }) + (S.dirty && autoAt ? ' · ' + t('save.auto.at', { time: fmtHM(autoAt) }) : '');
   } else {
-    if (S.needConnect) { b.innerHTML = t('save.connect'); b.classList.add('warn'); b.title = t('save.connect.tip', { folder: S.dir.name }); }
+    if (S.lockedBy) { b.innerHTML = '🔒 ' + t('lock.btn'); b.classList.add('warn'); b.title = t('lock.blocked', { name: lockWho(S.lockedBy), folder: S.dir.name }); }
+    else if (S.needConnect) { b.innerHTML = t('save.connect'); b.classList.add('warn'); b.title = t('save.connect.tip', { folder: S.dir.name }); }
     else if (S.conflict) { b.innerHTML = t('save.conflict'); b.classList.add('warn'); b.title = t('banner.conflict', { folder: S.dir.name }); }
     else if (S.saving) { b.innerHTML = t('save.auto.saving'); b.title = S.dir.name; }
-    else if (S.dirty) { b.innerHTML = t('save.auto.pending') + '<span class="dirty"></span>'; b.title = t('save.tip.dirty', { folder: S.dir.name }); }
+    else if (S.dirty) { b.innerHTML = (autoAt && autoAt - Date.now() > 5000 ? t('save.auto.at', { time: fmtHM(autoAt) }) : t('save.auto.pending')) + '<span class="dirty"></span>'; b.title = t('save.tip.dirty', { folder: S.dir.name }); }
     else { b.innerHTML = '✓ ' + t('save.auto.ok', { time: S.lastSaveAt ? fmtHM(S.lastSaveAt) : '' }); b.title = t('save.tip.clean', { folder: S.dir.name }); }
   }
   renderBanner();
@@ -2209,14 +2473,18 @@ function renderBanner() {
   const b = $('#banner');
   let h = '';
   if (S.mode !== 'browser' && !fsOK) h = t('banner.noFs');
+  else if (S.mode === 'hybrid' && S.dir && S.needConnect && !S.lockedBy) h = t('banner.connectHybrid', { folder: esc(S.dir.name) }) + '<button class="btn sm primary" data-m="connect">' + t('save.connect') + '</button>';
   else if (S.mode === 'folder' && S.dir && S.needConnect) h = t('banner.connect', { folder: esc(S.dir.name) }) + '<button class="btn sm primary" data-m="connect">' + t('save.connect') + '</button>';
-  else if (S.mode === 'folder' && S.conflict) h = t('banner.conflict', { folder: esc(S.dir.name) }) + '<button class="btn sm primary" data-m="resolve">' + t('banner.resolve') + '</button>';
+  else if (S.mode !== 'browser' && S.dir && S.lockedBy) h = t(S.mode === 'folder' ? 'banner.locked' : 'banner.lockedHybrid', { folder: esc(S.dir.name), name: esc(lockWho(S.lockedBy)), since: esc(lockSince(S.lockedBy)) }) + '<button class="btn sm" data-m="retryLock">' + t('lock.retry') + '</button><button class="btn sm" data-m="takeLock">' + t('lock.take') + '</button>';
+  else if (S.mode !== 'browser' && S.dir && S.conflict) h = t('banner.conflict', { folder: esc(S.dir.name) }) + '<button class="btn sm primary" data-m="resolve">' + t('banner.resolve') + '</button>';
   else if (S.mode !== 'browser' && !S.dir && S.tasks.size) h = t('banner.noFolder') + '<button class="btn sm" data-m="save">' + t('save.choose') + '</button>';
   else if (S.mode === 'browser' && S.tasks.size && Date.now() - (S.lastExport || 0) > 7 * 86400000) h = t('banner.exportReminder') + '<button class="btn sm" data-m="export">' + t('menu.export') + '</button>';
   b.innerHTML = h;
 }
 function onSaveBtn() {
   if (!S.dir) return saveToFolder({});
+  if (S.mode === 'hybrid' && S.needConnect) return hybridConnect();
+  if (S.mode === 'hybrid' && S.conflict) return syncFolder();
   if (S.mode === 'folder') {
     if (S.needConnect) return connectFolder();
     if (S.conflict) return syncFolder();
@@ -2250,11 +2518,25 @@ function themePicker(cur) {
     '<span class="sw">' + c.map(x => '<i style="background:' + x + '"></i>').join('') + '</span><b>' + t('theme.' + id) + '</b><small>' + t('theme.' + id + '.desc') + '</small></label>').join('') + '</div>';
 }
 
+/* Motyw kolorystyczny – osobne okno z podglądem na żywo */
+function themeModal() {
+  const before = savedTheme();
+  const { box, close } = modal('<h2>' + t('settings.theme') + '</h2><p class="hint">' + t('theme.intro') + '</p>' + themePicker(before) +
+    '<div class="mbtns"><span class="spacer"></span><button class="btn" id="thCancel">' + t('common.cancel') + '</button><button class="btn primary" id="thOk">' + t('common.save') + '</button></div>',
+    { wide: true, onCancel: () => { applyTheme(before); close(); }, onOk: () => ok() });
+  const ok = () => {
+    const th = (box.querySelector('input[name=stheme]:checked') || {}).value || 'auto';
+    try { localStorage.setItem('worklog.theme', th); } catch (er) { }
+    applyTheme(th); close(); fitTagline();
+  };
+  box.addEventListener('change', e => { if (e.target.name === 'stheme') applyTheme(e.target.value); });
+  box.addEventListener('click', e => { if (e.target.id === 'thCancel') { applyTheme(before); close(); } if (e.target.id === 'thOk') ok(); });
+}
+
 /* Ustawienia (i kreator przy pierwszym uruchomieniu) */
 function settingsModal(first) {
   return new Promise(res => {
     let mode = S.mode;
-    const themeBefore = savedTheme();
     const modes = ['browser', 'hybrid', 'folder'];
     const { box, close } = modal(
       '<h2>' + (first ? t('setup.welcome', { app: APP_NAME }) : t('settings.title')) + '</h2>' +
@@ -2263,14 +2545,17 @@ function settingsModal(first) {
       modes.map(m => '<label class="mode' + (!fsOK && m !== 'browser' ? ' dis' : '') + '"><input type="radio" name="smode" value="' + m + '"' + (m === mode ? ' checked' : '') + (!fsOK && m !== 'browser' ? ' disabled' : '') + '><div><b>' + t('mode.' + m) + '</b>' + (m === 'hybrid' ? ' <span class="badge b-todo">' + t('mode.recommended') + '</span>' : '') + '<div class="hint">' + t('mode.' + m + '.desc') + '</div></div></label>').join('') +
       '</div>' + (!fsOK ? '<p class="hint">' + t('banner.noFs') + '</p>' : '') +
       '<div id="sFolder" class="sfolder"><span>' + t('settings.folder') + '</span> <b id="sFolderName"></b> <button class="btn sm" id="sPick">' + t('settings.pickFolder') + '</button><div class="hint">' + t('settings.folderHint') + '</div></div>' +
-      '<h3 class="sec">' + t('settings.theme') + '</h3>' + themePicker(savedTheme()) +
       '<h3 class="sec">' + t('settings.language') + '</h3><select id="sLang"><option value="">' + t('lang.auto') + '</option>' + LANG_CODES.map(c => '<option value="' + c + '"' + (savedLang() === c ? ' selected' : '') + '>' + esc(LANGS[c]._name || c) + '</option>').join('') + '</select>' +
       '<h3 class="sec">' + t('settings.datetime') + '</h3><div class="dtfrow"><label>' + t('settings.dateFmt') + ' <select id="sDateFmt">' + DATE_FMTS.map(f => '<option value="' + f + '"' + (DTF.d === f ? ' selected' : '') + '>' + f + ' (' + dtSample(f, DTF.t).split(' ')[0] + ')</option>').join('') + '</select></label>' +
       '<label>' + t('settings.timeFmt') + ' <select id="sTimeFmt">' + ['24', '12'].map(f => '<option value="' + f + '"' + (DTF.t === f ? ' selected' : '') + '>' + t('settings.time' + f) + ' (' + dtSample(DTF.d, f).split(' ').slice(1).join(' ') + ')</option>').join('') + '</select></label></div>' +
+      '<h3 class="sec">' + t('settings.autosave') + '</h3><div class="dtfrow">' +
+      ['folder', 'hybrid'].map(m => '<label>' + t('settings.autosave.' + m) + ' <select id="sAs_' + m + '">' + AS_OPTS[m].map(v => '<option value="' + v + '"' + (S.autosave[m] === v ? ' selected' : '') + '>' + esc(asLabel(v)) + '</option>').join('') + '</select></label>').join('') +
+      '</div><div class="hint">' + t('settings.autosave.hint') + '</div>' +
+      '<h3 class="sec">' + t('settings.device') + '</h3><input id="sDev" style="width:280px;max-width:100%" placeholder="' + esc(autoDeviceName()) + '" value="' + esc(DEVICE.custom) + '"><div class="hint">' + t('settings.device.hint') + '</div>' +
       '<h3 class="sec">' + t('settings.holidays') + '</h3><select id="sHol"><option value="">' + t('settings.holidays.none') + '</option>' + countryOptions(holiCountry()) + '</select><div class="hint">' + t('settings.holidays.hint') + '</div>' +
       '<h3 class="sec">' + t('settings.work') + '</h3><label class="chk"><input type="checkbox" id="sAuto"' + (S.autoPause ? ' checked' : '') + '> ' + t('menu.autoPause') + '</label>' +
       '<div class="mbtns">' + (first ? '' : '<button class="btn" id="sCancel">' + t('common.cancel') + '</button>') + '<button class="btn primary" id="sOk">' + t(first ? 'setup.start' : 'common.save') + '</button></div>',
-      { onCancel: () => { if (!first) { applyTheme(themeBefore); close(); res(false); } } });
+      { onCancel: () => { if (!first) { close(); res(false); } } });
     const sync = () => {
       $('#sFolder', box).hidden = mode === 'browser';
       $('#sFolderName', box).textContent = S.dir ? S.dir.name : t('settings.noFolder');
@@ -2278,7 +2563,6 @@ function settingsModal(first) {
     sync();
     box.addEventListener('change', e => {
       if (e.target.name === 'smode') { mode = e.target.value; sync(); }
-      if (e.target.name === 'stheme') { applyTheme(e.target.value); if (first) { try { localStorage.setItem('worklog.theme', e.target.value); } catch (er) { } } }
       if (e.target.id === 'sLang') {
         try { localStorage.setItem('worklog.lang', e.target.value); } catch (er) { }
         if (first) location.reload(); // kreator pokaże się ponownie w wybranym języku
@@ -2286,20 +2570,22 @@ function settingsModal(first) {
     });
     box.addEventListener('click', async e => {
       if (e.target.id === 'sPick') { const r = await pickFolder(); sync(); if (r && r.loaded) renderAll(); }
-      if (e.target.id === 'sCancel') { applyTheme(themeBefore); close(); res(false); }
+      if (e.target.id === 'sCancel') { close(); res(false); }
       if (e.target.id === 'sOk') {
         if (mode === 'folder' && !S.dir) { const r = await pickFolder(); sync(); if (!r) return toast(t('settings.needFolder'), true); }
         const langBefore = LANG, langAfter = $('#sLang', box).value;
+        if (S.mode !== 'browser' && mode === 'browser') { await releaseFolderLock(); S.lockedBy = null; }
         S.mode = mode; await meta('mode', mode);
+        DEVICE.name = $('#sDev', box).value;
         S.autoPause = $('#sAuto', box).checked; await meta('autoPause', S.autoPause); $('#optAutoPause').checked = S.autoPause;
         try { localStorage.setItem('worklog.lang', langAfter); } catch (er) { }
         const dfA = $('#sDateFmt', box).value, tfA = $('#sTimeFmt', box).value;
         try { localStorage.setItem('worklog.datefmt', dfA); localStorage.setItem('worklog.timefmt', tfA); } catch (er) { }
         setDtFormat(dfA, tfA);
-        S.holidays = $('#sHol', box).value; await meta('holidays', S.holidays); markDirty();
-        const th = (box.querySelector('input[name=stheme]:checked') || {}).value || 'auto';
-        try { localStorage.setItem('worklog.theme', th); } catch (er) { }
-        applyTheme(th);
+        S.holidays = $('#sHol', box).value; await meta('holidays', S.holidays);
+        const asNew = normAutosave({ folder: $('#sAs_folder', box).value, hybrid: $('#sAs_hybrid', box).value });
+        if (JSON.stringify(asNew) !== JSON.stringify(S.autosave)) { S.autosave = asNew; await meta('autosave', S.autosave); stopAutosave(); }
+        markDirty();
         close();
         if ((langAfter || detectLangAuto()) !== langBefore) { location.reload(); return; }
         if (S.mode === 'folder' && S.dir) await connectFolder(); else if (S.mode === 'hybrid' && S.dir && S.dirty && first) await saveToFolder({});
@@ -2472,7 +2758,7 @@ const countryOptions = sel => [[t('hol.grp.eu'), HOLI_EU], [t('hol.grp.other'), 
    Urlopy / nieobecności i święta – dni wolne
    ========================================================================= */
 const ABS_TYPES = ['vacation', 'sick', 'other'];
-function holiCountry() { return S.holidays == null ? ({ pl: 'PL', de: 'DE' }[LANG] || '') : S.holidays; }
+function holiCountry() { return S.holidays == null ? ({ pl: 'PL', de: 'DE', it: 'IT', es: 'ES', fr: 'FR' }[LANG] || '') : S.holidays; }
 function absenceOn(ms) { const d = ymd(ms); return S.absences.find(a => a.from <= d && d <= a.to) || null; }
 // powód, dla którego dzień jest wolny: { kind: 'abs'|'hol', label } albo null
 function dayOff(ms) {
@@ -3242,9 +3528,12 @@ function menuAction(a) {
   if (a === 'help') helpModal();
   if (a === 'recurring') recurListModal();
   if (a === 'about') aboutModal();
+  if (a === 'theme') themeModal();
+  if (a === 'retryLock') folderLock().then(ok => { if (!ok) toast(t('lock.still', { name: lockWho(S.lockedBy) }), true); });
+  if (a === 'takeLock') takeLock();
   if (a === 'absence') absenceModal();
   if (a === 'holidays') holidayModal();
-  if (a === 'connect') connectFolder();
+  if (a === 'connect') { if (S.mode === 'hybrid') hybridConnect(); else connectFolder(); }
   if (a === 'resolve') syncFolder();
 }
 $('#menu').addEventListener('click', e => {
@@ -3491,7 +3780,7 @@ function tick() {
   renderRunning();
   const x = curTask();
   if (x && info(x).run !== null && $('#dstats')) $('#dstats').innerHTML = statsHtml(x);
-  if (tickN % 60 === 5) recurScan();
+  if (tickN % 60 === 5 && !S.inactive) recurScan();
   if (tickN % 30 === 0) {
     infoCache.clear();
     renderList();
@@ -3505,17 +3794,22 @@ function tick() {
    ========================================================================= */
 async function init() {
   $('#cBarSlot').innerHTML = mdBar('cText');
+  await tabGate();
   try { db = await idbOpen(); }
   catch (e) { $('#banner').textContent = t('err.idb', { msg: e.message }); return; }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   for (const x of await idb.all('tasks')) S.tasks.set(x.id, normalizeTask(x));
-  for (const r of await idb.all('images')) S.images.set(r.id, r);
+  for (const r of await idb.all('images')) {
+    const np = normPath(r.path); if (np !== r.path) { r.path = np; await idb.put('images', r); } // ścieżki sprzed 0.9.3
+    S.images.set(r.id, r);
+  }
   for (const c of await idb.all('cards')) S.cards.set(c.id, normalizeCard(c));
   S.board = normalizeBoard(await idb.get('meta', 'board'));
   S.recurring = ((await idb.get('meta', 'recurring')) || []).map(normalizeRecur);
   S.absences = (await idb.get('meta', 'absences')) || [];
   const hc = await idb.get('meta', 'holidays'); S.holidays = hc === undefined ? null : hc;
-  S.dirty = !!(await idb.get('meta', 'dirty'));
+  S.autosave = normAutosave(await idb.get('meta', 'autosave'));
+  S.dirty = !!(await idb.get('meta', 'dirty')); if (S.dirty) S.dirtySince = Date.now();
   S.dir = (await idb.get('meta', 'dir')) || null;
   S.deleted = (await idb.get('meta', 'deleted')) || [];
   S.autoPause = (await idb.get('meta', 'autoPause')) !== false;
@@ -3531,13 +3825,16 @@ async function init() {
   const draft = await idb.get('meta', 'draft');
   if (draft) { $('#cText').value = draft.text || ''; for (const im of (draft.imgs || [])) if (im.blob) S.pending.push({ blob: im.blob, name: im.name, url: /^image\//.test(im.blob.type || '') ? URL.createObjectURL(im.blob) : '' }); renderPending(); }
   if (S.mode === 'folder' && S.dir && (await permState(S.dir)) !== 'granted') S.needConnect = true;
+  if (S.mode === 'hybrid' && S.dir) { if ((await permState(S.dir)) === 'granted') S.hybridAuto = true; else S.needConnect = true; }
   renderAll();
   setInterval(tick, 1000);
   if (!mode) await settingsModal(true);
   else if (S.mode === 'folder' && S.dir && !S.needConnect) await syncFolder();
   const today = dayStart(Date.now());
   for (const x of [...S.tasks.values()]) { const i = info(x); if (i.st === 'running' && i.run < today) await staleModal(x); }
+  S.ready = true;
   renderAll();
+  if (S.hybridAuto) { S.hybridAuto = false; await hybridConnect(); }
   await recurScan();
 }
 init();

@@ -30,8 +30,9 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 - Szybkie **wyszukiwanie** we wszystkim, bez względu na polskie znaki (`zolw` znajdzie `żółw`).
 - **Zadania cykliczne** z regułami jak w iCalendar („ostatnia sobota miesiąca”, „1. dzień roboczy”, co 2 tygodnie w pn i cz…),
   koniec po N razach albo w dniu; zaległe terminy do zatwierdzenia przy uruchomieniu.
-- **Urlopy / nieobecności** i **kalendarz świąt** dla 39 krajów – Europa, USA, Kanada, Chiny, Indie, Izrael, Japonia, Filipiny, Turcja (wyliczany offline) – zadania cykliczne je uwzględniają,
-  raport dnia je oznacza.
+- **Urlopy / nieobecności** i **kalendarz świąt** dla 39 krajów – Europa, USA, Kanada, Chiny, Indie, Izrael,
+  Japonia, Filipiny, Turcja (wyliczany offline, także kalendarze księżycowe) – zadania cykliczne je uwzględniają,
+  raport dnia je oznacza. ⋯ → Kalendarz świąt odpowiada też na pytanie „gdzie w tym dniu jest wolne?”.
 
 **Tablica Kanban**
 - 5 stanów, konfigurowalne **etapy** w każdym stanie, przeciąganie kart, archiwum.
@@ -43,15 +44,21 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 **Wszędzie**
 - **Markdown** w notatkach, opisach, blokerach i listach oczekiwań, z paskiem formatowania
   i skrótami Ctrl+B / Ctrl+I / Ctrl+K. Wbudowany renderer nigdy nie wykonuje HTML-a z treści.
-- **Języki**: polski, angielski, niemiecki. Wybierane wg języka przeglądarki albo ręcznie;
+- **Języki**: polski, angielski, niemiecki, włoski, hiszpański, francuski. Wybierane wg języka przeglądarki albo ręcznie;
   wszystkie teksty są w `lang/*.js`.
-- **10 motywów kolorystycznych**, m.in. Terminal, root#, Synthwave, Amber i Sepia.
+- **Format daty i godziny** do wyboru: `DD.MM.YYYY` (domyślnie), `DD/MM/YYYY`, `YYYY-MM-DD`, `MM/DD/YYYY`…,
+  zegar 24- lub 12-godzinny – własne pole daty z kalendarzem, niezależne od języka przeglądarki.
+- **10 motywów kolorystycznych** (⋯ → Motyw kolorystyczny), m.in. Terminal, root#, Synthwave, Amber i Sepia.
+- **Bezpiecznie przy kilku oknach i komputerach**: jedna aktywna karta w przeglądarce, blokada folderu (`data.lock`)
+  przed drugą przeglądarką / oknem incognito / komputerem, czytelne rozwiązywanie konfliktów i autozapis do folderu.
 
 ![Kanban](docs/screenshots/kanban-pl.png)
 
 | Karta z blokerami i listą oczekiwań | Raport dnia |
 |---|---|
 | ![Karta](docs/screenshots/card-pl.png) | ![Raport dnia](docs/screenshots/day-pl.png) |
+
+![Zadanie cykliczne](docs/screenshots/recurring-pl.png)
 
 ## Szybki start
 
@@ -72,18 +79,24 @@ Wybierasz przy pierwszym uruchomieniu, później w **⋯ → Ustawienia**:
 | Tryb | Jak działa | Dla kogo |
 |---|---|---|
 | **Tylko przeglądarka** | Wszystko w pamięci przeglądarki (IndexedDB), przetrwa zamknięcie. Kopia przez *Eksport*. | Do wypróbowania; Firefox / Safari |
-| **Hybrydowo** *(zalecany)* | Pracujesz w przeglądarce, przycisk **Zapisz** zapisuje wszystko do folderu na dysku. | Codzienna praca |
-| **Folder** | Każda zmiana zapisuje się sama. Jeśli inny komputer zapisał nowszą wersję, aplikacja zapyta, którą zostawić. | Folder synchronizowany przez OneDrive / Dropbox / udział sieciowy |
+| **Hybrydowo** *(zalecany)* | Pracujesz w przeglądarce, przycisk **Zapisz** i autozapis (domyślnie co 10 min) zapisują wszystko do folderu na dysku. | Codzienna praca |
+| **Folder** | Zmiany zapisują się same (domyślnie co 5 min albo natychmiast). Folder jest blokowany (`data.lock`, także w trybie hybrydowym) – druga przeglądarka nie zapisze do niego, dopóki pierwsza go używa. Przy konflikcie widać, co się różni, a odrzucona wersja trafia do `conflicts/`. | Folder synchronizowany przez OneDrive / Dropbox / udział sieciowy |
 
 Folder dziennika to zwykłe pliki, które można archiwizować albo synchronizować:
 
 ```
 moj-dziennik/
-├── dane.json            # zadania, karty, ustawienia tablicy
-├── dane.poprzednie.json # poprzednia wersja (kopia o jeden krok wstecz)
-├── zrzuty/2026-11/      # zrzuty ekranu
-└── pliki/2026-11/       # inne załączniki
+├── data.json            # zadania, karty, ustawienia tablicy, zadania cykliczne, urlopy
+├── data.previous.json   # poprzednia wersja (kopia o jeden krok wstecz)
+├── data.lock            # blokada: kto teraz używa folderu
+├── conflicts/           # kopie wersji odrzuconych przy konflikcie (do importu)
+├── screenshots/2026-11/ # zrzuty ekranu
+└── files/2026-11/       # inne załączniki
 ```
+
+W jednej przeglądarce aplikacja pracuje tylko w jednej karcie – druga karta pokazuje „Używaj tutaj”. Foldery z wersji
+sprzed 0.9.3 (`dane.json`, `zrzuty/`…) są przy pierwszym dostępie przerabiane automatycznie na nowe nazwy;
+ta konwersja działa do wersji 0.11.x.
 
 ## Przeglądarki
 
@@ -92,7 +105,8 @@ moj-dziennik/
 | Edge, Chrome, Opera, Vivaldi (desktop) | Pełna, łącznie z zapisem do folderu (File System Access API) |
 | Firefox, Safari | Tryb *Tylko przeglądarka* z eksportem/importem do pliku `.json` |
 
-Dane są przechowywane osobno w każdej przeglądarce. Edge i Chrome ich nie współdzielą.
+Dane są przechowywane osobno w każdej przeglądarce (i w każdym profilu). Edge i Chrome ich nie współdzielą,
+a okno prywatne / incognito startuje z pustą pamięcią – jeśli wskażesz w nim ten sam folder, ostrzeże Cię blokada folderu.
 
 ## Prywatność
 
@@ -110,11 +124,23 @@ Cały kod to `0n0-worklog.html` + `lang/*.js`, więc możesz go przeczytać.
 | `Ctrl+S` | Zapisz do folderu |
 | `Ctrl+B` / `Ctrl+I` / `Ctrl+K` | Pogrubienie / kursywa / link |
 
+## Motywy
+
+| Terminal | Synthwave |
+|---|---|
+| ![Terminal](docs/screenshots/theme-terminal.png) | ![Synthwave](docs/screenshots/theme-synthwave.png) |
+| **Domyślny ciemny** | **Sepia** |
+| ![Ciemny](docs/screenshots/theme-dark.png) | ![Sepia](docs/screenshots/theme-sepia.png) |
+
+Każdy motyw to jeden blok zmiennych CSS w `0n0-worklog.html` (`[data-theme="…"]`), więc łatwo dodać własny.
+
 ## Nowy język
 
-1. Skopiuj `lang/en.js` np. jako `lang/fr.js` i zmień `WORKLOG_LANG.en` na `WORKLOG_LANG.fr`.
-2. Przetłumacz wartości. Klucze i `{zmienne}` zostaw bez zmian.
-3. Dodaj `<script src="lang/fr.js"></script>` obok pozostałych plików językowych w `0n0-worklog.html`.
+Dostępne: polski, angielski, niemiecki, włoski, hiszpański, francuski.
+
+1. Skopiuj `lang/en.js` np. jako `lang/pt.js` i zmień `WORKLOG_LANG.en` na `WORKLOG_LANG.pt` (oraz `_name`, `_locale`).
+2. Przetłumacz wartości. Klucze i `{zmienne}` zostaw bez zmian (`|` oddziela formy liczby mnogiej / dni tygodnia).
+3. Dodaj `<script src="lang/pt.js"></script>` obok pozostałych plików językowych w `0n0-worklog.html`.
 
 ## Rozwój
 

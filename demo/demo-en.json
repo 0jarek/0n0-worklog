@@ -1,8 +1,8 @@
 {
- "format": "dziennik-zadan",
- "version": 3,
+ "format": "0n0-worklog",
+ "version": 4,
  "app": "0n0 WorkLog",
- "appVersion": "0.6.2",
+ "appVersion": "0.9.7",
  "savedAt": "2026-11-29T15:00:00.000Z",
  "tasks": [
   {
@@ -578,7 +578,7 @@
  "images": [
   {
    "id": "Idemo0001",
-   "path": "pliki/2026-11/Idemo0001.md",
+   "path": "files/2026-11/Idemo0001.md",
    "name": "migration-plan.md",
    "type": "text/markdown",
    "size": 70,

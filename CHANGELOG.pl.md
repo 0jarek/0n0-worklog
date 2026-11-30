@@ -3,6 +3,58 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.9.7 – 2026-11-30
+- Motywy kolorystyczne przeniesione z Ustawień do osobnej pozycji menu (⋯ → **Motyw kolorystyczny…**, podgląd na żywo,
+  Anuluj/Esc przywraca poprzedni) – okno Ustawień jest krótsze i czytelniejsze.
+
+## 0.9.6 – 2026-11-30
+- **Autozapis do folderu w obu trybach, z ustawianym interwałem**: tryb „Folder” domyślnie co **5 minut**
+  (do wyboru: natychmiast ~2 s, 1–30 min), tryb hybrydowy domyślnie co **10 minut** (do wyboru: wyłączony, 1–30 min).
+  Interwał liczy się od pierwszej niezapisanej zmiany, więc ciągła praca go nie odsuwa. Przycisk pokazuje
+  „Autozapis o 14:25”. Dodatkowo zapis przy przejściu do innej karty lub programu (zmiany starsze niż minuta).
+  Ustawienie jest w pliku dziennika (`data.json` → `settings.autosave`), więc jedzie z folderem na każde urządzenie.
+  Autozapis nigdy nie nadpisuje po cichu: zajęty folder albo nowsza wersja w folderze wstrzymują go i pokazują baner.
+
+## 0.9.4 – 2026-11-30
+- **Tryb hybrydowy łączy się z folderem już na starcie**, a nie dopiero przy pierwszym zapisie. Gdy przeglądarka
+  znów potrzebuje zgody (przy plikach otwieranych z dysku pyta po każdym uruchomieniu), pojawia się baner
+  „Połącz z folderem”; połączenie od razu zajmuje folder (`data.lock`) albo pokazuje, że jest używany w innym oknie /
+  incognito / na innym urządzeniu, i wczytuje nowszą wersję zapisaną gdzie indziej (albo pyta, gdy są lokalne zmiany).
+  Gdy zgoda już jest, dzieje się to samo. Wcześniej okno incognito mogło zająć folder, zanim zwykłe okno się z nim połączyło.
+
+## 0.9.3 – 2026-11-30
+- **Angielskie nazwy plików w folderze dziennika** (aplikacja ma sześć języków, więc folder powinien być neutralny):
+  `data.json`, `data.previous.json`, `data.lock`, `screenshots/`, `files/`, `conflicts/` (wcześniej: `dane.json`,
+  `dane.poprzednie.json`, `dane.lock`, `zrzuty/`, `pliki/`, `konflikty/`). Istniejący folder jest przerabiany automatycznie
+  przy pierwszym dostępie – pliki są przenoszone, ścieżki załączników przepisane, nic więcej się nie zmienia (bez fałszywego konfliktu).
+  **Zaktualizuj aplikację na każdym urządzeniu, które używa folderu** – starsze wersje nie znajdą `data.json`.
+  Stare nazwy są obsługiwane do wersji 0.11.x; **od 0.12 nie będą już przerabiane.**
+- Pole `format` w pliku danych to teraz `0n0-worklog` (starsze pliki i kopie `dziennik-zadan` nadal się wczytują).
+
+## 0.9.2 – 2026-11-30
+- Nowe języki interfejsu: **włoski**, **hiszpański**, **francuski** (wszystkie ~600 tekstów; wybierane wg języka
+  przeglądarki albo w Ustawieniach). Przy tych językach kalendarz świąt domyślnie ustawia się na Włochy / Hiszpanię / Francję.
+
+## 0.9.1 – 2026-11-30
+- Blokada folderu działa też w trybie **Hybrydowym** (nie tylko „Folder”): gdy aplikacja ma dostęp do folderu,
+  trzyma `dane.lock`, a inna sesja – np. **okno prywatne / incognito** albo inny profil przeglądarki, które nie
+  współdzielą niczego ze zwykłymi oknami – nie zapisze do niego bez świadomego przejęcia.
+- Wybór lub wczytanie folderu, który jest używany, najpierw pyta („Folder jest już używany”), zamiast go otworzyć.
+- Komunikaty rozpoznają sesję z tej samej przeglądarki (ta sama nazwa urządzenia) i mówią „w innym oknie lub
+  profilu tej przeglądarki (np. incognito)”.
+
+## 0.9.0 – 2026-11-30
+- **Jedna aktywna karta**: w tej samej przeglądarce aplikacja pracuje tylko w jednej karcie; druga pokazuje
+  „WorkLog jest otwarty w innej karcie” z przyciskiem **Używaj tutaj** – stara karta zapisuje zmiany i ustępuje.
+- **Blokada folderu** w trybie „Folder” (`dane.lock`, odświeżana co minutę, porzucona po 3 minutach):
+  druga przeglądarka/komputer nie zapisuje do używanego folderu – pokazuje, kto go używa i od kiedy,
+  trzyma zmiany lokalnie i synchronizuje, gdy folder się zwolni. „Przejmij…” na wypadek zawieszonej przeglądarki.
+  Tryb hybrydowy ostrzega przed zapisem do folderu zablokowanego przez kogoś innego.
+- **Czytelniejsze konflikty**: kto i kiedy zapisał folder, które zadania/karty są nowsze po każdej stronie;
+  decyzja należy do Ciebie, a odrzucona wersja zostaje jako `konflikty/dane-…json` (do zaimportowania).
+- **Nazwa urządzenia** w Ustawieniach (domyślnie np. „Chrome · Windows”), widoczna w komunikatach blokady
+  i konfliktu; `dane.json` zapisuje `savedBy`.
+
 ## 0.8.0 – 2026-11-30
 - **Zadania cykliczne** (menu ⋯ → Zadania cykliczne albo „Powtarzaj…” przy zadaniu): szablon z tytułem
   (zmienne `{date}` `{day}` `{month}` `{year}` `{week}`), numerem zgłoszenia, tagami, kartą Kanban i opisem/checklistą.

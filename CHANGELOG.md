@@ -5,6 +5,59 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.9.7 – 2026-11-30
+- Colour themes moved out of Settings into their own menu item (⋯ → **Colour theme…**, live preview,
+  Cancel/Esc restores the previous one) – the Settings dialog is shorter and easier to read.
+
+## 0.9.6 – 2026-11-30
+- **Auto-save to the folder in both modes, with a configurable interval**: "Folder" mode every **5 minutes** by default
+  (options: immediately ~2 s, 1–30 min), Hybrid mode every **10 minutes** by default (options: off, 1–30 min).
+  The interval counts from the first unsaved change, so continuous work does not postpone it. The button shows
+  "Auto-save at 14:25". Also saves when you switch to another tab or app (changes older than a minute).
+  The setting lives in the journal file (`data.json` → `settings.autosave`), so it follows the folder to every device.
+  Auto-save never overwrites silently: a locked folder or a newer version in the folder pauses it and shows a banner.
+
+## 0.9.4 – 2026-11-30
+- **Hybrid mode connects to the folder at startup**, not only on the first save. When the browser needs permission
+  again (it asks after every start for files opened from disk), a "Connect to folder" banner appears; connecting
+  immediately claims the folder (`data.lock`) or shows that it is in use in another window / incognito / device,
+  and loads a newer version saved elsewhere (or asks, if there are local changes). With permission already granted
+  this happens automatically. Previously an incognito window could take the folder while the normal window
+  had not connected yet.
+
+## 0.9.3 – 2026-11-30
+- **English file names in the journal folder** (the app has six languages, so the folder should be neutral):
+  `data.json`, `data.previous.json`, `data.lock`, `screenshots/`, `files/`, `conflicts/` (before: `dane.json`,
+  `dane.poprzednie.json`, `dane.lock`, `zrzuty/`, `pliki/`, `konflikty/`). An existing folder is converted automatically
+  on first access – files are moved, attachment paths rewritten, nothing else changes (no false conflict).
+  **Update the app on every device using the folder** – older versions will not find `data.json`.
+  Old folder names are supported until 0.11.x; **from 0.12 they will no longer be converted.**
+- Data file `format` is now `0n0-worklog` (older `dziennik-zadan` files and backups still load).
+
+## 0.9.2 – 2026-11-30
+- New interface languages: **Italiano**, **Español**, **Français** (all ~600 texts; chosen from the browser
+  language or in Settings). With these languages the public-holiday calendar defaults to Italy / Spain / France.
+
+## 0.9.1 – 2026-11-30
+- The folder lock now also works in **Hybrid** mode (not only "Folder"): while the app has access to the
+  folder it holds `dane.lock`, and another session – e.g. a **private / incognito window** or another browser
+  profile, which share nothing with normal windows – cannot save into it without explicitly taking it over.
+- Picking or loading a folder that is in use asks first ("The folder is already in use") instead of opening it.
+- Messages recognise a session from the same browser (same device name) and say "another window or profile
+  of this browser (e.g. incognito)".
+
+## 0.9.0 – 2026-11-30
+- **One active tab**: in the same browser the app works in a single tab; another tab shows
+  "WorkLog is open in another tab" with **Use here** – the old tab saves its changes and steps aside.
+- **Folder lock** in "Folder" mode (`dane.lock`, refreshed every minute, abandoned after 3 minutes):
+  a second browser/computer does not write to a folder in use – it shows who uses it and since when,
+  keeps changes locally and syncs when the folder is released. "Take over…" for a crashed browser.
+  Hybrid mode warns before saving into a folder locked by someone else.
+- **Clearer conflicts**: who saved the folder and when, and which tasks/cards are newer on each side;
+  you decide, and the discarded version is kept as `konflikty/dane-…json` (importable).
+- **Device name** in Settings (default e.g. "Chrome · Windows"), shown in lock and conflict messages;
+  `dane.json` records `savedBy`.
+
 ## 0.8.0 – 2026-11-30
 - **Recurring tasks** (menu ⋯ → Recurring tasks, or "Repeat…" on any task): a template with title
   (variables `{date}` `{day}` `{month}` `{year}` `{week}`), ticket, tags, Kanban card and description/checklist.
