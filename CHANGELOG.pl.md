@@ -3,7 +3,11 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
-## 0.10.1 – w przygotowaniu (nightly)
+## 0.10.1 – 2026-11-30
+**Notatnik** z ulotnymi notatkami i Szufladą na zachowane. Zawiera też wszystko z 0.10.0 (instalacja jako aplikacja,
+nowa ikona, Content-Security-Policy, kopia przed importem, bezpieczne linki i załączniki) – 0.10.0 zostało tego samego
+dnia zastąpione tym wydaniem.
+
 ### 0.10.1-nightly.1 – 2026-11-30 · Notatnik
 - **Notatnik** (przycisk 📝 w nagłówku, **Alt+M**): pływające okno, które można przesuwać i zmieniać jego rozmiar –
   na szybką notatkę bez wybierania zadania. Tytuł opcjonalny, kilka notatek jako zakładki, pozycja i rozmiar zapamiętane.
@@ -14,7 +18,7 @@ Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmienia�
   zadanie z tytułem i treścią notatki), **⧉** wyjęcie do drugiego okna, żeby porównać dwie notatki obok siebie, ↩ powrót.
 - Esc zwija notatnik, Alt+M przywraca go z kursorem w tekście.
 
-## 0.10.0 – 2026-11-30
+## 0.10.0 – 2026-11-30 (zastąpione przez 0.10.1)
 Instalacja jako aplikacja, nowa ikona i runda wzmocnienia bezpieczeństwa (po zewnętrznym przeglądzie kodu).
 Najważniejsze: **instalacja jako aplikacja** z uruchamianiem bez internetu · **nowa ikona** · **Content-Security-Policy**
 (brak połączeń na zewnątrz) · **kopia przed importem** · **bezpieczne linki do plików / udziałów sieciowych**

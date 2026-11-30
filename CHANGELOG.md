@@ -5,7 +5,11 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
-## 0.10.1 – unreleased (nightly)
+## 0.10.1 – 2026-11-30
+**Notepad** with temporary notes and a Drawer for kept ones. Also includes everything from 0.10.0 (install as an app,
+new icon, Content-Security-Policy, backup before import, safe links and attachments) – 0.10.0 was replaced by this
+release on the same day.
+
 ### 0.10.1-nightly.1 – 2026-11-30 · Notepad
 - **Notepad** (📝 button in the header, **Alt+M**): a floating window you can move and resize, for a quick note
   without choosing a task first. Optional title, several notes as tabs, position and size remembered.
@@ -16,7 +20,7 @@ Versions 0.x are beta: the data format and interface may still change
   note's title and text), **⧉** pop out into a second window to compare two notes side by side, ↩ to put it back.
 - Esc minimizes the notepad, Alt+M brings it back with the cursor in the text.
 
-## 0.10.0 – 2026-11-30
+## 0.10.0 – 2026-11-30 (replaced by 0.10.1)
 Install as an app, new icon and a security hardening round (prompted by an external code review).
 Highlights: **install as an app** with offline start · **new icon** · **Content-Security-Policy** (no connections
 to the outside) · **backup before import** · **safe links to files / network shares** (copied, not opened) ·
