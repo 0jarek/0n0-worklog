@@ -4,6 +4,10 @@ Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmienia�
 (dane ze starszych wersji są przenoszone automatycznie).
 
 ## 0.9.9 – w przygotowaniu (nightly)
+### 0.9.9-nightly.2 – 2026-11-30
+- Poprawka: link `file://` z błędnym kodowaniem procentowym (np. `%ZZ`) nie psuje już wyświetlania notatki –
+  ścieżka zostaje taka, jak ją wpisano (zgłoszone w zewnętrznym przeglądzie kodu).
+
 ### 0.9.9-nightly.1 – 2026-11-30 · wzmocnienie bezpieczeństwa, część 1
 - **Linki do plików i udziałów sieciowych** (`\\serwer\udział`, `C:\…`, `file://`) nie są już otwierane – kliknięcie
   kopiuje ścieżkę do schowka („wklej w Eksploratorze”). Otwarcie takiego linku mogło skłonić Windows do połączenia

@@ -6,6 +6,10 @@ Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
 ## 0.9.9 – unreleased (nightly)
+### 0.9.9-nightly.2 – 2026-11-30
+- Fix: a `file://` link with invalid percent-encoding (e.g. `%ZZ`) no longer breaks rendering of the note –
+  the path is kept as typed (reported in an external code review).
+
 ### 0.9.9-nightly.1 – 2026-11-30 · security hardening, part 1
 - **Links to files and network shares** (`\\server\share`, `C:\…`, `file://`) are no longer opened – clicking copies
   the path to the clipboard ("paste it into File Explorer"). Opening such a link could make Windows connect to a foreign

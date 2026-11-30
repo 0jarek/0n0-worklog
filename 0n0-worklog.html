@@ -636,7 +636,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.9.9-nightly.1';
+const APP_VERSION = '0.9.9-nightly.2';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -991,11 +991,12 @@ function safeHref(u) {
   return '';
 }
 // ścieżka plikowa z linku: \\serwer\udział, C:\…, file://serwer/udział, file:///C:/…
+const safeDecode = x => { try { return decodeURIComponent(x); } catch (e) { return x; } }; // błędne %XX → tekst bez zmian
 function filePathOf(u) {
   u = String(u || '').trim();
   if (/^\\\\|^[a-z]:\\/i.test(u)) return u;
-  let m = /^file:\/\/\/([a-z]:.*)$/i.exec(u); if (m) return decodeURIComponent(m[1]).replace(/\//g, '\\');
-  m = /^file:\/\/([^/]+)(\/.*)?$/i.exec(u); if (m) return '\\\\' + m[1] + decodeURIComponent(m[2] || '').replace(/\//g, '\\');
+  let m = /^file:\/\/\/([a-z]:.*)$/i.exec(u); if (m) return safeDecode(m[1]).replace(/\//g, '\\');
+  m = /^file:\/\/([^/]+)(\/.*)?$/i.exec(u); if (m) return '\\\\' + m[1] + safeDecode(m[2] || '').replace(/\//g, '\\');
   return u.replace(/^file:/i, '');
 }
 /* Jedyny sposób tworzenia linków z treści: http(s)/mailto otwierane w nowej karcie, ścieżki plikowe i sieciowe
