@@ -277,7 +277,9 @@ table.sum tfoot td{font-weight:700;border-bottom:0}
 .mbox h2{margin:0 0 12px;font-size:18px}
 .mbox label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);margin-bottom:10px}
 .mbox label.f input,.mbox label.f textarea,.mbox label.f select{color:var(--fg);font-size:14px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row2>*{min-width:0}
+select{max-width:100%;min-width:0;text-overflow:ellipsis}
 .mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 fieldset{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 10px}
 legend{font-size:12px;color:var(--muted);padding:0 4px}
@@ -454,6 +456,53 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 .brand .logo{line-height:20px;font-size:16px}
 .brand small{display:block;white-space:nowrap;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;font-size:9px;line-height:11px;margin-top:2px;color:var(--muted);text-align:center;font-weight:400;letter-spacing:0}
 @media (max-width:1100px){.brand small{display:block}}
+.brand{display:grid;grid-template-columns:auto auto;column-gap:6px;align-items:start}
+.brand .logo{grid-column:1;grid-row:1}.brand small{grid-column:1;grid-row:2}
+.brand .ver{grid-column:2;grid-row:1/3;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:500 9px/1 ui-monospace,Consolas,"Cascadia Mono",monospace;color:var(--muted);white-space:nowrap;cursor:default}
+.brand .ver b{font-weight:700;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);border:1px solid currentColor;border-radius:3px;padding:1px 3px;opacity:.85}
+.rrgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+@media (max-width:820px){.rrgrid{grid-template-columns:1fr}}
+.rrgrid .sec:first-child{margin-top:0}
+.rrrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0;font-size:14px}
+.rrrow input[type=number]{width:64px}
+.rrdays{gap:4px}
+.rrdays label{cursor:pointer}
+.rrdays input{display:none}
+.rrdays span{display:inline-block;min-width:34px;text-align:center;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-size:13px}
+.rrdays input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.rrprev{font-size:13px;line-height:1.7}
+.rrprev .skip{text-decoration:line-through;color:var(--muted)}
+.rrprev .past{color:var(--muted)}
+.rrlist{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.rritem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.rritem.off{opacity:.6}
+.rritem .rrmain{flex:1;min-width:0}
+.rrmiss{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.absadd{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:6px}
+.absadd label.f{margin-bottom:0}
+.abslist{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.absitem{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:6px 10px;font-size:14px}
+.absitem.abs-sick{border-left-color:var(--cancel)}.absitem.abs-other{border-left-color:var(--muted)}
+.absitem.past{opacity:.65}
+.absitem .badge{background:var(--accbg);color:var(--acc)}
+.hlist{display:flex;flex-direction:column;font-size:14px;margin:6px 0 4px}
+.hlist>div{display:grid;grid-template-columns:110px 130px minmax(0,1fr);gap:8px;padding:4px 2px;border-bottom:1px solid var(--line)}
+.hlist>div.past{opacity:.6}.hlist>div.we{color:var(--muted)}
+.hlist>div.muted{display:block;border:0}
+#hWho>div{grid-template-columns:40px 160px minmax(0,1fr)}
+.offday{border-left:4px solid var(--acc);background:var(--accbg)}
+.offday.off-sick{border-left-color:var(--cancel)}.offday.off-hol{border-left-color:var(--pause);background:var(--pausebg)}
+#dSide button.off small{color:var(--acc)}
+.about{text-align:center}
+.about .brand.big{display:inline-block;margin:4px 0 6px}
+.about .brand.big .logo{font-size:22px;line-height:30px;padding:0 10px}
+.about h2{margin:6px 0}
+.about .ver2{font:500 13px ui-monospace,Consolas,monospace;color:var(--muted);vertical-align:middle}
+.about .ver2 b{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);border:1px solid currentColor;border-radius:3px;padding:1px 4px;margin-left:4px}
+.about-links{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.rbadge{font-variant-numeric:tabular-nums}
+.rbadge.late{color:var(--cancel);font-weight:600}
+.recinfo{font-size:13px;margin:-4px 0 10px;color:var(--muted)}
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .theme{border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
 .theme:hover{border-color:var(--acc)}
@@ -470,7 +519,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 </head>
 <body>
 <header>
-  <div class="brand" id="brand"><span class="logo"><span class="org">0n0</span>/worklog<span class="cur">_</span></span><small data-i18n="app.tagline"></small></div>
+  <div class="brand" id="brand"><span class="logo"><span class="org">0n0</span>/worklog<span class="cur">_</span></span><small data-i18n="app.tagline"></small><span class="ver" id="ver"></span></div>
   <nav class="tabs"><button data-view="tasks" class="on" data-i18n="tab.tasks"></button><button data-view="kanban" data-i18n="tab.kanban"></button><button data-view="day" data-i18n="tab.day"></button></nav>
   <div id="running"></div>
   <div class="spacer"></div>
@@ -482,12 +531,17 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
       <button data-m="settings" data-i18n="menu.settings"></button>
       <button data-m="load" data-i18n="menu.load"></button>
       <hr>
+      <button data-m="recurring" data-i18n="menu.recurring"></button>
+      <button data-m="absence" data-i18n="menu.absence"></button>
+      <button data-m="holidays" data-i18n="menu.holidays"></button>
+      <hr>
       <button data-m="export" data-i18n="menu.export"></button>
       <button data-m="import" data-i18n="menu.import"></button>
       <hr>
       <label><input type="checkbox" id="optAutoPause"> <span data-i18n="menu.autoPause"></span></label>
       <hr>
       <button data-m="help" data-i18n="menu.help"></button>
+      <button data-m="about" data-i18n="menu.about"></button>
     </div>
   </div>
 </header>
@@ -545,6 +599,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
         <wl-dt type="date" id="dDate" required></wl-dt>
         <button class="btn" id="dNext" data-i18n-title="day.next">›</button>
         <button class="btn" id="dToday" data-i18n="day.today"></button>
+        <button class="btn" id="dAbs" data-i18n="day.absBtn" data-i18n-title="day.absBtn.tip"></button>
         <h2 id="dTitle"></h2>
         <span class="spacer"></span>
         <button class="btn" id="dCopy" data-i18n="day.copy" data-i18n-title="day.copy.tip"></button>
@@ -571,7 +626,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.7.0';
+const APP_VERSION = '0.8.0';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -623,6 +678,8 @@ function applyStatic(root) {
   document.documentElement.lang = LANG;
   document.title = APP_NAME;
   $('#brand').title = APP_NAME + ' ' + APP_VERSION + ' – ' + t('app.tagline');
+  $('#ver').innerHTML = 'v' + APP_VERSION + (/^0\./.test(APP_VERSION) ? ' <b>beta</b>' : '');
+  $('#ver').title = /^0\./.test(APP_VERSION) ? t('app.beta.tip') : '';
   fitTagline();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTagline);
 }
@@ -687,7 +744,7 @@ const fmtDM = ms => fmtDateF(ms, true) + ' ' + fmtTimeF(ms);
 const fmtD = ms => fmtDateF(ms);
 function dtPattern(kind, sec) {
   const tp = DTF.t === '12' ? 'h:mm' + (sec ? ':ss' : '') + ' AM' : 'HH:mm' + (sec ? ':ss' : '');
-  return DTF.d + (kind === 'date' ? '' : ' ' + tp);
+  return kind === 'time' ? tp : DTF.d + (kind === 'date' ? '' : ' ' + tp);
 }
 // tekst wpisany przez użytkownika -> ms; '' -> null; błąd -> NaN
 function parseDtText(s, kind) {
@@ -695,6 +752,13 @@ function parseDtText(s, kind) {
   if (!s) return null;
   const pm = /p\.?\s*m\.?$/i.test(s), am = /a\.?\s*m\.?$/i.test(s);
   let n = s.match(/\d+/g) || [];
+  if (kind === 'time') {
+    if (n.length === 1 && n[0].length > 2) n = [n[0].slice(0, -2), n[0].slice(-2)];
+    if (!n.length) return NaN;
+    let h = +n[0]; const mi = +(n[1] || 0);
+    if (am || pm) { if (h < 1 || h > 12) return NaN; h %= 12; if (pm) h += 12; }
+    return h > 23 || mi > 59 ? NaN : new Date(2000, 0, 1, h, mi).getTime();
+  }
   if (n[0] && n[0].length === 8) n = (DTF.d[0] === 'Y' ? [n[0].slice(0, 4), n[0].slice(4, 6), n[0].slice(6)] : [n[0].slice(0, 2), n[0].slice(2, 4), n[0].slice(4)]).concat(n.slice(1));
   if (n.length < 3) return NaN;
   let y, m, d;
@@ -724,7 +788,7 @@ class WlDt extends HTMLElement {
     if (Object.prototype.hasOwnProperty.call(this, 'value')) { v0 = this.value; delete this.value; }
     let dis = this.hasAttribute('disabled');
     if (Object.prototype.hasOwnProperty.call(this, 'disabled')) { dis = this.disabled; delete this.disabled; }
-    this._kind = this.getAttribute('type') === 'date' ? 'date' : 'datetime';
+    this._kind = ['date', 'time'].includes(this.getAttribute('type')) ? this.getAttribute('type') : 'datetime';
     this._sec = this.hasAttribute('seconds');
     this.innerHTML = '<input type="text" class="dt-in" autocomplete="off" spellcheck="false"><button type="button" class="dt-btn" tabindex="-1">' + CAL_ICON + '</button>';
     this._in = this.firstElementChild; this._btn = this.lastElementChild;
@@ -740,6 +804,11 @@ class WlDt extends HTMLElement {
   disconnectedCallback() { this.close(); }
   get value() { return this._v || ''; }
   set value(v) {
+    if (this._kind === 'time') {
+      const m = typeof v === 'number' ? [0, new Date(v).getHours(), new Date(v).getMinutes()] : /^(\d{1,2}):(\d\d)/.exec(String(v || ''));
+      this._v = m ? pad(+m[1]) + ':' + pad(+m[2]) : '';
+      return this.refresh();
+    }
     const ms = typeof v === 'number' ? v : pt(String(v || ''));
     this._v = isNaN(ms) ? '' : (this._kind === 'date' ? ymd(ms) : toStr(ms).slice(0, this._sec ? 19 : 16).replace(' ', 'T'));
     this.refresh();
@@ -752,8 +821,8 @@ class WlDt extends HTMLElement {
   focus() { if (this._in) { this._in.focus(); this._in.select(); } }
   refresh() {
     if (!this._in) return;
-    const ms = pt(this._v);
-    this._in.value = isNaN(ms) ? '' : (this._kind === 'date' ? fmtDateF(ms) : fmtDateF(ms) + ' ' + fmtTimeF(ms, this._sec));
+    const ms = !this._v ? NaN : this._kind === 'time' ? pt('2000-01-01 ' + this._v) : pt(this._v);
+    this._in.value = isNaN(ms) ? '' : this._kind === 'time' ? fmtTimeF(ms) : (this._kind === 'date' ? fmtDateF(ms) : fmtDateF(ms) + ' ' + fmtTimeF(ms, this._sec));
     this._in.placeholder = dtPattern(this._kind, this._sec);
     this._in.title = this._in.placeholder;
     this._in.size = Math.max(this._in.placeholder.length, 10) + 1;
@@ -779,13 +848,14 @@ class WlDt extends HTMLElement {
     if (this._pop || this.disabled) return;
     if (WlDt.cur && WlDt.cur !== this) WlDt.cur.close();
     WlDt.cur = this;
-    const cur = pt(this._v), base = isNaN(cur) ? Date.now() : cur, bd = new Date(base);
+    const isT = this._kind === 'time';
+    const cur = isT ? (this._v ? pt(ymd(Date.now()) + ' ' + this._v) : NaN) : pt(this._v), base = isNaN(cur) ? Date.now() : cur, bd = new Date(base);
     const st = { y: bd.getFullYear(), m: bd.getMonth(), sel: isNaN(cur) ? null : dayStart(cur) };
     const isDT = this._kind !== 'date', h12 = DTF.t === '12', H = bd.getHours();
     const num = (cls, val, max) => '<input type="number" class="' + cls + '" min="0" max="' + max + '" value="' + pad(val) + '">';
     const pop = document.createElement('div');
     pop.className = 'dtpop';
-    pop.innerHTML = '<div class="dp-h"><button type="button" class="btn sm" data-dp="-1">‹</button><b></b><button type="button" class="btn sm" data-dp="1">›</button></div><div class="dp-g"></div>' +
+    pop.innerHTML = (isT ? '' : '<div class="dp-h"><button type="button" class="btn sm" data-dp="-1">‹</button><b></b><button type="button" class="btn sm" data-dp="1">›</button></div><div class="dp-g"></div>') +
       (isDT ? '<div class="dp-t">' + t('dt.time') + ' ' + (h12 ? '<input type="number" class="dp-hh" min="1" max="12" value="' + ((H % 12) || 12) + '">' : num('dp-hh', H, 23)) + ':' + num('dp-mi', bd.getMinutes(), 59) +
         (this._sec ? ':' + num('dp-ss', bd.getSeconds(), 59) : '') + (h12 ? '<select class="dp-ap"><option' + (H < 12 ? ' selected' : '') + '>AM</option><option' + (H >= 12 ? ' selected' : '') + '>PM</option></select>' : '') + '</div>' : '') +
       '<div class="dp-f"><button type="button" class="btn sm" data-dpa="now">' + t(isDT ? 'dt.now' : 'dt.today') + '</button>' +
@@ -795,6 +865,7 @@ class WlDt extends HTMLElement {
     const wd = [...Array(7)].map((_, i) => new Date(2024, 0, (sun ? 7 : 1) + i).toLocaleDateString(LOC, { weekday: 'short' }).replace(/\.$/, '').slice(0, 2));
     const today = dayStart(Date.now());
     const grid = () => {
+      if (isT) return;
       $('.dp-h b', pop).textContent = new Date(st.y, st.m, 1).toLocaleDateString(LOC, { month: 'long', year: 'numeric' });
       const first = new Date(st.y, st.m, 1), off = (first.getDay() - (sun ? 0 : 1) + 7) % 7;
       let h = wd.map(w => '<span>' + esc(w) + '</span>').join('');
@@ -846,7 +917,7 @@ class WlDt extends HTMLElement {
       pop.style.top = Math.max(4, top) + 'px';
     };
     place();
-    const fd = $('.dp-g .on', pop) || $('.dp-g .td', pop); if (fd) fd.focus({ preventScroll: true });
+    const fd = $('.dp-g .on', pop) || $('.dp-g .td', pop) || $('.dp-hh', pop); if (fd) fd.focus({ preventScroll: true });
     this._out = e => { if (!pop.contains(e.target) && !this.contains(e.target)) this.close(); };
     this._scr = e => { if (!pop.contains(e.target)) this.close(); };
     document.addEventListener('mousedown', this._out, true);
@@ -1122,7 +1193,7 @@ const S = {
   cur: null, view: 'tasks', q: '', flt: 'open', kq: '', kArch: false, kBlk: false,
   pending: [], dirty: false, changeNo: 0, dir: null, autoPause: true, deleted: [],
   mode: 'hybrid', lastSync: '', lastSaveAt: 0, needConnect: false, conflict: false, saving: false, lastExport: 0,
-  dayMs: dayStart(Date.now()), modal: null
+  dayMs: dayStart(Date.now()), modal: null, recurring: [], absences: [], holidays: null
 };
 const rev = new Map(), infoCache = new Map(), hayCache = new Map(), urlCache = new Map();
 const curTask = () => S.tasks.get(S.cur) || null;
@@ -1468,6 +1539,7 @@ function renderList() {
       if (isOpen(i.st)) {
         if (wt) sub.push(t('list.today') + ' <b>' + fmtDur(wt) + '</b>');
         if (wa) sub.push(t('list.total') + ' <b>' + fmtDur(wa) + '</b>');
+        else if (x.recur) sub.push('<span class="rbadge' + (pt(x.recur.date) < today ? ' late' : '') + '" title="' + esc(t('rr.badge.tip')) + '">🔁 ' + fmtD(pt(x.recur.date)) + '</span>');
         else sub.push(t('list.created') + ' ' + fmtDM(pt(x.created)));
       } else {
         sub.push(t(i.st === 'done' ? 'list.doneAt' : 'list.cancelledAt') + ' ' + (i.end ? fmtDM(i.end) : ''));
@@ -1510,7 +1582,10 @@ function renderDetail() {
   else acts += A('reopen', t('btn.reopen'), '');
   acts += '<div class="dd"><button class="btn" data-dd>' + t('btn.newLinked') + '</button><div class="ddm" hidden>' +
     LINK_KEYS.map(k => '<button data-newlink="' + k + '">' + LK(k, 'short') + '</button>').join('') + '</div></div>';
+  acts += A('recur', '🔁 ' + t('rr.fromTask'), '', t('rr.fromTask.tip'));
   acts += '<span class="spacer"></span>' + A('delete', t('btn.delete'), 'danger', t('btn.delete.tip'));
+  const rtp = x.recur && S.recurring.find(r => r.id === x.recur.id);
+  const recurInfo = x.recur ? '<div class="recinfo">🔁 ' + t('rr.instanceOf', { d: fmtD(pt(x.recur.date)) }) + ' ' + (rtp ? '<a href="#" data-act="recuredit">' + esc(rtp.title) + '</a> <span class="muted">(' + esc(rrDesc(rtp)) + ')</span>' : '<i>' + t('rr.templateDeleted') + '</i>') + '</div>' : '';
 
   let rels = '';
   for (const l of x.links) {
@@ -1545,7 +1620,7 @@ function renderDetail() {
   dc.innerHTML =
     '<div class="dhead"><span class="badge b-' + i.st + '">' + ST(i.st) + '</span><input id="fTitle" class="ftitle" value="' + esc(x.title) + '" title="' + esc(t('f.title.tip')) + '"></div>' +
     '<div class="actions">' + acts + '</div>' +
-    '<div class="stats" id="dstats">' + statsHtml(x) + '</div>' +
+    '<div class="stats" id="dstats">' + statsHtml(x) + '</div>' + recurInfo +
     '<div class="fields">' +
       '<label>' + t('f.ticket') + '<input id="fTicket" value="' + esc(x.ticket) + '"></label>' +
       '<label>' + t('f.tags') + '<input id="fTags" value="' + esc(x.tags.join(', ')) + '" placeholder="' + esc(t('f.tags.ph')) + '"></label>' +
@@ -1588,7 +1663,9 @@ function renderDay() {
   evs.sort((a, b) => a.ms - b.ms);
   const sum = rows.reduce((s, r) => s + r.w, 0), uni = unionDur(ds, de);
   let h = '';
-  if (!rows.length) h = '<div class="card empty">' + t('day.empty') + '</div>';
+  const off = dayOff(ds);
+  if (off) h += '<div class="card offday off-' + (off.kind === 'abs' ? off.type : 'hol') + '"><b>' + (off.kind === 'abs' ? '🏖 ' : '🎉 ') + esc(off.label) + '</b>' + (off.kind === 'hol' ? ' <span class="muted">(' + esc(countryName(holiCountry())) + ')</span>' : '') + (rows.length ? '<span class="muted"> · ' + t('day.workedOnOff') + '</span>' : '') + '</div>';
+  if (!rows.length) { if (!off) h = '<div class="card empty">' + t('day.empty') + '</div>'; }
   else {
     h += '<div class="card"><h4>' + t('day.summary') + '</h4><table class="sum"><thead><tr><th>' + t('day.th.task') + '</th><th>' + t('day.th.ticket') + '</th><th>' + t('day.th.status') + '</th><th class="n">' + t('day.th.time') + '</th></tr></thead><tbody>' +
       rows.map(r => '<tr><td><a href="#" data-goto="' + esc(r.x.id) + '">' + esc(r.x.title) + '</a></td><td>' + esc(r.x.ticket) + '</td><td><span class="badge b-' + info(r.x).st + '">' + ST(info(r.x).st) + '</span></td><td class="n">' + (r.w ? fmtDurL(r.w) : '—') + '</td></tr>').join('') +
@@ -1616,9 +1693,11 @@ function renderDay() {
   const days = new Set();
   for (const x of S.tasks.values()) for (const d of info(x).days) days.add(d);
   days.add(ymd(Date.now()));
+  const td = ymd(Date.now());
+  for (const a of S.absences) for (let d = pt(a.from), n = 0; d <= pt(a.to) && ymd(d) <= td && n < 60; d = addDays(d, 1), n++) days.add(ymd(d));
   $('#dSide').innerHTML = [...days].sort().reverse().slice(0, 40).map(d => {
-    const m = pt(d), u = unionDur(m, addDays(m, 1));
-    return '<button data-day="' + d + '" class="' + (m === ds ? 'on' : '') + '"><span>' + new Date(m).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' }) + '</span><small>' + (u ? fmtDur(u) : '—') + '</small></button>';
+    const m = pt(d), u = unionDur(m, addDays(m, 1)), o = dayOff(m);
+    return '<button data-day="' + d + '" class="' + (m === ds ? 'on' : '') + (o ? ' off' : '') + '"' + (o ? ' title="' + esc(o.label) + '"' : '') + '><span>' + new Date(m).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short' }) + '</span><small>' + (u ? fmtDur(u) : (o ? esc(o.kind === 'abs' ? t('abs.' + o.type) : t('day.holidayShort')) : '—')) + '</small></button>';
   }).join('');
 }
 function dayReportText() {
@@ -1628,7 +1707,8 @@ function dayReportText() {
     if (w > 0 || es.length) rows.push({ x, w, es });
   }
   rows.sort((a, b) => b.w - a.w);
-  let s = fmtDay(ds) + '\n\n';
+  const off = dayOff(ds);
+  let s = fmtDay(ds) + (off ? ' – ' + off.label : '') + '\n\n';
   const autoPrefix = t('ev.autoPause', { title: '' }).trim();
   for (const r of rows) {
     s += '• ' + r.x.title + (r.x.ticket ? ' [' + r.x.ticket + ']' : '') + ' – ' + (r.w ? fmtDurL(r.w) : t('dur.m', { m: 0 })) + ' (' + ST(info(r.x).st).toLowerCase() + ')\n';
@@ -1906,14 +1986,17 @@ async function readRemote(dir) {
   return JSON.parse(await (await readFile(dir, 'dane.json')).text());
 }
 function cleanTask(x) {
-  return { id: x.id, title: x.title, ticket: x.ticket, tags: x.tags, description: x.description, changeDate: x.changeDate, status: x.status, created: x.created, modified: x.modified, links: x.links, cards: x.cards, events: x.events };
+  return { id: x.id, title: x.title, ticket: x.ticket, tags: x.tags, description: x.description, changeDate: x.changeDate, status: x.status, created: x.created, modified: x.modified, links: x.links, cards: x.cards, events: x.events, recur: x.recur || undefined };
 }
 function buildData() {
   return {
-    format: 'dziennik-zadan', version: 3, app: APP_NAME, appVersion: APP_VERSION, savedAt: new Date().toISOString(),
+    format: 'dziennik-zadan', version: 4, app: APP_NAME, appVersion: APP_VERSION, savedAt: new Date().toISOString(),
     tasks: [...S.tasks.values()].map(cleanTask),
     cards: [...S.cards.values()],
     board: S.board,
+    recurring: S.recurring,
+    absences: S.absences,
+    settings: { holidays: S.holidays },
     images: [...S.images.values()].map(r => ({ id: r.id, path: r.path, name: r.name, type: r.type, size: r.size, kind: r.kind || 'image', created: r.created }))
   };
 }
@@ -2028,6 +2111,9 @@ async function replaceAll(data, getBlob) {
   for (const x of data.tasks) { normalizeTask(x); S.tasks.set(x.id, x); await idb.put('tasks', x); }
   for (const c of (data.cards || [])) { normalizeCard(c); S.cards.set(c.id, c); await idb.put('cards', c); }
   S.board = normalizeBoard(data.board); await meta('board', S.board);
+  S.recurring = (Array.isArray(data.recurring) ? data.recurring : []).map(normalizeRecur); await meta('recurring', S.recurring);
+  S.absences = Array.isArray(data.absences) ? data.absences : []; await meta('absences', S.absences);
+  if (data.settings && 'holidays' in data.settings) { S.holidays = data.settings.holidays; await meta('holidays', S.holidays); }
   let i = 0, missing = 0;
   const imgs = data.images || [];
   for (const im of imgs) {
@@ -2181,6 +2267,7 @@ function settingsModal(first) {
       '<h3 class="sec">' + t('settings.language') + '</h3><select id="sLang"><option value="">' + t('lang.auto') + '</option>' + LANG_CODES.map(c => '<option value="' + c + '"' + (savedLang() === c ? ' selected' : '') + '>' + esc(LANGS[c]._name || c) + '</option>').join('') + '</select>' +
       '<h3 class="sec">' + t('settings.datetime') + '</h3><div class="dtfrow"><label>' + t('settings.dateFmt') + ' <select id="sDateFmt">' + DATE_FMTS.map(f => '<option value="' + f + '"' + (DTF.d === f ? ' selected' : '') + '>' + f + ' (' + dtSample(f, DTF.t).split(' ')[0] + ')</option>').join('') + '</select></label>' +
       '<label>' + t('settings.timeFmt') + ' <select id="sTimeFmt">' + ['24', '12'].map(f => '<option value="' + f + '"' + (DTF.t === f ? ' selected' : '') + '>' + t('settings.time' + f) + ' (' + dtSample(DTF.d, f).split(' ').slice(1).join(' ') + ')</option>').join('') + '</select></label></div>' +
+      '<h3 class="sec">' + t('settings.holidays') + '</h3><select id="sHol"><option value="">' + t('settings.holidays.none') + '</option>' + countryOptions(holiCountry()) + '</select><div class="hint">' + t('settings.holidays.hint') + '</div>' +
       '<h3 class="sec">' + t('settings.work') + '</h3><label class="chk"><input type="checkbox" id="sAuto"' + (S.autoPause ? ' checked' : '') + '> ' + t('menu.autoPause') + '</label>' +
       '<div class="mbtns">' + (first ? '' : '<button class="btn" id="sCancel">' + t('common.cancel') + '</button>') + '<button class="btn primary" id="sOk">' + t(first ? 'setup.start' : 'common.save') + '</button></div>',
       { onCancel: () => { if (!first) { applyTheme(themeBefore); close(); res(false); } } });
@@ -2209,6 +2296,7 @@ function settingsModal(first) {
         const dfA = $('#sDateFmt', box).value, tfA = $('#sTimeFmt', box).value;
         try { localStorage.setItem('worklog.datefmt', dfA); localStorage.setItem('worklog.timefmt', tfA); } catch (er) { }
         setDtFormat(dfA, tfA);
+        S.holidays = $('#sHol', box).value; await meta('holidays', S.holidays); markDirty();
         const th = (box.querySelector('input[name=stheme]:checked') || {}).value || 'auto';
         try { localStorage.setItem('worklog.theme', th); } catch (er) { }
         applyTheme(th);
@@ -2232,6 +2320,541 @@ function dtSample(d, tf) {
 function detectLangAuto() {
   for (const l of (navigator.languages || [navigator.language || ''])) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS[c]) return c; }
   return LANGS.en ? 'en' : LANG_CODES[0];
+}
+
+/* =========================================================================
+   Święta państwowe – wyliczane offline (tylko ogólnokrajowe dni wolne od pracy)
+   Reguły: 'MM-DD' stała data · 'E+n' / 'O+n' dni od Wielkanocy zachodniej / prawosławnej ·
+   'nWd@MM' n-ty dzień tygodnia d (1 = pn … 7 = nd) w miesiącu MM, n = -1 ostatni ·
+   'Wd>MM-DD' pierwszy dzień tygodnia d w dniu MM-DD lub później ·
+   opcje: { from, to } – lata obowiązywania, sub – przeniesienie z weekendu na najbliższy dzień roboczy,
+   sunPrev – w niedzielę przesunięte na sobotę
+   ========================================================================= */
+const HOLI = {
+  AT: [['01-01', 'Neujahr'], ['01-06', 'Heilige Drei Könige'], ['E+1', 'Ostermontag'], ['05-01', 'Staatsfeiertag'], ['E+39', 'Christi Himmelfahrt'], ['E+50', 'Pfingstmontag'], ['E+60', 'Fronleichnam'], ['08-15', 'Mariä Himmelfahrt'], ['10-26', 'Nationalfeiertag'], ['11-01', 'Allerheiligen'], ['12-08', 'Mariä Empfängnis'], ['12-25', 'Christtag'], ['12-26', 'Stefanitag']],
+  BE: [['01-01', 'Nieuwjaar / Jour de l\'An'], ['E+1', 'Paasmaandag / Lundi de Pâques'], ['05-01', 'Dag van de Arbeid / Fête du Travail'], ['E+39', 'O.L.H. Hemelvaart / Ascension'], ['E+50', 'Pinkstermaandag / Lundi de Pentecôte'], ['07-21', 'Nationale feestdag / Fête nationale'], ['08-15', 'O.L.V. Hemelvaart / Assomption'], ['11-01', 'Allerheiligen / Toussaint'], ['11-11', 'Wapenstilstand / Armistice'], ['12-25', 'Kerstmis / Noël']],
+  BG: [['01-01', 'Нова година', { sub: 1 }], ['03-03', 'Ден на Освобождението', { sub: 1 }], ['O-2', 'Велики петък'], ['O-1', 'Велика събота'], ['O+0', 'Великден'], ['O+1', 'Великден (понеделник)'], ['05-01', 'Ден на труда', { sub: 1 }], ['05-06', 'Гергьовден', { sub: 1 }], ['05-24', 'Ден на светите Кирил и Методий', { sub: 1 }], ['09-06', 'Ден на Съединението', { sub: 1 }], ['09-22', 'Ден на Независимостта', { sub: 1 }], ['12-24', 'Бъдни вечер', { sub: 1 }], ['12-25', 'Рождество Христово', { sub: 1 }], ['12-26', 'Рождество Христово (втори ден)', { sub: 1 }]],
+  CH: [['01-01', 'Neujahr / Nouvel An'], ['E-2', 'Karfreitag / Vendredi saint'], ['E+1', 'Ostermontag / Lundi de Pâques'], ['E+39', 'Auffahrt / Ascension'], ['E+50', 'Pfingstmontag / Lundi de Pentecôte'], ['08-01', 'Bundesfeier / Fête nationale'], ['12-25', 'Weihnachten / Noël'], ['12-26', 'Stephanstag']],
+  CY: [['01-01', 'Πρωτοχρονιά'], ['01-06', 'Θεοφάνεια'], ['O-48', 'Καθαρά Δευτέρα'], ['03-25', 'Ευαγγελισμός της Θεοτόκου'], ['04-01', 'Εθνική Επέτειος ΕΟΚΑ'], ['O-2', 'Μεγάλη Παρασκευή'], ['O+0', 'Πάσχα'], ['O+1', 'Δευτέρα του Πάσχα'], ['O+2', 'Τρίτη του Πάσχα'], ['05-01', 'Πρωτομαγιά'], ['O+50', 'Αγίου Πνεύματος'], ['08-15', 'Κοίμηση της Θεοτόκου'], ['10-01', 'Ημέρα της Ανεξαρτησίας'], ['10-28', 'Επέτειος του Όχι'], ['12-24', 'Παραμονή Χριστουγέννων'], ['12-25', 'Χριστούγεννα'], ['12-26', 'Σύναξη της Θεοτόκου']],
+  CZ: [['01-01', 'Nový rok, Den obnovy samostatného českého státu'], ['E-2', 'Velký pátek'], ['E+1', 'Velikonoční pondělí'], ['05-01', 'Svátek práce'], ['05-08', 'Den vítězství'], ['07-05', 'Den slovanských věrozvěstů Cyrila a Metoděje'], ['07-06', 'Den upálení mistra Jana Husa'], ['09-28', 'Den české státnosti'], ['10-28', 'Den vzniku samostatného československého státu'], ['11-17', 'Den boje za svobodu a demokracii'], ['12-24', 'Štědrý den'], ['12-25', '1. svátek vánoční'], ['12-26', '2. svátek vánoční']],
+  DE: [['01-01', 'Neujahr'], ['E-2', 'Karfreitag'], ['E+1', 'Ostermontag'], ['05-01', 'Tag der Arbeit'], ['E+39', 'Christi Himmelfahrt'], ['E+50', 'Pfingstmontag'], ['10-03', 'Tag der Deutschen Einheit'], ['12-25', '1. Weihnachtstag'], ['12-26', '2. Weihnachtstag']],
+  DK: [['01-01', 'Nytårsdag'], ['E-3', 'Skærtorsdag'], ['E-2', 'Langfredag'], ['E+0', 'Påskedag'], ['E+1', '2. påskedag'], ['E+26', 'Store bededag', { to: 2023 }], ['E+39', 'Kristi himmelfartsdag'], ['E+49', 'Pinsedag'], ['E+50', '2. pinsedag'], ['06-05', 'Grundlovsdag'], ['12-24', 'Juleaftensdag'], ['12-25', 'Juledag'], ['12-26', '2. juledag']],
+  EE: [['01-01', 'Uusaasta'], ['02-24', 'Iseseisvuspäev'], ['E-2', 'Suur reede'], ['E+0', 'Ülestõusmispühade 1. püha'], ['05-01', 'Kevadpüha'], ['E+49', 'Nelipühade 1. püha'], ['06-23', 'Võidupüha'], ['06-24', 'Jaanipäev'], ['08-20', 'Taasiseseisvumispäev'], ['12-24', 'Jõululaupäev'], ['12-25', 'Esimene jõulupüha'], ['12-26', 'Teine jõulupüha']],
+  ES: [['01-01', 'Año Nuevo'], ['01-06', 'Epifanía del Señor'], ['E-2', 'Viernes Santo'], ['05-01', 'Fiesta del Trabajo'], ['08-15', 'Asunción de la Virgen'], ['10-12', 'Fiesta Nacional de España'], ['11-01', 'Todos los Santos'], ['12-06', 'Día de la Constitución'], ['12-08', 'Inmaculada Concepción'], ['12-25', 'Natividad del Señor']],
+  FI: [['01-01', 'Uudenvuodenpäivä'], ['01-06', 'Loppiainen'], ['E-2', 'Pitkäperjantai'], ['E+0', 'Pääsiäispäivä'], ['E+1', 'Toinen pääsiäispäivä'], ['05-01', 'Vappu'], ['E+39', 'Helatorstai'], ['E+49', 'Helluntaipäivä'], ['W5>06-19', 'Juhannusaatto'], ['W6>06-20', 'Juhannuspäivä'], ['W6>10-31', 'Pyhäinpäivä'], ['12-06', 'Itsenäisyyspäivä'], ['12-24', 'Jouluaatto'], ['12-25', 'Joulupäivä'], ['12-26', 'Tapaninpäivä']],
+  FR: [['01-01', 'Jour de l\'An'], ['E+1', 'Lundi de Pâques'], ['05-01', 'Fête du Travail'], ['05-08', 'Victoire 1945'], ['E+39', 'Ascension'], ['E+50', 'Lundi de Pentecôte'], ['07-14', 'Fête nationale'], ['08-15', 'Assomption'], ['11-01', 'Toussaint'], ['11-11', 'Armistice 1918'], ['12-25', 'Noël']],
+  GB: [['01-01', 'New Year\'s Day', { sub: 1 }], ['E-2', 'Good Friday'], ['E+1', 'Easter Monday'], ['1W1@05', 'Early May bank holiday'], ['-1W1@05', 'Spring bank holiday'], ['-1W1@08', 'Summer bank holiday'], ['12-25', 'Christmas Day', { sub: 1 }], ['12-26', 'Boxing Day', { sub: 1 }]],
+  GR: [['01-01', 'Πρωτοχρονιά'], ['01-06', 'Θεοφάνεια'], ['O-48', 'Καθαρά Δευτέρα'], ['03-25', 'Ευαγγελισμός της Θεοτόκου'], ['O-2', 'Μεγάλη Παρασκευή'], ['O+0', 'Πάσχα'], ['O+1', 'Δευτέρα του Πάσχα'], ['05-01', 'Πρωτομαγιά'], ['O+50', 'Αγίου Πνεύματος'], ['08-15', 'Κοίμηση της Θεοτόκου'], ['10-28', 'Επέτειος του Όχι'], ['12-25', 'Χριστούγεννα'], ['12-26', 'Σύναξη της Θεοτόκου']],
+  HR: [['01-01', 'Nova godina'], ['01-06', 'Bogojavljenje'], ['E+0', 'Uskrs'], ['E+1', 'Uskrsni ponedjeljak'], ['05-01', 'Praznik rada'], ['05-30', 'Dan državnosti', { from: 2020 }], ['06-25', 'Dan državnosti', { to: 2019 }], ['E+60', 'Tijelovo'], ['06-22', 'Dan antifašističke borbe'], ['08-05', 'Dan pobjede i domovinske zahvalnosti'], ['08-15', 'Velika Gospa'], ['11-01', 'Svi sveti'], ['11-18', 'Dan sjećanja na žrtve Domovinskog rata', { from: 2020 }], ['12-25', 'Božić'], ['12-26', 'Sveti Stjepan']],
+  HU: [['01-01', 'Újév'], ['03-15', 'Nemzeti ünnep'], ['E-2', 'Nagypéntek'], ['E+0', 'Húsvétvasárnap'], ['E+1', 'Húsvéthétfő'], ['05-01', 'A munka ünnepe'], ['E+49', 'Pünkösdvasárnap'], ['E+50', 'Pünkösdhétfő'], ['08-20', 'Államalapítás ünnepe'], ['10-23', 'Nemzeti ünnep'], ['11-01', 'Mindenszentek'], ['12-25', 'Karácsony'], ['12-26', 'Karácsony másnapja']],
+  IE: [['01-01', 'New Year\'s Day', { sub: 1 }], ['IE-BRIGID', 'St Brigid\'s Day', { from: 2023 }], ['03-17', 'St Patrick\'s Day', { sub: 1 }], ['E+1', 'Easter Monday'], ['1W1@05', 'May bank holiday'], ['1W1@06', 'June bank holiday'], ['1W1@08', 'August bank holiday'], ['-1W1@10', 'October bank holiday'], ['12-25', 'Christmas Day', { sub: 1 }], ['12-26', 'St Stephen\'s Day', { sub: 1 }]],
+  IT: [['01-01', 'Capodanno'], ['01-06', 'Epifania'], ['E+0', 'Pasqua'], ['E+1', 'Lunedì dell\'Angelo'], ['04-25', 'Festa della Liberazione'], ['05-01', 'Festa del Lavoro'], ['06-02', 'Festa della Repubblica'], ['08-15', 'Ferragosto'], ['10-04', 'San Francesco d\'Assisi', { from: 2026 }], ['11-01', 'Ognissanti'], ['12-08', 'Immacolata Concezione'], ['12-25', 'Natale'], ['12-26', 'Santo Stefano']],
+  LT: [['01-01', 'Naujieji metai'], ['02-16', 'Valstybės atkūrimo diena'], ['03-11', 'Nepriklausomybės atkūrimo diena'], ['E+0', 'Velykos'], ['E+1', 'Antroji Velykų diena'], ['05-01', 'Tarptautinė darbo diena'], ['06-24', 'Joninės'], ['07-06', 'Valstybės diena'], ['08-15', 'Žolinė'], ['11-01', 'Visų šventųjų diena'], ['11-02', 'Vėlinės', { from: 2020 }], ['12-24', 'Kūčios'], ['12-25', 'Kalėdos'], ['12-26', 'Antroji Kalėdų diena']],
+  LU: [['01-01', 'Neijoerschdag'], ['E+1', 'Ouschterméindeg'], ['05-01', 'Dag vun der Aarbecht'], ['05-09', 'Europadag', { from: 2019 }], ['E+39', 'Christi Himmelfaart'], ['E+50', 'Péngschtméindeg'], ['06-23', 'Nationalfeierdag'], ['08-15', 'Léiffrawëschdag'], ['11-01', 'Allerhellgen'], ['12-25', 'Chrëschtdag'], ['12-26', 'Stiefesdag']],
+  LV: [['01-01', 'Jaungada diena'], ['E-2', 'Lielā Piektdiena'], ['E+0', 'Lieldienas'], ['E+1', 'Otrās Lieldienas'], ['05-01', 'Darba svētki'], ['05-04', 'Neatkarības atjaunošanas diena', { sub: 1 }], ['E+49', 'Vasarsvētki'], ['06-23', 'Līgo diena'], ['06-24', 'Jāņu diena'], ['11-18', 'Latvijas Republikas proklamēšanas diena', { sub: 1 }], ['12-24', 'Ziemassvētku vakars'], ['12-25', 'Pirmie Ziemassvētki'], ['12-26', 'Otrie Ziemassvētki'], ['12-31', 'Vecgada diena']],
+  MT: [['01-01', 'New Year\'s Day'], ['02-10', 'Feast of St Paul\'s Shipwreck'], ['03-19', 'Feast of St Joseph'], ['03-31', 'Freedom Day'], ['E-2', 'Good Friday'], ['05-01', 'Worker\'s Day'], ['06-07', 'Sette Giugno'], ['06-29', 'Feast of St Peter and St Paul'], ['08-15', 'Feast of the Assumption'], ['09-08', 'Victory Day'], ['09-21', 'Independence Day'], ['12-08', 'Feast of the Immaculate Conception'], ['12-13', 'Republic Day'], ['12-25', 'Christmas Day']],
+  NL: [['01-01', 'Nieuwjaarsdag'], ['E+0', 'Eerste Paasdag'], ['E+1', 'Tweede Paasdag'], ['04-27', 'Koningsdag', { sunPrev: 1 }], ['05-05', 'Bevrijdingsdag'], ['E+39', 'Hemelvaartsdag'], ['E+49', 'Eerste Pinksterdag'], ['E+50', 'Tweede Pinksterdag'], ['12-25', 'Eerste Kerstdag'], ['12-26', 'Tweede Kerstdag']],
+  NO: [['01-01', 'Første nyttårsdag'], ['E-3', 'Skjærtorsdag'], ['E-2', 'Langfredag'], ['E+0', 'Første påskedag'], ['E+1', 'Andre påskedag'], ['05-01', 'Arbeidernes dag'], ['05-17', 'Grunnlovsdag'], ['E+39', 'Kristi himmelfartsdag'], ['E+49', 'Første pinsedag'], ['E+50', 'Andre pinsedag'], ['12-25', 'Første juledag'], ['12-26', 'Andre juledag']],
+  PL: [['01-01', 'Nowy Rok'], ['01-06', 'Trzech Króli'], ['E+0', 'Wielkanoc'], ['E+1', 'Poniedziałek Wielkanocny'], ['05-01', 'Święto Pracy'], ['05-03', 'Święto Konstytucji 3 Maja'], ['E+49', 'Zielone Świątki'], ['E+60', 'Boże Ciało'], ['08-15', 'Wniebowzięcie NMP'], ['11-01', 'Wszystkich Świętych'], ['11-11', 'Narodowe Święto Niepodległości'], ['12-24', 'Wigilia Bożego Narodzenia', { from: 2025 }], ['12-25', 'Boże Narodzenie'], ['12-26', 'Drugi dzień Bożego Narodzenia']],
+  PT: [['01-01', 'Ano Novo'], ['E-2', 'Sexta-feira Santa'], ['E+0', 'Páscoa'], ['04-25', 'Dia da Liberdade'], ['05-01', 'Dia do Trabalhador'], ['E+60', 'Corpo de Deus'], ['06-10', 'Dia de Portugal'], ['08-15', 'Assunção de Nossa Senhora'], ['10-05', 'Implantação da República'], ['11-01', 'Dia de Todos os Santos'], ['12-01', 'Restauração da Independência'], ['12-08', 'Imaculada Conceição'], ['12-25', 'Natal']],
+  RO: [['01-01', 'Anul Nou'], ['01-02', 'Anul Nou (a doua zi)'], ['01-06', 'Boboteaza', { from: 2024 }], ['01-07', 'Sfântul Ioan Botezătorul', { from: 2024 }], ['01-24', 'Ziua Unirii Principatelor Române'], ['O-2', 'Vinerea Mare'], ['O+0', 'Paștele'], ['O+1', 'A doua zi de Paște'], ['05-01', 'Ziua Muncii'], ['06-01', 'Ziua Copilului'], ['O+49', 'Rusaliile'], ['O+50', 'A doua zi de Rusalii'], ['08-15', 'Adormirea Maicii Domnului'], ['11-30', 'Sfântul Andrei'], ['12-01', 'Ziua Națională a României'], ['12-25', 'Crăciunul'], ['12-26', 'A doua zi de Crăciun']],
+  SE: [['01-01', 'Nyårsdagen'], ['01-06', 'Trettondedag jul'], ['E-2', 'Långfredagen'], ['E+0', 'Påskdagen'], ['E+1', 'Annandag påsk'], ['05-01', 'Första maj'], ['E+39', 'Kristi himmelsfärds dag'], ['E+49', 'Pingstdagen'], ['06-06', 'Sveriges nationaldag'], ['W5>06-19', 'Midsommarafton'], ['W6>06-20', 'Midsommardagen'], ['W6>10-31', 'Alla helgons dag'], ['12-24', 'Julafton'], ['12-25', 'Juldagen'], ['12-26', 'Annandag jul'], ['12-31', 'Nyårsafton']],
+  SI: [['01-01', 'Novo leto'], ['01-02', 'Novo leto'], ['02-08', 'Prešernov dan'], ['E+0', 'Velikonočna nedelja'], ['E+1', 'Velikonočni ponedeljek'], ['04-27', 'Dan upora proti okupatorju'], ['05-01', 'Praznik dela'], ['05-02', 'Praznik dela'], ['E+49', 'Binkoštna nedelja'], ['06-25', 'Dan državnosti'], ['08-15', 'Marijino vnebovzetje'], ['10-31', 'Dan reformacije'], ['11-01', 'Dan spomina na mrtve'], ['12-25', 'Božič'], ['12-26', 'Dan samostojnosti in enotnosti']],
+  SK: [['01-01', 'Deň vzniku Slovenskej republiky'], ['01-06', 'Zjavenie Pána'], ['E-2', 'Veľký piatok'], ['E+1', 'Veľkonočný pondelok'], ['05-01', 'Sviatok práce'], ['05-08', 'Deň víťazstva nad fašizmom'], ['07-05', 'Sviatok svätého Cyrila a Metoda'], ['08-29', 'Výročie SNP'], ['09-01', 'Deň Ústavy SR', { to: 2023 }], ['09-15', 'Sedembolestná Panna Mária'], ['11-01', 'Sviatok všetkých svätých'], ['11-17', 'Deň boja za slobodu a demokraciu'], ['12-24', 'Štedrý deň'], ['12-25', 'Prvý sviatok vianočný'], ['12-26', 'Druhý sviatok vianočný']],
+  // poza Europą – nazwy po angielsku (TR, RS w języku kraju)
+  CA: [['01-01', 'New Year\'s Day', { sub: 1 }], ['E-2', 'Good Friday'], ['E+1', 'Easter Monday'], ['W1<05-24', 'Victoria Day'], ['07-01', 'Canada Day', { sub: 1 }], ['1W1@09', 'Labour Day'], ['09-30', 'National Day for Truth and Reconciliation', { from: 2021 }], ['2W1@10', 'Thanksgiving'], ['11-11', 'Remembrance Day'], ['12-25', 'Christmas Day', { sub: 1 }], ['12-26', 'Boxing Day', { sub: 1 }]],
+  CN: [['01-01', 'New Year\'s Day'], ['C:eve', 'Spring Festival Eve', { from: 2025 }], ['C:1-1', 'Spring Festival'], ['C:1-2', 'Spring Festival (2nd day)'], ['C:1-3', 'Spring Festival (3rd day)'], ['QM', 'Qingming Festival'], ['05-01', 'Labour Day'], ['05-02', 'Labour Day (2nd day)', { from: 2025 }], ['C:5-5', 'Dragon Boat Festival'], ['C:8-15', 'Mid-Autumn Festival'], ['10-01', 'National Day'], ['10-02', 'National Day (2nd day)'], ['10-03', 'National Day (3rd day)']],
+  IL: [['H:Nisan-15', 'Pesach'], ['H:Nisan-21', 'Pesach (7th day)'], ['IL-YH', 'Yom HaAtzmaut (Independence Day)'], ['H:Sivan-6', 'Shavuot'], ['H:Tishri-1', 'Rosh Hashanah'], ['H:Tishri-2', 'Rosh Hashanah (2nd day)'], ['H:Tishri-10', 'Yom Kippur'], ['H:Tishri-15', 'Sukkot'], ['H:Tishri-22', 'Simchat Torah / Shemini Atzeret']],
+  IN: [['01-26', 'Republic Day'], ['E-2', 'Good Friday'], ['I:10-1', 'Id-ul-Fitr (≈)'], ['I:12-10', 'Id-ul-Zuha / Bakrid (≈)'], ['08-15', 'Independence Day'], ['10-02', 'Gandhi Jayanti'], ['12-25', 'Christmas']],
+  JP: [['01-01', 'New Year\'s Day'], ['2W1@01', 'Coming of Age Day'], ['02-11', 'National Foundation Day'], ['02-23', 'Emperor\'s Birthday', { from: 2020 }], ['JP-VE', 'Vernal Equinox Day'], ['04-29', 'Shōwa Day'], ['05-03', 'Constitution Memorial Day'], ['05-04', 'Greenery Day'], ['05-05', 'Children\'s Day'], ['3W1@07', 'Marine Day'], ['08-11', 'Mountain Day', { from: 2016 }], ['3W1@09', 'Respect for the Aged Day'], ['JP-AE', 'Autumnal Equinox Day'], ['2W1@10', 'Sports Day'], ['11-03', 'Culture Day'], ['11-23', 'Labour Thanksgiving Day']],
+  PH: [['01-01', 'New Year\'s Day'], ['C:1-1', 'Chinese New Year'], ['E-3', 'Maundy Thursday'], ['E-2', 'Good Friday'], ['E-1', 'Black Saturday'], ['04-09', 'Araw ng Kagitingan'], ['05-01', 'Labor Day'], ['06-12', 'Independence Day'], ['08-21', 'Ninoy Aquino Day'], ['-1W1@08', 'National Heroes Day'], ['11-01', 'All Saints\' Day'], ['11-30', 'Bonifacio Day'], ['12-08', 'Feast of the Immaculate Conception'], ['12-24', 'Christmas Eve'], ['12-25', 'Christmas Day'], ['12-30', 'Rizal Day'], ['12-31', 'New Year\'s Eve'], ['I:10-1', 'Eid\'l Fitr (≈)'], ['I:12-10', 'Eid\'l Adha (≈)']],
+  RS: [['01-01', 'Nova godina', { subSun: 1 }], ['01-02', 'Nova godina', { subSun: 1 }], ['01-07', 'Božić'], ['02-15', 'Sretenje – Dan državnosti', { subSun: 1 }], ['02-16', 'Sretenje – Dan državnosti', { subSun: 1 }], ['O-2', 'Veliki petak'], ['O-1', 'Velika subota'], ['O+0', 'Vaskrs'], ['O+1', 'Vaskršnji ponedeljak'], ['05-01', 'Praznik rada', { subSun: 1 }], ['05-02', 'Praznik rada', { subSun: 1 }], ['11-11', 'Dan primirja u Prvom svetskom ratu', { subSun: 1 }]],
+  TR: [['01-01', 'Yılbaşı'], ['04-23', 'Ulusal Egemenlik ve Çocuk Bayramı'], ['05-01', 'Emek ve Dayanışma Günü'], ['05-19', 'Atatürk\'ü Anma, Gençlik ve Spor Bayramı'], ['07-15', 'Demokrasi ve Millî Birlik Günü', { from: 2017 }], ['08-30', 'Zafer Bayramı'], ['10-29', 'Cumhuriyet Bayramı'], ['I:10-1', 'Ramazan Bayramı (1. gün)'], ['I:10-2', 'Ramazan Bayramı (2. gün)'], ['I:10-3', 'Ramazan Bayramı (3. gün)'], ['I:12-10', 'Kurban Bayramı (1. gün)'], ['I:12-11', 'Kurban Bayramı (2. gün)'], ['I:12-12', 'Kurban Bayramı (3. gün)'], ['I:12-13', 'Kurban Bayramı (4. gün)']],
+  US: [['01-01', 'New Year\'s Day', { obs: 1 }], ['3W1@01', 'Martin Luther King Jr. Day'], ['3W1@02', 'Washington\'s Birthday'], ['-1W1@05', 'Memorial Day'], ['06-19', 'Juneteenth', { obs: 1, from: 2021 }], ['07-04', 'Independence Day', { obs: 1 }], ['1W1@09', 'Labor Day'], ['2W1@10', 'Columbus Day'], ['11-11', 'Veterans Day', { obs: 1 }], ['4W4@11', 'Thanksgiving Day'], ['12-25', 'Christmas Day', { obs: 1 }]]
+};
+const HOLI_CODES = Object.keys(HOLI);
+const HOLI_EU = ['AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'SK'];
+const HOLI_X = { JP: { subSun: 1, sandwich: 1 }, IL: { weekend: [5, 6] } }; // cechy całego kraju
+const weekendOf = cc => (HOLI_X[cc] && HOLI_X[cc].weekend) || [6, 7];
+const isWeekend = (ms, cc) => weekendOf(cc).includes(isoWd(ms));
+function easterW(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return new Date(y, Math.floor(n / 31) - 1, (n % 31) + 1).getTime();
+}
+function easterO(y) { // kalendarz juliański + 13 dni (1900–2099)
+  const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7, n = d + e + 114;
+  return new Date(y, Math.floor(n / 31) - 1, (n % 31) + 1 + 13).getTime();
+}
+const isoWd = ms => (new Date(ms).getDay() + 6) % 7 + 1; // 1 = poniedziałek … 7 = niedziela
+const daysIn = (y, m) => new Date(y, m + 1, 0).getDate();
+function nthWd(y, m, n, wd) { // n-ty (lub ostatni przy n < 0) dzień tygodnia wd w miesiącu m (0–11)
+  if (n > 0) { const f = new Date(y, m, 1).getTime(), d = addDays(f, (wd - isoWd(f) + 7) % 7 + (n - 1) * 7); return new Date(d).getMonth() === m ? d : null; }
+  const l = new Date(y, m, daysIn(y, m)).getTime();
+  return addDays(l, -((isoWd(l) - wd + 7) % 7));
+}
+// kalendarze księżycowe z Intl (hebrajski, islamski Umm al-Qura, chiński): 'miesiąc-dzień' → dni roku gregoriańskiego
+const calCache = new Map();
+function calDays(cal, y) {
+  const key = cal + y;
+  if (calCache.has(key)) return calCache.get(key);
+  const map = new Map();
+  try {
+    const f = new Intl.DateTimeFormat('en-u-ca-' + cal, { month: cal === 'hebrew' ? 'long' : 'numeric', day: 'numeric', timeZone: 'UTC' });
+    for (let d = Date.UTC(y, 0, 1); d < Date.UTC(y + 1, 0, 1); d += 86400000) {
+      const p = f.formatToParts(new Date(d)), k = p.find(x => x.type === 'month').value + '-' + p.find(x => x.type === 'day').value, g = new Date(d);
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push(new Date(g.getUTCFullYear(), g.getUTCMonth(), g.getUTCDate()).getTime());
+    }
+  } catch (e) { }
+  calCache.set(key, map);
+  return map;
+}
+const calDates = (cal, y, md) => calDays(cal, y).get(md) || [];
+const holiCache = new Map();
+function holidaysOf(cc, y) {
+  const key = cc + y;
+  if (holiCache.has(key)) return holiCache.get(key);
+  const out = [], E = easterW(y), O = easterO(y), X = HOLI_X[cc] || {};
+  const add = (d, name, o) => { if (d != null && new Date(d).getFullYear() === y) out.push({ ms: d, date: ymd(d), name, sub: !!(o.sub || o.subSun || X.subSun), sun: !!(o.subSun || X.subSun) }); };
+  for (const [rule, name, o = {}] of HOLI[cc] || []) {
+    if ((o.from && y < o.from) || (o.to && y > o.to)) continue;
+    let m;
+    if ((m = /^(\d\d)-(\d\d)$/.exec(rule))) {
+      const d = new Date(y, m[1] - 1, +m[2]).getTime();
+      if (o.sunPrev && isoWd(d) === 7) add(addDays(d, -1), name, o); else add(d, name, o);
+      if (o.obs) for (const yy of [y, y + 1]) { // USA: sobota → piątek, niedziela → poniedziałek
+        const dd = new Date(yy, m[1] - 1, +m[2]).getTime(), w = isoWd(dd);
+        if (w >= 6) add(addDays(dd, w === 6 ? -1 : 1), name + ' (' + t('hol.observed') + ')', {});
+      }
+    }
+    else if ((m = /^([EO])([+-]\d+)$/.exec(rule))) add(addDays(m[1] === 'E' ? E : O, +m[2]), name, o);
+    else if ((m = /^(-?\d)W(\d)@(\d\d)$/.exec(rule))) add(nthWd(y, m[3] - 1, +m[1], +m[2]), name, o);
+    else if ((m = /^W(\d)([<>])(\d\d)-(\d\d)$/.exec(rule))) { const f = new Date(y, m[3] - 1, +m[4]).getTime(); add(m[2] === '>' ? addDays(f, (+m[1] - isoWd(f) + 7) % 7) : addDays(f, -((isoWd(f) - +m[1] + 7) % 7)), name, o); }
+    else if ((m = /^H:(\w+)-(\d+)$/.exec(rule))) calDates('hebrew', y, m[1] + '-' + m[2]).forEach(d => add(d, name, o));
+    else if ((m = /^I:(\d+)-(\d+)$/.exec(rule))) calDates('islamic-umalqura', y, m[1] + '-' + m[2]).forEach(d => add(d, name, o));
+    else if ((m = /^C:(\d+)-(\d+)$/.exec(rule))) calDates('chinese', y, m[1] + '-' + m[2]).forEach(d => add(d, name, o));
+    else if (rule === 'C:eve') calDates('chinese', y + 1, '1-1').concat(calDates('chinese', y, '1-1')).forEach(d => add(addDays(d, -1), name, o));
+    else if (rule === 'QM') { const yy = y % 100; add(new Date(y, 3, Math.floor(yy * 0.2422 + 4.81) - Math.floor(yy / 4)).getTime(), name, o); }
+    else if (rule === 'JP-VE' || rule === 'JP-AE') { const k = y - 1980; add(new Date(y, rule === 'JP-VE' ? 2 : 8, Math.floor((rule === 'JP-VE' ? 20.8431 : 23.2488) + 0.242194 * k - Math.floor(k / 4))).getTime(), name, o); }
+    else if (rule === 'IL-YH') calDates('hebrew', y, 'Iyar-5').forEach(d => { const w = isoWd(d); add(w === 5 ? addDays(d, -1) : w === 6 ? addDays(d, -2) : w === 1 ? addDays(d, 1) : d, name, o); });
+    else if (rule === 'IE-BRIGID') add(new Date(y, 1, 1).getDay() === 5 ? new Date(y, 1, 1).getTime() : nthWd(y, 1, 1, 1), name, o);
+  }
+  // dni zastępcze za święta w weekend (sub) albo w niedzielę (subSun)
+  const taken = new Set(out.filter(h => !isWeekend(h.ms, cc)).map(h => h.date));
+  for (const h of out.filter(h => h.sub && (h.sun ? isoWd(h.ms) === 7 : isWeekend(h.ms, cc))).sort((a, b) => a.ms - b.ms)) {
+    let d = addDays(h.ms, 1); while ((!h.sun && isWeekend(d, cc)) || taken.has(ymd(d)) || out.some(o => o.date === ymd(d))) d = addDays(d, 1);
+    taken.add(ymd(d)); out.push({ ms: d, date: ymd(d), name: h.name + ' (' + t('hol.subst') + ')' });
+  }
+  if (X.sandwich) { // Japonia: dzień pomiędzy dwoma świętami też jest wolny
+    const ds = new Set(out.map(h => h.date));
+    for (const h of out.slice()) { const m1 = addDays(h.ms, 1), m2 = addDays(h.ms, 2); if (!ds.has(ymd(m1)) && ds.has(ymd(m2)) && isoWd(m1) !== 7) { ds.add(ymd(m1)); out.push({ ms: m1, date: ymd(m1), name: 'Citizens\' Holiday' }); } }
+  }
+  out.sort((a, b) => a.ms - b.ms);
+  holiCache.set(key, out);
+  return out;
+}
+function holidayIn(cc, ms) {
+  if (!cc || !HOLI[cc]) return null;
+  const d = ymd(ms);
+  return holidaysOf(cc, new Date(ms).getFullYear()).find(h => h.date === d) || null;
+}
+let regionNames = null;
+try { regionNames = new Intl.DisplayNames([LOC], { type: 'region' }); } catch (e) { }
+const countryName = cc => { try { return (regionNames && regionNames.of(cc)) || cc; } catch (e) { return cc; } };
+const countriesSorted = () => HOLI_CODES.slice().sort((a, b) => countryName(a).localeCompare(countryName(b), LOC));
+// <option> pogrupowane: Europa / pozostałe
+const countryOptions = sel => [[t('hol.grp.eu'), HOLI_EU], [t('hol.grp.other'), HOLI_CODES.filter(c => !HOLI_EU.includes(c))]].map(([g, cs]) =>
+  '<optgroup label="' + esc(g) + '">' + cs.slice().sort((a, b) => countryName(a).localeCompare(countryName(b), LOC)).map(c => '<option value="' + c + '"' + (c === sel ? ' selected' : '') + '>' + esc(countryName(c)) + '</option>').join('') + '</optgroup>').join('');
+
+/* =========================================================================
+   Urlopy / nieobecności i święta – dni wolne
+   ========================================================================= */
+const ABS_TYPES = ['vacation', 'sick', 'other'];
+function holiCountry() { return S.holidays == null ? ({ pl: 'PL', de: 'DE' }[LANG] || '') : S.holidays; }
+function absenceOn(ms) { const d = ymd(ms); return S.absences.find(a => a.from <= d && d <= a.to) || null; }
+// powód, dla którego dzień jest wolny: { kind: 'abs'|'hol', label } albo null
+function dayOff(ms) {
+  const a = absenceOn(ms);
+  if (a) return { kind: 'abs', type: a.type, label: t('abs.' + a.type) + (a.note ? ' – ' + a.note : '') };
+  const h = holidayIn(holiCountry(), ms);
+  return h ? { kind: 'hol', label: h.name } : null;
+}
+const isWorkday = ms => !isWeekend(ms, holiCountry()) && !holidayIn(holiCountry(), ms);
+async function saveAbsences() { S.absences.sort((a, b) => b.from.localeCompare(a.from)); await meta('absences', S.absences); markDirty(); }
+
+/* =========================================================================
+   Zadania cykliczne – szablony i reguły powtarzania (wzorowane na RRULE / RFC 5545)
+   Szablon: { id, title, ticket, tags, description, cards, active, start 'YYYY-MM-DD', time 'HH:mm'|'',
+     rule: { freq: daily|weekly|monthly|yearly, interval, days:[1..7], month 1..12,
+             md: day|nth|last|wd, day, nth (1..4|-1), wd 1..7, wdn (1..5|-1) },
+     end: { type: never|count|until, count, until }, onOff: skip|move|ignore,
+     handled 'YYYY-MM-DD' (wszystkie terminy do tego dnia rozstrzygnięte), skip: ['YYYY-MM-DD'] }
+   ========================================================================= */
+function tp(key, n) { // forma liczby mnogiej: 'jeden|kilka|wiele'
+  const f = t(key).split('|');
+  let i = n === 1 ? 0 : 1;
+  if (LANG === 'pl' && n !== 1) { const a = n % 10, b = n % 100; i = a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2; }
+  return f[Math.min(i, f.length - 1)];
+}
+const wdName = wd => t('rr.wdNames').split('|')[wd - 1];
+const wdShort = wd => t('rr.wdShort').split('|')[wd - 1];
+const monthName = m => new Date(2026, m - 1, 1).toLocaleDateString(LOC, { month: 'long' });
+function normalizeRecur(r) {
+  r.rule = Object.assign({ freq: 'weekly', interval: 1, days: [], month: 1, md: 'day', day: 1, nth: 1, wd: 1, wdn: 1 }, r.rule || {});
+  r.end = Object.assign({ type: 'never', count: 10, until: '' }, r.end || {});
+  for (const k of ['title', 'ticket', 'description', 'time', 'handled']) if (r[k] == null) r[k] = '';
+  for (const k of ['tags', 'cards', 'skip']) if (!Array.isArray(r[k])) r[k] = [];
+  if (!r.start) r.start = ymd(Date.now());
+  if (!r.onOff) r.onOff = 'skip';
+  if (r.active == null) r.active = true;
+  return r;
+}
+function rrDayInMonth(y, m, r) { // m: 0–11
+  const n = daysIn(y, m);
+  if (r.md === 'last') return new Date(y, m, n).getTime();
+  if (r.md === 'nth') return nthWd(y, m, +r.nth, +r.wd);
+  if (r.md === 'wd') {
+    const w = []; for (let d = 1; d <= n; d++) { const ms = new Date(y, m, d).getTime(); if (isWorkday(ms)) w.push(ms); }
+    return (+r.wdn < 0 ? w[w.length - 1] : w[+r.wdn - 1]) || null;
+  }
+  return new Date(y, m, Math.min(Math.max(1, +r.day || 1), n)).getTime(); // dzień 31 w krótszym miesiącu = ostatni dzień
+}
+// kolejne terminy wg reguły (dni, bez godziny) od startu do toMs włącznie, z uwzględnieniem końca serii
+function rrBases(x, toMs) {
+  const r = x.rule, st = pt(x.start), out = [], iv = Math.max(1, +r.interval || 1);
+  if (isNaN(st)) return out;
+  const max = x.end.type === 'count' ? Math.max(1, +x.end.count || 1) : Infinity;
+  const lim = Math.min(toMs, x.end.type === 'until' && x.end.until ? pt(x.end.until) : Infinity);
+  const add = d => { if (d != null && d >= st && d <= lim && out.length < max) out.push(d); };
+  if (r.freq === 'daily') for (let d = st; d <= lim && out.length < max; d = addDays(d, iv)) add(d);
+  else if (r.freq === 'weekly') {
+    const days = (r.days && r.days.length ? r.days : [isoWd(st)]).map(Number).sort();
+    for (let w = addDays(st, 1 - isoWd(st)); w <= lim && out.length < max; w = addDays(w, 7 * iv)) for (const wd of days) add(addDays(w, wd - 1));
+  } else if (r.freq === 'monthly') {
+    const s = new Date(st);
+    for (let k = 0; out.length < max; k += iv) { const f = new Date(s.getFullYear(), s.getMonth() + k, 1); if (f.getTime() > lim) break; add(rrDayInMonth(f.getFullYear(), f.getMonth(), r)); }
+  } else {
+    for (let y = new Date(st).getFullYear(); out.length < max; y += iv) { if (new Date(y, r.month - 1, 1).getTime() > lim) break; add(rrDayInMonth(y, r.month - 1, r)); }
+  }
+  return out;
+}
+// termin faktyczny: dzień wolny → pomiń / przesuń na pierwszy dzień niewolny / utwórz mimo to
+function rrEffective(x, base) {
+  const off = dayOff(base);
+  if (!off || x.onOff === 'ignore') return { date: base, off };
+  if (x.onOff === 'skip') return { date: null, off };
+  let d = base; for (let i = 0; i < 400 && dayOff(d); i++) d = addDays(d, 1);
+  return { date: d, off, moved: true };
+}
+function rrNext(x, n, from) {
+  const out = [], seen = new Set();
+  for (const b of rrBases(x, addDays(from, 800))) {
+    const e = rrEffective(x, b);
+    if (e.date != null) { if (seen.has(e.date)) continue; seen.add(e.date); } // przesunięty termin pokrywa się z innym – jeden na dzień
+    if ((e.date != null ? e.date : b) < from) continue;
+    out.push(Object.assign({ base: b }, e));
+    if (out.length >= n) break;
+  }
+  return out;
+}
+function isoWeek(ms) { const d = new Date(ms); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7); const w1 = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - w1) / 86400000 - 3 + (w1.getDay() + 6) % 7) / 7); }
+function rrTitle(s, ms) {
+  const d = new Date(ms);
+  return String(s || '').replace(/\{(date|day|month|year|week)\}/g, (m, k) => ({ date: fmtD(ms), day: pad(d.getDate()), month: pad(d.getMonth() + 1), year: d.getFullYear(), week: pad(isoWeek(ms)) })[k]);
+}
+function rrDesc(x) {
+  const r = x.rule, n = Math.max(1, +r.interval || 1);
+  let s = n === 1 ? t('rr.every1.' + r.freq) : t('rr.everyN', { n, unit: tp('rr.unit.' + r.freq, n) });
+  const inMonth = () => r.md === 'last' ? t('rr.md.lastDay') : r.md === 'nth' ? (+r.nth < 0 ? t('rr.lastWd').split('|')[r.wd - 1] : r.nth + '. ' + wdName(r.wd))
+    : r.md === 'wd' ? (+r.wdn < 0 ? t('rr.md.lastWork') : t('rr.md.nthWork', { n: r.wdn })) : t('rr.md.dayN', { n: r.day });
+  if (r.freq === 'weekly') s += ' · ' + (r.days.length ? r.days.slice().sort().map(wdShort).join(', ') : wdShort(isoWd(pt(x.start))));
+  else if (r.freq === 'monthly') s += ' · ' + inMonth();
+  else if (r.freq === 'yearly') s += ' · ' + monthName(r.month) + ', ' + inMonth();
+  if (x.time) s += ' · ' + fmtTimeF(pt(ymd(Date.now()) + ' ' + x.time));
+  if (x.end.type === 'count') s += ' · ' + t('rr.endCountShort', { n: x.end.count });
+  if (x.end.type === 'until' && x.end.until) s += ' · ' + t('rr.endUntilShort', { d: fmtD(pt(x.end.until)) });
+  return s;
+}
+async function saveRecurring() { await meta('recurring', S.recurring); markDirty(); }
+const recurTaskExists = (x, d) => [...S.tasks.values()].some(y => y.recur && y.recur.id === x.id && y.recur.base === d);
+const recurDateTaken = (x, d) => [...S.tasks.values()].some(y => y.recur && y.recur.id === x.id && y.recur.date === d);
+async function createFromTemplate(x, base, date) {
+  const tm = /^(\d\d):(\d\d)$/.exec(x.time || '');
+  const at = date + (tm ? (+tm[1] * 60 + +tm[2]) * 60000 : 0);
+  const y = normalizeTask({
+    id: 'T' + uid(), title: rrTitle(x.title, date) || t('task.untitled'), ticket: x.ticket, tags: x.tags.slice(), description: x.description,
+    changeDate: '', links: [], cards: x.cards.filter(c => S.cards.has(c)), events: [], status: 'todo', created: toStr(at), modified: '',
+    recur: { id: x.id, base: ymd(base), date: ymd(date) }
+  });
+  await saveTask(y);
+  return y;
+}
+// przesuwa znacznik 'handled' przez kolejne rozstrzygnięte terminy
+function recurCompact(x) {
+  const lim = dayStart(Date.now());
+  for (const b of rrBases(x, lim)) {
+    const d = ymd(b);
+    if (x.handled && d <= x.handled) continue;
+    if (x.skip.includes(d) || recurTaskExists(x, d)) { x.handled = d; x.skip = x.skip.filter(s => s !== d); continue; }
+    break;
+  }
+}
+// sprawdzenie terminów: dzisiejsze tworzy od razu, zaległe zwraca do decyzji użytkownika
+let recurAsked = false;
+async function recurScan(opts) {
+  opts = opts || {};
+  const now = Date.now(), today = dayStart(now), missed = [];
+  let created = 0, changed = false;
+  for (const x of S.recurring) {
+    if (!x.active) continue;
+    const h0 = x.handled, s0 = x.skip.length, seen = new Set();
+    for (const b of rrBases(x, today)) {
+      const d = ymd(b);
+      if ((x.handled && d <= x.handled) || x.skip.includes(d) || recurTaskExists(x, d)) continue;
+      const e = rrEffective(x, b);
+      if (e.date == null) { x.skip.push(d); continue; } // dzień wolny – pominięte bez pytania
+      if (e.date > today) break;
+      if (seen.has(e.date) || recurDateTaken(x, ymd(e.date))) { x.skip.push(d); continue; } // ten dzień ma już termin z tej serii
+      seen.add(e.date);
+      if (e.date === today) {
+        const tm = /^(\d\d):(\d\d)$/.exec(x.time || '');
+        if (tm && now < today + (+tm[1] * 60 + +tm[2]) * 60000) break;
+        await createFromTemplate(x, b, e.date); created++;
+      } else missed.push({ x, base: b, date: e.date, moved: e.moved });
+    }
+    recurCompact(x);
+    if (x.handled !== h0 || x.skip.length !== s0) changed = true;
+  }
+  if (changed || created) await saveRecurring();
+  if (created) { renderList(); if (S.view === 'day') renderDay(); toast(t('rr.createdToday', { n: created })); }
+  if (missed.length && !S.modal && (!recurAsked || opts.ask)) { recurAsked = true; await catchUpModal(missed); }
+}
+function catchUpModal(list) {
+  return new Promise(res => {
+    list.sort((a, b) => a.date - b.date);
+    const { box, close } = modal(
+      '<h2>' + t('rr.missed.title') + '</h2><p>' + t('rr.missed.text', { n: list.length }) + '</p>' +
+      '<div class="rrmiss">' + list.map((m, i) => '<label class="chk"><input type="checkbox" data-mi="' + i + '" checked> <b>' + esc(rrTitle(m.x.title, m.date)) + '</b> <span class="muted">' +
+        esc(fmtDay(m.date)) + (m.moved ? ' · ' + t('rr.movedFrom', { d: fmtD(m.base) }) : '') + '</span></label>').join('') + '</div>' +
+      '<div class="hint" style="margin:8px 0"><a href="#" id="mAll">' + t('rr.missed.all') + '</a> · <a href="#" id="mNone">' + t('rr.missed.none') + '</a></div>' +
+      '<div class="mbtns"><button class="btn" id="mLater">' + t('rr.missed.later') + '</button><span class="spacer"></span><button class="btn" id="mSkip">' + t('rr.missed.skipAll') + '</button><button class="btn primary" id="mOk">' + t('rr.missed.add') + '</button></div>',
+      { onCancel: () => { close(); res(); } });
+    const apply = async all => {
+      const sel = $$('[data-mi]', box).map(c => all !== false && c.checked);
+      let n = 0;
+      for (let i = 0; i < list.length; i++) {
+        const m = list[i];
+        if (sel[i]) { await createFromTemplate(m.x, m.base, m.date); n++; } else m.x.skip.push(ymd(m.base));
+      }
+      S.recurring.forEach(recurCompact);
+      await saveRecurring();
+      close(); renderAll();
+      toast(t('rr.missed.done', { n, s: list.length - n }));
+      res();
+    };
+    box.addEventListener('click', e => {
+      if (e.target.id === 'mAll' || e.target.id === 'mNone') { e.preventDefault(); $$('[data-mi]', box).forEach(c => { c.checked = e.target.id === 'mAll'; }); }
+      if (e.target.id === 'mLater') { close(); res(); }
+      if (e.target.id === 'mSkip') apply(false);
+      if (e.target.id === 'mOk') apply(true);
+    });
+  });
+}
+function cardOptions(sel) {
+  return '<option value="">' + t('common.noneOpt') + '</option>' + S.board.cols.map((col, ci) => {
+    const cs = [...S.cards.values()].filter(c => c.col === ci && !c.archived).sort((a, b) => a.order - b.order);
+    return cs.length ? '<optgroup label="' + esc(col.name) + '">' + cs.map(c => '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.title) + (c.stage ? ' (' + esc(c.stage) + ')' : '') + '</option>').join('') + '</optgroup>' : '';
+  }).join('');
+}
+function recurListModal() {
+  const { box, close } = modal('<div id="rrl"></div>', { wide: true });
+  const draw = () => {
+    const today = dayStart(Date.now());
+    const arr = S.recurring.slice().sort((a, b) => a.title.localeCompare(b.title, LOC));
+    $('#rrl', box).innerHTML = '<h2>' + t('rr.title') + '</h2><p class="hint">' + t('rr.intro') + '</p>' +
+      (arr.length ? '<div class="rrlist">' + arr.map(x => {
+        const nx = x.active ? rrNext(x, 1, today)[0] : null;
+        const nTasks = [...S.tasks.values()].filter(y => y.recur && y.recur.id === x.id).length;
+        return '<div class="rritem' + (x.active ? '' : ' off') + '"><div class="rrmain"><b>' + esc(x.title || t('task.untitled')) + '</b>' + (x.active ? '' : ' <span class="badge b-paused">' + t('rr.inactive') + '</span>') +
+          '<div class="tsub"><span>🔁 ' + esc(rrDesc(x)) + '</span>' + (nx ? '<span>' + t('rr.next', { d: fmtD(nx.date != null ? nx.date : nx.base) }) + '</span>' : (x.active ? '<span>' + t('rr.ended') + '</span>' : '')) +
+          '<span>' + t('rr.instances', { n: nTasks }) + '</span></div></div>' +
+          '<button class="btn sm" data-rre="' + esc(x.id) + '">' + t('rr.edit') + '</button></div>';
+      }).join('') + '</div>' : '<div class="empty">' + t('rr.none') + '</div>') +
+      '<div class="mbtns"><button class="btn" id="rrNew">' + t('rr.new') + '</button><span class="spacer"></span><button class="btn primary" id="rrClose">' + t('common.close') + '</button></div>';
+  };
+  draw();
+  box.addEventListener('click', async e => {
+    const ed = e.target.closest('[data-rre]');
+    if (ed) { close(); recurEditModal(S.recurring.find(x => x.id === ed.dataset.rre)); }
+    if (e.target.id === 'rrNew') { close(); recurEditModal(null); }
+    if (e.target.id === 'rrClose') close();
+  });
+}
+function recurEditModal(x, from) {
+  const isNew = !x;
+  const src = from ? { title: from.title, ticket: from.ticket, tags: from.tags.slice(), description: from.description, cards: from.cards.slice() } : {};
+  const r0 = normalizeRecur(x ? JSON.parse(JSON.stringify(x)) : Object.assign({ id: 'R' + uid(), rule: { freq: 'weekly', days: [isoWd(Date.now())], day: new Date().getDate(), month: new Date().getMonth() + 1, wd: isoWd(Date.now()) } }, src));
+  const sel = (id, opts, v) => '<select id="' + id + '">' + opts.map(([k, l]) => '<option value="' + k + '"' + (String(k) === String(v) ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select>';
+  const R = r0.rule;
+  const wdOpts = [1, 2, 3, 4, 5, 6, 7].map(i => [i, wdName(i)]);
+  const { box, close } = modal(
+    '<h2>' + t(isNew ? 'rr.newTitle' : 'rr.editTitle') + '</h2>' +
+    '<div class="rrgrid"><div>' +
+      '<label class="f">' + t('nt.titleF') + '<input id="rTitle" autocomplete="off" value="' + esc(r0.title) + '"></label><div class="hint" style="margin:-6px 0 10px">' + t('rr.vars') + '</div>' +
+      '<div class="row2"><label class="f">' + t('f.ticket') + '<input id="rTicket" value="' + esc(r0.ticket) + '"></label><label class="f">' + t('f.tags') + '<input id="rTags" value="' + esc(r0.tags.join(', ')) + '"></label></div>' +
+      '<label class="f">' + t('nt.card') + '<select id="rCard">' + cardOptions(r0.cards[0]) + '</select></label>' +
+      '<div class="mdlbl">' + t('rr.descLbl') + '</div>' + mdBar('rDesc') + '<textarea id="rDesc" rows="6" style="width:100%">' + esc(r0.description) + '</textarea><div class="hint">' + t('rr.descHint') + '</div>' +
+    '</div><div>' +
+      '<h3 class="sec">' + t('rr.repeat') + '</h3>' +
+      '<div class="rrrow">' + t('rr.every') + ' <input type="number" id="rIv" min="1" max="999" value="' + (+R.interval || 1) + '"> ' + sel('rFreq', [], R.freq) + '</div>' +
+      '<div id="rWeekly" class="rrrow rrdays">' + [1, 2, 3, 4, 5, 6, 7].map(i => '<label><input type="checkbox" data-rwd="' + i + '"' + (R.days.map(Number).includes(i) ? ' checked' : '') + '><span>' + wdShort(i) + '</span></label>').join('') + '</div>' +
+      '<div id="rMonthly">' +
+        '<div class="rrrow" id="rYearRow">' + t('rr.inMonth') + ' ' + sel('rMonth', [...Array(12)].map((_, i) => [i + 1, monthName(i + 1)]), R.month) + '</div>' +
+        '<label class="rrrow"><input type="radio" name="rmd" value="day"' + (R.md === 'day' ? ' checked' : '') + '> ' + t('rr.md.dayLbl') + ' <input type="number" id="rDay" min="1" max="31" value="' + (+R.day || 1) + '"></label>' +
+        '<label class="rrrow"><input type="radio" name="rmd" value="nth"' + (R.md === 'nth' ? ' checked' : '') + '> ' + sel('rNth', [[1, '1.'], [2, '2.'], [3, '3.'], [4, '4.'], [-1, t('rr.lastShort')]], R.nth) + ' ' + sel('rWd', wdOpts, R.wd) + '</label>' +
+        '<label class="rrrow"><input type="radio" name="rmd" value="last"' + (R.md === 'last' ? ' checked' : '') + '> ' + t('rr.md.lastDay') + '</label>' +
+        '<label class="rrrow"><input type="radio" name="rmd" value="wd"' + (R.md === 'wd' ? ' checked' : '') + '> ' + sel('rWdn', [[1, '1.'], [2, '2.'], [3, '3.'], [4, '4.'], [5, '5.'], [-1, t('rr.lastShort')]], R.wdn) + ' ' + t('rr.md.workday') + '</label>' +
+      '</div>' +
+      '<div class="row2"><label class="f">' + t('rr.start') + '<wl-dt type="date" id="rStart" required value="' + esc(r0.start) + '"></wl-dt></label><label class="f">' + t('rr.time') + '<wl-dt type="time" id="rTime" value="' + esc(r0.time) + '"></wl-dt></label></div>' +
+      '<h3 class="sec">' + t('rr.end') + '</h3>' +
+      '<label class="rrrow"><input type="radio" name="rend" value="never"' + (r0.end.type === 'never' ? ' checked' : '') + '> ' + t('rr.end.never') + '</label>' +
+      '<label class="rrrow"><input type="radio" name="rend" value="count"' + (r0.end.type === 'count' ? ' checked' : '') + '> ' + t('rr.end.after') + ' <input type="number" id="rCount" min="1" max="9999" value="' + (+r0.end.count || 10) + '"> ' + t('rr.end.times') + '</label>' +
+      '<label class="rrrow"><input type="radio" name="rend" value="until"' + (r0.end.type === 'until' ? ' checked' : '') + '> ' + t('rr.end.until') + ' <wl-dt type="date" id="rUntil" value="' + esc(r0.end.until) + '"></wl-dt></label>' +
+      '<label class="f" style="margin-top:10px">' + t('rr.onOff') + sel('rOnOff', [['skip', t('rr.onOff.skip')], ['move', t('rr.onOff.move')], ['ignore', t('rr.onOff.ignore')]], r0.onOff) + '</label>' +
+      '<label class="chk"><input type="checkbox" id="rActive"' + (r0.active ? ' checked' : '') + '> ' + t('rr.active') + '</label>' +
+      '<h3 class="sec">' + t('rr.preview') + '</h3><div id="rPrev" class="rrprev"></div>' +
+    '</div></div>' +
+    '<div class="mbtns">' + (isNew ? '' : '<button class="btn danger" id="rDel">' + t('rr.delete') + '</button>') + '<span class="spacer"></span><button class="btn" id="rCancel">' + t('common.cancel') + '</button><button class="btn primary" id="rOk">' + t('common.save') + '</button></div>',
+    { wide: true, onOk: () => ok() });
+  const read = () => {
+    const y = JSON.parse(JSON.stringify(r0));
+    Object.assign(y.rule, {
+      freq: $('#rFreq', box).value, interval: Math.max(1, parseInt($('#rIv', box).value, 10) || 1),
+      days: $$('[data-rwd]', box).filter(c => c.checked).map(c => +c.dataset.rwd), month: +$('#rMonth', box).value,
+      md: (box.querySelector('input[name=rmd]:checked') || {}).value || 'day', day: Math.min(31, Math.max(1, parseInt($('#rDay', box).value, 10) || 1)),
+      nth: +$('#rNth', box).value, wd: +$('#rWd', box).value, wdn: +$('#rWdn', box).value
+    });
+    y.title = $('#rTitle', box).value.trim(); y.ticket = $('#rTicket', box).value.trim(); y.tags = parseTags($('#rTags', box).value);
+    y.description = $('#rDesc', box).value.replace(/\s+$/, ''); y.cards = $('#rCard', box).value ? [$('#rCard', box).value] : [];
+    y.start = $('#rStart', box).value || ymd(Date.now()); y.time = $('#rTime', box).value;
+    y.end = { type: (box.querySelector('input[name=rend]:checked') || {}).value || 'never', count: Math.max(1, parseInt($('#rCount', box).value, 10) || 1), until: $('#rUntil', box).value };
+    y.onOff = $('#rOnOff', box).value; y.active = $('#rActive', box).checked;
+    return y;
+  };
+  const sync = () => {
+    const iv = Math.max(1, parseInt($('#rIv', box).value, 10) || 1), f = $('#rFreq', box), cur = f.value || R.freq;
+    f.innerHTML = ['daily', 'weekly', 'monthly', 'yearly'].map(k => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(tp('rr.unit.' + k, iv)) + '</option>').join('');
+    $('#rWeekly', box).hidden = cur !== 'weekly';
+    $('#rMonthly', box).hidden = cur !== 'monthly' && cur !== 'yearly';
+    $('#rYearRow', box).hidden = cur !== 'yearly';
+    const y = read(), today = dayStart(Date.now());
+    const nx = rrNext(y, 8, Math.min(today, pt(y.start)));
+    $('#rPrev', box).innerHTML = (nx.length ? nx.map(o => '<div class="' + (o.date == null ? 'skip' : (o.date < today ? 'past' : '')) + '">' + esc(fmtDay(o.date != null ? o.date : o.base)) +
+      (o.date == null ? ' <span class="muted">– ' + t('rr.prev.skipped', { why: esc(o.off.label) }) + '</span>' : o.moved ? ' <span class="muted">– ' + t('rr.movedFrom', { d: fmtD(o.base) }) + ' (' + esc(o.off.label) + ')</span>' : (o.off ? ' <span class="muted">– ' + esc(o.off.label) + '</span>' : '')) +
+      (o.date != null && o.date < today ? ' <span class="muted">· ' + t('rr.prev.past') + '</span>' : '') + '</div>').join('') : '<div class="muted">' + t('rr.prev.none') + '</div>') +
+      '<div class="hint" style="margin-top:4px">' + esc(rrDesc(y)) + '</div>';
+  };
+  sync();
+  box.addEventListener('input', e => { if (e.target.closest('.rrgrid') && !e.target.closest('#rDesc')) sync(); });
+  box.addEventListener('change', sync);
+  const ok = async () => {
+    const y = read();
+    if (!y.title) { $('#rTitle', box).focus(); return toast(t('nt.needTitle'), true); }
+    if (y.rule.freq === 'weekly' && !y.rule.days.length) y.rule.days = [isoWd(pt(y.start))];
+    if (isNew) S.recurring.push(y); else { const i = S.recurring.findIndex(z => z.id === y.id); S.recurring[i] = y; }
+    await saveRecurring();
+    close(); renderAll();
+    toast(t('rr.saved'));
+    await recurScan({ ask: true });
+  };
+  box.addEventListener('click', async e => {
+    if (e.target.id === 'rCancel') { close(); if (!from) recurListModal(); }
+    if (e.target.id === 'rOk') ok();
+    if (e.target.id === 'rDel') {
+      if (!confirm(t('rr.deleteConfirm', { title: r0.title }))) return;
+      S.recurring = S.recurring.filter(z => z.id !== r0.id);
+      await saveRecurring(); close(); recurListModal(); toast(t('rr.deleted'));
+    }
+  });
+  if (isNew) $('#rTitle', box).focus();
+}
+
+/* Urlopy i nieobecności */
+function absenceModal(dayMs) {
+  const { box, close } = modal('<div id="abl"></div>', { wide: true });
+  const today = ymd(Date.now()), defDay = dayMs ? ymd(dayMs) : today;
+  const draw = () => {
+    const wdays = a => { let n = 0, w = 0; for (let d = pt(a.from); d <= pt(a.to) && n < 1000; d = addDays(d, 1)) { n++; if (isWorkday(d)) w++; } return t('abs.days', { n, w }); };
+    $('#abl', box).innerHTML = '<h2>' + t('abs.title') + '</h2><p class="hint">' + t('abs.intro') + '</p>' +
+      '<div class="absadd"><label class="f">' + t('abs.from') + '<wl-dt type="date" id="aFrom" required value="' + defDay + '"></wl-dt></label><label class="f">' + t('abs.to') + '<wl-dt type="date" id="aTo" required value="' + defDay + '"></wl-dt></label>' +
+      '<label class="f">' + t('abs.type') + '<select id="aType">' + ABS_TYPES.map(k => '<option value="' + k + '">' + t('abs.' + k) + '</option>').join('') + '</select></label>' +
+      '<label class="f" style="flex:1">' + t('abs.note') + '<input id="aNote"></label><button class="btn primary" id="aAdd">' + t('abs.add') + '</button></div>' +
+      (S.absences.length ? '<div class="abslist">' + S.absences.map(a => '<div class="absitem abs-' + a.type + (a.to < today ? ' past' : '') + '"><b>' + fmtD(pt(a.from)) + (a.to !== a.from ? ' – ' + fmtD(pt(a.to)) : '') + '</b> <span class="badge">' + t('abs.' + a.type) + '</span> <span class="muted">' + wdays(a) + '</span>' + (a.note ? ' <span>' + esc(a.note) + '</span>' : '') +
+        '<span class="spacer"></span><button class="x" data-arm="' + esc(a.id) + '" title="' + esc(t('common.remove')) + '">×</button></div>').join('') + '</div>' : '<div class="empty">' + t('abs.none') + '</div>') +
+      '<div class="mbtns"><span class="spacer"></span><button class="btn primary" id="aClose">' + t('common.close') + '</button></div>';
+  };
+  draw();
+  box.addEventListener('change', e => { if (e.target.id === 'aFrom' && $('#aTo', box).value < e.target.value) $('#aTo', box).value = e.target.value; });
+  box.addEventListener('click', async e => {
+    if (e.target.id === 'aClose') { close(); renderAll(); if (S.view === 'day') renderDay(); }
+    const rm = e.target.closest('[data-arm]');
+    if (rm) { if (!confirm(t('abs.removeConfirm'))) return; S.absences = S.absences.filter(a => a.id !== rm.dataset.arm); await saveAbsences(); draw(); }
+    if (e.target.id === 'aAdd') {
+      let from = $('#aFrom', box).value, to = $('#aTo', box).value;
+      if (!from || !to) return;
+      if (to < from) [from, to] = [to, from];
+      const a = { id: 'A' + uid(), from, to, type: $('#aType', box).value, note: $('#aNote', box).value.trim() };
+      S.absences.push(a); await saveAbsences(); draw();
+      toast(t('abs.added'));
+      const run = [...S.tasks.values()].filter(x => info(x).run !== null);
+      if (from <= today && today <= to && run.length) {
+        const ch = await choice(t('abs.pauseTitle'), t('abs.pauseText', { n: run.length }), [['p', t('abs.pauseYes'), 'primary'], ['', t('abs.pauseNo')]]);
+        if (ch === 'p') { for (const x of run) { addEvent(x, 'pause', Date.now(), t('abs.pauseNote')); await saveTask(x); } renderAll(); }
+      }
+    }
+  });
+}
+
+/* Kalendarz świąt */
+const GH = 'https://github.com/0jarek/0n0-worklog';
+function aboutModal() {
+  const beta = /^0\./.test(APP_VERSION), cl = LANG === 'pl' ? 'CHANGELOG.pl.md' : 'CHANGELOG.md';
+  const { box, close } = modal(
+    '<div class="about"><div class="brand big"><span class="logo"><span class="org">0n0</span>/worklog<span class="cur">_</span></span></div>' +
+    '<h2>' + APP_NAME + ' <span class="ver2">v' + APP_VERSION + (beta ? ' <b>beta</b>' : '') + '</span></h2>' +
+    '<p>' + t('app.tagline') + '</p><p class="hint">' + t('about.desc') + '</p>' +
+    (beta ? '<p class="hint">' + t('app.beta.tip') + '</p>' : '') +
+    '<div class="about-links"><a href="' + GH + '" target="_blank" rel="noopener">GitHub – 0jarek/0n0-worklog</a>' +
+    '<a href="' + GH + '/blob/main/' + cl + '" target="_blank" rel="noopener">' + t('about.changelog') + '</a>' +
+    '<a href="' + GH + '/issues" target="_blank" rel="noopener">' + t('about.issues') + '</a>' +
+    '<a href="https://worklog.0n0.pl" target="_blank" rel="noopener">worklog.0n0.pl</a></div>' +
+    '<p class="hint">' + t('about.license') + ' · ' + t('about.data', { v: 4 }) + '</p></div>' +
+    '<div class="mbtns"><span class="spacer"></span><button class="btn primary" id="abClose">' + t('common.close') + '</button></div>');
+  box.addEventListener('click', e => { if (e.target.id === 'abClose') close(); });
+}
+function holidayModal() {
+  const y0 = new Date().getFullYear();
+  let cc = holiCountry() || 'PL', yr = y0;
+  const { box, close } = modal(
+    '<h2>' + t('hol.title') + '</h2><p class="hint">' + t('hol.intro') + '</p>' +
+    '<div class="rrrow">' + t('hol.country') + ' <select id="hCc">' + countryOptions(cc) + '</select> ' +
+    t('hol.year') + ' <select id="hYr">' + [-1, 0, 1, 2].map(d => '<option' + (d === 0 ? ' selected' : '') + '>' + (y0 + d) + '</option>').join('') + '</select></div>' +
+    '<div id="hList" class="hlist"></div><div id="hNote" class="hint"></div>' +
+    '<h3 class="sec">' + t('hol.check') + '</h3><div class="rrrow">' + t('hol.checkDay') + ' <wl-dt type="date" id="hDay" required value="' + ymd(Date.now()) + '"></wl-dt></div><div id="hWho" class="hlist"></div>' +
+    '<div class="mbtns"><span class="spacer"></span><button class="btn primary" id="hClose">' + t('common.close') + '</button></div>', { wide: true });
+  const draw = () => {
+    const today = ymd(Date.now());
+    $('#hList', box).innerHTML = holidaysOf(cc, yr).map(h => '<div class="' + (h.date < today ? 'past' : '') + (isWeekend(h.ms, cc) ? ' we' : '') + '"><span>' + esc(fmtD(h.ms)) + '</span><span class="muted">' + esc(new Date(h.ms).toLocaleDateString(LOC, { weekday: 'long' })) + '</span><b>' + esc(h.name) + '</b></div>').join('');
+    $('#hNote', box).textContent = t('hol.note.' + cc) !== 'hol.note.' + cc ? t('hol.note.' + cc) : '';
+    const d = pt($('#hDay', box).value), who = countriesSorted().map(c => [c, holidayIn(c, d)]).filter(([, h]) => h);
+    $('#hWho', box).innerHTML = (isoWd(d) >= 6 ? '<div class="muted">' + t('hol.weekend') + '</div>' : '') +
+      (who.length ? who.map(([c, h]) => '<div><span>' + c + '</span><span>' + esc(countryName(c)) + '</span><b>' + esc(h.name) + '</b></div>').join('') : '<div class="muted">' + t('hol.noneThatDay') + '</div>');
+  };
+  draw();
+  box.addEventListener('change', e => { if (e.target.id === 'hCc') cc = e.target.value; if (e.target.id === 'hYr') yr = +e.target.value; draw(); });
+  box.addEventListener('click', e => { if (e.target.id === 'hClose') close(); });
 }
 
 /* =========================================================================
@@ -2617,6 +3240,10 @@ function menuAction(a) {
   if (a === 'export') exportFile();
   if (a === 'import') $('#fileImport').click();
   if (a === 'help') helpModal();
+  if (a === 'recurring') recurListModal();
+  if (a === 'about') aboutModal();
+  if (a === 'absence') absenceModal();
+  if (a === 'holidays') holidayModal();
   if (a === 'connect') connectFolder();
   if (a === 'resolve') syncFolder();
 }
@@ -2680,6 +3307,8 @@ $('#dcontent').addEventListener('click', async e => {
     const act = a.dataset.act;
     if (act === 'delete') return deleteTask(x);
     if (act === 'cardlink') return linkCardToTask(x);
+    if (act === 'recur') return recurEditModal(null, x);
+    if (act === 'recuredit') { e.preventDefault(); const r = x.recur && S.recurring.find(y => y.id === x.recur.id); return r && recurEditModal(r); }
     if (act === 'addlink') {
       const type = $('#lType').value;
       const o = await pickTaskModal(x.id, LK(type, 'out') + '…');
@@ -2815,6 +3444,7 @@ $('#kNew').addEventListener('click', () => inlineAdd(0));
 // raport dnia
 $('#dPrev').addEventListener('click', () => { S.dayMs = addDays(S.dayMs, -1); renderDay(); });
 $('#dNext').addEventListener('click', () => { S.dayMs = addDays(S.dayMs, 1); renderDay(); });
+$('#dAbs').addEventListener('click', () => absenceModal(S.dayMs));
 $('#dToday').addEventListener('click', () => { S.dayMs = dayStart(Date.now()); renderDay(); });
 $('#dDate').addEventListener('change', e => { const m = pt(e.target.value); if (!isNaN(m)) { S.dayMs = m; renderDay(); } });
 $('#dSide').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (b) { S.dayMs = pt(b.dataset.day); renderDay(); } });
@@ -2861,6 +3491,7 @@ function tick() {
   renderRunning();
   const x = curTask();
   if (x && info(x).run !== null && $('#dstats')) $('#dstats').innerHTML = statsHtml(x);
+  if (tickN % 60 === 5) recurScan();
   if (tickN % 30 === 0) {
     infoCache.clear();
     renderList();
@@ -2881,6 +3512,9 @@ async function init() {
   for (const r of await idb.all('images')) S.images.set(r.id, r);
   for (const c of await idb.all('cards')) S.cards.set(c.id, normalizeCard(c));
   S.board = normalizeBoard(await idb.get('meta', 'board'));
+  S.recurring = ((await idb.get('meta', 'recurring')) || []).map(normalizeRecur);
+  S.absences = (await idb.get('meta', 'absences')) || [];
+  const hc = await idb.get('meta', 'holidays'); S.holidays = hc === undefined ? null : hc;
   S.dirty = !!(await idb.get('meta', 'dirty'));
   S.dir = (await idb.get('meta', 'dir')) || null;
   S.deleted = (await idb.get('meta', 'deleted')) || [];
@@ -2904,6 +3538,7 @@ async function init() {
   const today = dayStart(Date.now());
   for (const x of [...S.tasks.values()]) { const i = info(x); if (i.st === 'running' && i.run < today) await staleModal(x); }
   renderAll();
+  await recurScan();
 }
 init();
 })();

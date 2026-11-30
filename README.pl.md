@@ -28,6 +28,10 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 - Przypomnienie o zadaniu, które zostało uruchomione na noc.
 - **Raport dnia** z osią czasu, czasem na zadanie (bez podwójnego liczenia nakładania się) i kopiowaniem jako tekst.
 - Szybkie **wyszukiwanie** we wszystkim, bez względu na polskie znaki (`zolw` znajdzie `żółw`).
+- **Zadania cykliczne** z regułami jak w iCalendar („ostatnia sobota miesiąca”, „1. dzień roboczy”, co 2 tygodnie w pn i cz…),
+  koniec po N razach albo w dniu; zaległe terminy do zatwierdzenia przy uruchomieniu.
+- **Urlopy / nieobecności** i **kalendarz świąt** dla 39 krajów – Europa, USA, Kanada, Chiny, Indie, Izrael, Japonia, Filipiny, Turcja (wyliczany offline) – zadania cykliczne je uwzględniają,
+  raport dnia je oznacza.
 
 **Tablica Kanban**
 - 5 stanów, konfigurowalne **etapy** w każdym stanie, przeciąganie kart, archiwum.

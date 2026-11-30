@@ -3,6 +3,26 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.8.0 – 2026-11-30
+- **Zadania cykliczne** (menu ⋯ → Zadania cykliczne albo „Powtarzaj…” przy zadaniu): szablon z tytułem
+  (zmienne `{date}` `{day}` `{month}` `{year}` `{week}`), numerem zgłoszenia, tagami, kartą Kanban i opisem/checklistą.
+  Reguła jak w iCalendar (RRULE): co N dni / tygodni (wybrane dni tygodnia) / miesięcy / lat; w miesiącu: dzień N,
+  „3. środa”, „ostatnia sobota”, ostatni dzień, N-ty lub ostatni dzień roboczy. Koniec: nigdy, po N wystąpieniach
+  albo w dniu. Opcjonalna godzina pojawienia się. Podgląd najbliższych terminów na żywo.
+- W dniu terminu zadanie pojawia się samo jako zwykłe „do zrobienia” (nie startuje). Terminy, które minęły przy
+  zamkniętej aplikacji, są przy uruchomieniu pokazane na liście – zaznaczasz, które utworzyć (z datą z planu),
+  a które pominąć. Na liście zadań 🔁 z datą terminu (czerwona, gdy zaległy).
+- **Urlopy i nieobecności** (urlop, L4, inna) – menu ⋯ albo „Urlop…” w raporcie dnia. W te dni zadania cykliczne
+  nie powstają, chyba że szablon mówi „przesuń na pierwszy dzień po” albo „utwórz mimo to (ignoruj urlop)”.
+  Raport dnia oznacza takie dni; praca wykonana w urlopie liczy się normalnie.
+- **Kalendarz świąt** dla 39 krajów – 31 europejskich oraz USA, Kanada, Chiny, Indie, Izrael, Japonia, Filipiny
+  i Turcja – wyliczany offline (święta ruchome i prawosławne, kalendarz chiński, hebrajski i islamski, dni zastępcze,
+  weekend piątek–sobota w Izraelu). Kraj wybierany w Ustawieniach; święta są dniami wolnymi dla zadań cyklicznych i są pomijane przez
+  „dzień roboczy”. Menu ⋯ → Kalendarz świąt: lista na rok dla kraju i „gdzie jest dzień wolny?” dla dowolnej daty.
+- Wersja z oznaczeniem **beta** przy logo; menu ⋯ → **O programie** z wersją, linkiem do GitHuba i historią zmian.
+- Poprawka: długa nazwa karty Kanban nie rozpycha już pola wyboru poza okno.
+- Format pliku danych w wersji 4 (dochodzą `recurring`, `absences`, `settings`); starsze pliki wczytują się jak dotąd.
+
 ## 0.7.0 – 2026-11-30
 - **Format daty i godziny** w Ustawieniach: data `DD.MM.YYYY` (domyślnie), `DD/MM/YYYY`, `DD-MM-YYYY`,
   `YYYY-MM-DD`, `MM/DD/YYYY`; godzina 24-godzinna (domyślnie) lub 12-godzinna (AM/PM). Dotyczy całego interfejsu.

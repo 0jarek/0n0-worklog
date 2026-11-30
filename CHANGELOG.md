@@ -5,6 +5,27 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.8.0 – 2026-11-30
+- **Recurring tasks** (menu ⋯ → Recurring tasks, or "Repeat…" on any task): a template with title
+  (variables `{date}` `{day}` `{month}` `{year}` `{week}`), ticket, tags, Kanban card and description/checklist.
+  Rule as in iCalendar (RRULE): every N days / weeks (chosen weekdays) / months / years; in a month: day N,
+  "3rd Wednesday", "last Saturday", last day, N-th or last working day. Ends never, after N occurrences or on a date.
+  Optional time of appearance. Live preview of upcoming dates.
+- On the scheduled day the task appears by itself as a normal "to do" task (not started). Dates missed while the
+  app was closed are listed at startup – tick which to create (they get the planned date) and which to skip.
+  List shows 🔁 with the planned date (red when overdue).
+- **Leave and absences** (leave, sick leave, other) – menu ⋯ or "Leave…" in the day report. No recurring tasks
+  on those days unless the template says "move to the first day after" or "create anyway (ignore leave)".
+  The day report marks such days; work done on them is still counted.
+- **Public holidays** for 39 countries – 31 European plus USA, Canada, China, India, Israel, Japan, Philippines
+  and Turkey – calculated offline (Easter-based and Orthodox dates, Chinese, Hebrew and Islamic calendars,
+  substitute/observed days, Israeli Fri–Sat weekend). Country chosen in Settings; holidays count as days off for recurring tasks and are
+  skipped by "working day" rules. Menu ⋯ → Public holidays: yearly list per country and
+  "where is it a day off?" for any date.
+- Version with a **beta** label next to the logo; menu ⋯ → **About** with version, GitHub link and changelog.
+- Fix: a long Kanban card name no longer stretches the select box outside the dialog.
+- Data file format version 4 (adds `recurring`, `absences`, `settings`); older files load as before.
+
 ## 0.7.0 – 2026-11-30
 - **Date and time format** in Settings: date `DD.MM.YYYY` (default), `DD/MM/YYYY`, `DD-MM-YYYY`,
   `YYYY-MM-DD`, `MM/DD/YYYY`; time 24-hour (default) or 12-hour (AM/PM). Applies to the whole interface.

@@ -28,6 +28,10 @@ nothing that needs admin rights, no account and no server. Your data never leave
 - Reminder about a task left running overnight.
 - **Day report** with a timeline, time per task (overlaps not double-counted) and "copy as text".
 - Fast **search** across everything, accent-insensitive (`zolw` finds `żółw`).
+- **Recurring tasks** with iCalendar-style rules ("last Saturday of the month", "1st working day", every 2 weeks on Mon & Thu…),
+  end after N times or on a date; missed dates are offered for confirmation at startup.
+- **Leave / absences** and **public holidays** for 39 countries – Europe, USA, Canada, China, India, Israel, Japan, Philippines, Turkey (calculated offline) – recurring tasks respect them,
+  the day report marks them.
 
 **Kanban board**
 - 5 states, configurable **stages** inside each state, drag & drop, archive.
