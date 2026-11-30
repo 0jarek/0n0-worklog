@@ -35,6 +35,10 @@ nothing that needs admin rights, no account and no server. Your data never leave
 - **Leave / absences** and **public holidays** for 39 countries – Europe, USA, Canada, China, India, Israel,
   Japan, Philippines, Turkey (calculated offline, incl. lunar calendars) – recurring tasks respect them,
   the day report marks them. ⋯ → Public holidays also answers "where is it a day off on this date?".
+- **Notepad** (Alt+M) – a floating, resizable window for a quick note without choosing a task first. Notes are
+  temporary (gone when you close them) unless you tick **Keep** – then they go to the **Drawer** and are saved with
+  your data. A note can be added to a task or a Kanban card, turned into a new task, or popped out into a second
+  window to compare two notes side by side.
 
 **Kanban board**
 - 5 states, configurable **stages** inside each state, drag & drop, archive.

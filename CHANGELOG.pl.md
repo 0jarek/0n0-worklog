@@ -3,6 +3,17 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.10.1 – w przygotowaniu (nightly)
+### 0.10.1-nightly.1 – 2026-11-30 · Notatnik
+- **Notatnik** (przycisk 📝 w nagłówku, **Alt+M**): pływające okno, które można przesuwać i zmieniać jego rozmiar –
+  na szybką notatkę bez wybierania zadania. Tytuł opcjonalny, kilka notatek jako zakładki, pozycja i rozmiar zapamiętane.
+- Każda notatka jest **ulotna**: żyje w tej karcie przeglądarki (przetrwa przeładowanie), dopóki jej nie zamkniesz –
+  nigdy nie trafia do folderu dziennika. Zaznacz **📌 Zachowaj**, a trafi do **Szuflady** (⋯ → Szuflada): zachowane
+  notatki zapisują się razem z danymi (`notes` w `data.json`), można je przeszukiwać i otworzyć ponownie.
+- Z notatki: **➜ Zadanie** (dopisana na osi czasu zadania), **➜ Karta** (dopisana do karty Kanban), **✚** (nowe
+  zadanie z tytułem i treścią notatki), **⧉** wyjęcie do drugiego okna, żeby porównać dwie notatki obok siebie, ↩ powrót.
+- Esc zwija notatnik, Alt+M przywraca go z kursorem w tekście.
+
 ## 0.10.0 – 2026-11-30
 Instalacja jako aplikacja, nowa ikona i runda wzmocnienia bezpieczeństwa (po zewnętrznym przeglądzie kodu).
 Najważniejsze: **instalacja jako aplikacja** z uruchamianiem bez internetu · **nowa ikona** · **Content-Security-Policy**

@@ -5,6 +5,17 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.10.1 – unreleased (nightly)
+### 0.10.1-nightly.1 – 2026-11-30 · Notepad
+- **Notepad** (📝 button in the header, **Alt+M**): a floating window you can move and resize, for a quick note
+  without choosing a task first. Optional title, several notes as tabs, position and size remembered.
+- Every note is **temporary**: it lives in this browser tab (survives a reload) until you close it – it is never
+  written to the journal folder. Tick **📌 Keep** to put it into the **Drawer** (⋯ → Drawer): kept notes are saved
+  with your data (`notes` in `data.json`), searchable, and can be reopened any time.
+- From a note: **➜ Task** (added to a task's timeline), **➜ Card** (added to a Kanban card), **✚** (new task with the
+  note's title and text), **⧉** pop out into a second window to compare two notes side by side, ↩ to put it back.
+- Esc minimizes the notepad, Alt+M brings it back with the cursor in the text.
+
 ## 0.10.0 – 2026-11-30
 Install as an app, new icon and a security hardening round (prompted by an external code review).
 Highlights: **install as an app** with offline start · **new icon** · **Content-Security-Policy** (no connections

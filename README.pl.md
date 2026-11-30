@@ -35,6 +35,10 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 - **Urlopy / nieobecności** i **kalendarz świąt** dla 39 krajów – Europa, USA, Kanada, Chiny, Indie, Izrael,
   Japonia, Filipiny, Turcja (wyliczany offline, także kalendarze księżycowe) – zadania cykliczne je uwzględniają,
   raport dnia je oznacza. ⋯ → Kalendarz świąt odpowiada też na pytanie „gdzie w tym dniu jest wolne?”.
+- **Notatnik** (Alt+M) – pływające okno o zmiennym rozmiarze na szybką notatkę bez wybierania zadania. Notatki są
+  ulotne (znikają po zamknięciu), chyba że zaznaczysz **Zachowaj** – wtedy trafiają do **Szuflady** i zapisują się
+  razem z danymi. Notatkę można dopisać do zadania lub karty Kanban, zrobić z niej nowe zadanie albo wyjąć do
+  drugiego okna, żeby porównać dwie notatki obok siebie.
 
 **Tablica Kanban**
 - 5 stanów, konfigurowalne **etapy** w każdym stanie, przeciąganie kart, archiwum.

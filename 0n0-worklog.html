@@ -131,6 +131,31 @@ header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(
 .menu button,.ddm button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px;border-radius:5px;cursor:pointer}
 .menu button:hover,.ddm button:hover{background:var(--hover)}
 .menu [hidden]{display:none}
+/* Notatnik */
+.pad{position:fixed;z-index:45;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.28);resize:both;overflow:hidden;min-width:260px;min-height:190px}
+.pad[hidden]{display:none}
+.pad.kept{border-color:var(--acc)}
+.pad.moving{opacity:.92;user-select:none}
+.padhead{display:flex;align-items:center;gap:4px;padding:4px 4px 0 8px;background:var(--hover);border-bottom:1px solid var(--line);cursor:move;touch-action:none;min-height:34px}
+.padhead > b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:4px}
+.padico{font-size:14px;padding-bottom:4px}
+.padtabs{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;align-self:flex-end}
+.padtabs::-webkit-scrollbar{display:none}
+.ptab{display:inline-flex;align-items:center;gap:4px;max-width:150px;padding:4px 6px 5px 9px;border:1px solid transparent;border-bottom:0;border-radius:7px 7px 0 0;font-size:12px;cursor:pointer;white-space:nowrap;color:var(--muted)}
+.ptab{overflow:hidden;text-overflow:ellipsis}
+.ptab.on{background:var(--panel);border-color:var(--line);color:var(--fg);margin-bottom:-1px;padding-bottom:6px}
+.ptab b{font-weight:400;opacity:.55;padding:0 3px;border-radius:4px}.ptab b:hover{opacity:1;background:var(--line)}
+.ptabnew,.pbtn{border:0;background:none;cursor:pointer;color:var(--muted);font-size:15px;line-height:1;padding:4px 7px;border-radius:5px;margin-bottom:4px}
+.ptabnew:hover,.pbtn:hover{background:var(--line);color:var(--fg)}
+.padbody{display:flex;flex-direction:column;flex:1;min-height:0;padding:8px;gap:6px}
+.padtitle{font-weight:600;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:3px 2px;background:transparent}
+.padtext{flex:1;min-height:60px;resize:none;border:0;padding:4px 2px;background:transparent;font:inherit;line-height:1.45;outline:none}
+.padtitle:focus{outline:none;border-bottom-color:var(--acc)}
+.padfoot{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;padding-top:6px;border-top:1px solid var(--line)}
+#btnPad.on{background:var(--accbg);border-color:var(--acc)}
+#btnPad .pcount{display:inline-block;min-width:16px;padding:0 4px;border-radius:8px;background:var(--acc);color:var(--onacc);font-size:11px;line-height:16px;text-align:center}
+.drn .drprev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46ch}
+.drn{align-items:center}
 .menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .menu label{display:flex;gap:8px;padding:6px 10px;cursor:pointer}
 #banner:empty{display:none}
@@ -540,6 +565,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
   <div id="running"></div>
   <div class="spacer"></div>
   <button class="btn primary" id="btnNew" data-i18n="btn.newTask" data-i18n-title="btn.newTask.tip"></button>
+  <button class="btn" id="btnPad" data-i18n-title="pad.btn.tip"></button>
   <button class="btn" id="btnSave"></button>
   <div class="menuwrap">
     <button class="btn" id="btnMenu" data-i18n-title="menu.more">⋯</button>
@@ -551,6 +577,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
       <button data-m="recurring" data-i18n="menu.recurring"></button>
       <button data-m="absence" data-i18n="menu.absence"></button>
       <button data-m="holidays" data-i18n="menu.holidays"></button>
+      <button data-m="drawer" data-i18n="menu.drawer"></button>
       <hr>
       <button data-m="export" data-i18n="menu.export"></button>
       <button data-m="import" data-i18n="menu.import"></button>
@@ -644,7 +671,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.0';
+const APP_VERSION = '0.10.1-nightly.1';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1226,7 +1253,7 @@ const S = {
   cur: null, view: 'tasks', q: '', flt: 'open', kq: '', kArch: false, kBlk: false,
   pending: [], dirty: false, changeNo: 0, dir: null, autoPause: true, deleted: [],
   mode: 'hybrid', lastSync: '', lastSaveAt: 0, needConnect: false, conflict: false, saving: false, lastExport: 0,
-  dayMs: dayStart(Date.now()), modal: null, recurring: [], absences: [], holidays: null, autosave: { folder: 300, hybrid: 600 }, dirtySince: 0,
+  dayMs: dayStart(Date.now()), modal: null, recurring: [], absences: [], notes: [], holidays: null, autosave: { folder: 300, hybrid: 600 }, dirtySince: 0,
   ready: false, inactive: false, lockedBy: null
 };
 const rev = new Map(), infoCache = new Map(), hayCache = new Map(), urlCache = new Map();
@@ -1797,7 +1824,7 @@ function recentClosed(excludeId, days) {
   return [...S.tasks.values()].filter(x => x.id !== excludeId && !isOpen(info(x).st) && info(x).last >= cut)
     .sort((a, b) => info(b).last - info(a).last).slice(0, 10);
 }
-function newTaskModal(linkTo, linkType, cardId) {
+function newTaskModal(linkTo, linkType, cardId, pre) {
   let link = linkTo || null;
   const opts = '<option value="">' + t('nt.noLink') + '</option>' + LINK_KEYS.map(k => '<option value="' + k + '">' + LK(k, 'out') + '</option>').join('');
   const cardOpts = '<option value="">' + t('common.noneOpt') + '</option>' + S.board.cols.map((col, ci) => {
@@ -1834,6 +1861,7 @@ function newTaskModal(linkTo, linkType, cardId) {
   };
   if (link) { $('#nLinkType', box).value = linkType || 'continuation'; setLink(link); }
   else if (cardId && S.cards.get(cardId)) { $('#nTitle', box).value = S.cards.get(cardId).title; setTimeout(() => $('#nTitle', box).select(), 0); }
+  if (pre) { $('#nTitle', box).value = pre.title || ''; $('#nDesc', box).value = pre.description || ''; }
   const ok = async () => {
     const title = $('#nTitle', box).value.trim();
     if (!title) { $('#nTitle', box).focus(); return toast(t('nt.needTitle'), true); }
@@ -1848,6 +1876,7 @@ function newTaskModal(linkTo, linkType, cardId) {
     };
     close();
     await createTask(d);
+    if (pre && pre.onDone) pre.onDone();
   };
   box.addEventListener('click', async e => {
     const q = e.target.closest('[data-q]');
@@ -2096,6 +2125,7 @@ function buildData() {
     board: S.board,
     recurring: S.recurring,
     absences: S.absences,
+    notes: S.notes,
     settings: { holidays: S.holidays, autosave: S.autosave },
     images: [...S.images.values()].map(r => ({ id: r.id, path: r.path, name: r.name, type: r.type, size: r.size, kind: r.kind || 'image', created: r.created }))
   };
@@ -2376,6 +2406,7 @@ function diffSummary(remote) {
   };
   cmp(S.tasks, rt, x => x.title || '—');
   cmp(S.cards, rc, c => '▦ ' + (c.title || '—'));
+  cmp(new Map(S.notes.map(n => [n.id, n])), new Map(normalizeNotes(remote.notes).map(n => [n.id, n])), n => '🗄 ' + (n.title || n.text.slice(0, 40) || '—'));
   return { there, here };
 }
 async function backupConflict(dir, data, who) {
@@ -2408,6 +2439,7 @@ async function replaceAll(data, getBlob) {
   S.board = normalizeBoard(data.board); await meta('board', S.board);
   S.recurring = (Array.isArray(data.recurring) ? data.recurring : []).map(normalizeRecur); await meta('recurring', S.recurring);
   S.absences = normalizeAbsences(data.absences); await meta('absences', S.absences);
+  S.notes = normalizeNotes(data.notes); await meta('notes', S.notes); padSync();
   if (data.settings && 'holidays' in data.settings) { S.holidays = data.settings.holidays; await meta('holidays', S.holidays); }
   if (data.settings && data.settings.autosave) { S.autosave = normAutosave(data.settings.autosave); await meta('autosave', S.autosave); }
   let i = 0, missing = 0;
@@ -3656,6 +3688,7 @@ function setView(v) {
 }
 $$('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 $('#btnNew').addEventListener('click', () => newTaskModal());
+$('#btnPad').addEventListener('click', () => { if (PAD.open && !PAD.min) { PAD.min = true; padPersist(); padRender(); } else padShow(); });
 $('#btnSave').addEventListener('click', onSaveBtn);
 $('#btnMenu').addEventListener('click', e => { e.stopPropagation(); $('#menu').hidden = !$('#menu').hidden; });
 function menuAction(a) {
@@ -3669,6 +3702,7 @@ function menuAction(a) {
   if (a === 'recurring') recurListModal();
   if (a === 'about') aboutModal();
   if (a === 'install') installApp();
+  if (a === 'drawer') drawerModal();
   if (a === 'theme') themeModal();
   if (a === 'retryLock') folderLock().then(ok => { if (!ok) toast(t('lock.still', { name: lockWho(S.lockedBy) }), true); });
   if (a === 'takeLock') takeLock();
@@ -3825,6 +3859,7 @@ document.addEventListener('paste', e => {
   const files = items.filter(i => i.kind === 'file').map(i => i.getAsFile()).filter(Boolean);
   if (!files.length) return;
   const tg = e.target, inText = tg && (tg.tagName === 'TEXTAREA' || tg.tagName === 'INPUT');
+  if (tg && tg.closest && tg.closest('.pad')) { if (!items.some(i => i.kind === 'string' && i.type === 'text/plain')) { e.preventDefault(); toast(t('pad.noFiles'), true); } return; }
   if (inText && items.some(i => i.kind === 'string' && i.type === 'text/plain')) return; // np. kopiowanie z Excela – wklej tekst
   e.preventDefault();
   if (S.view !== 'tasks' || !curTask()) return toast(t('paste.noTask'), true);
@@ -3920,6 +3955,8 @@ document.addEventListener('keydown', e => {
   }
   if (e.ctrlKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); if (S.mode === 'browser') exportFile(); else onSaveBtn(); return; }
   if (e.altKey && (e.key === 'n' || e.key === 'N')) { e.preventDefault(); newTaskModal(); return; }
+  if (e.altKey && !e.ctrlKey && (e.key === 'm' || e.key === 'M')) { e.preventDefault(); padToggle(); return; }
+  if (e.target.closest && e.target.closest('.pad')) return; // w notatniku pozostałe skróty nie działają
   if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); const ae = document.activeElement, fe = ae && ae.closest ? (ae.closest('wl-dt') || ae) : ae; if (fe && /^f[A-Z]/.test(fe.id || '')) ae.blur(); doAction(curTask(), 'note'); return; }
   const inField = /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
   if (e.key === '/' && !inField) { e.preventDefault(); if (S.view === 'kanban') { $('#kq').focus(); $('#kq').select(); } else { setView('tasks'); $('#q').focus(); $('#q').select(); } }
@@ -3945,6 +3982,276 @@ function tick() {
 /* =========================================================================
    Start
    ========================================================================= */
+/* =========================================================================
+   Notatnik – pływające okno na szybkie notatki (Alt+M).
+   Każda notatka jest ulotna: żyje w tej karcie (sessionStorage – przetrwa przeładowanie), dopóki nie zamkniesz jej okna/zakładki.
+   „Zachowaj w szufladzie” → trwała notatka w S.notes (meta 'notes', data.json `notes`). Notatkę można dopisać do zadania lub karty,
+   zrobić z niej zadanie albo wyjąć do drugiego okna (porównanie).
+   ========================================================================= */
+const PAD_KEY = 'worklog.pad';
+const PAD = (() => {
+  let p = null;
+  try { p = JSON.parse(sessionStorage.getItem(PAD_KEY) || 'null'); } catch (e) { p = null; }
+  p = p && typeof p === 'object' ? p : {};
+  const notes = (Array.isArray(p.notes) ? p.notes : []).filter(n => n && typeof n.id === 'string')
+    .map(n => ({ id: n.id, title: toPlain(n.title), text: toPlain(n.text), keep: !!n.keep }));
+  const has = id => notes.some(n => n.id === id);
+  return { notes, active: has(p.active) ? p.active : (notes[0] || {}).id || null, pop: has(p.pop) ? p.pop : null,
+    open: !!p.open && notes.length > 0, min: !!p.min, rect: p.rect || null, prect: p.prect || null };
+})();
+const matchText = (s, q) => { const h = norm(s); for (const y of q.terms.concat(q.tags)) if (!h.includes(y)) return false; for (const y of q.neg.concat(q.negTags)) if (h.includes(y)) return false; return true; };
+function toPlain(v) { return typeof v === 'string' ? v.slice(0, 200000) : ''; }
+function normalizeNotes(a) {
+  return (Array.isArray(a) ? a : []).filter(n => n && typeof n === 'object' && typeof n.id === 'string' && /^[\w-]{1,40}$/.test(n.id))
+    .map(n => ({ id: n.id, title: toPlain(n.title).slice(0, 300), text: toPlain(n.text), created: toPlain(n.created).slice(0, 19), modified: toPlain(n.modified).slice(0, 19) }));
+}
+let padSaveT = 0, notesSaveT = 0;
+function padPersist() { clearTimeout(padSaveT); padSaveT = setTimeout(() => { try { sessionStorage.setItem(PAD_KEY, JSON.stringify(PAD)); } catch (e) { } }, 250); }
+function notesPersist() { clearTimeout(notesSaveT); notesSaveT = setTimeout(async () => { await meta('notes', S.notes); markDirty(); }, 600); }
+const padNote = id => PAD.notes.find(n => n.id === id);
+const drawerNote = id => S.notes.find(n => n.id === id);
+const padLabel = (n, i) => (n.title.trim() || n.text.trim().split('\n')[0].slice(0, 40) || t('pad.untitled', { n: i + 1 }));
+const padEmpty = n => !n.title.trim() && !n.text.trim();
+// notatki zachowane, których nie ma już w szufladzie (np. po imporcie) – stają się znów ulotne
+function padSync() {
+  for (const n of PAD.notes) if (n.keep && !drawerNote(n.id)) n.keep = false;
+  padPersist(); padRender();
+}
+function padNew() {
+  const n = { id: 'P' + uid(), title: '', text: '', keep: false };
+  PAD.notes.push(n); PAD.active = n.id; return n;
+}
+function padShow(focus) {
+  if (!PAD.notes.filter(n => n.id !== PAD.pop).length) padNew();
+  if (!PAD.active || PAD.active === PAD.pop || !padNote(PAD.active)) PAD.active = PAD.notes.find(n => n.id !== PAD.pop).id;
+  PAD.open = true; PAD.min = false; padPersist(); padRender();
+  if (focus !== false) setTimeout(() => { const ta = $('#pad .padtext'); if (ta) ta.focus(); }, 0);
+}
+function padToggle() {
+  if (!PAD.open || PAD.min) return padShow();
+  const w = $('#pad');
+  if (w && w.contains(document.activeElement)) { PAD.min = true; padPersist(); padRender(); }
+  else { const ta = $('#pad .padtext'); if (ta) ta.focus(); }
+}
+// zamknięcie notatki: ulotna z treścią – pytanie; zachowana zostaje w szufladzie
+function padCloseNote(id, ask) {
+  const n = padNote(id); if (!n) return true;
+  if (ask !== false && !n.keep && !padEmpty(n) && !confirm(t('pad.closeConfirm', { title: padLabel(n, PAD.notes.indexOf(n)) }))) return false;
+  PAD.notes = PAD.notes.filter(x => x.id !== id);
+  if (PAD.pop === id) PAD.pop = null;
+  if (PAD.active === id) { const r = PAD.notes.find(x => x.id !== PAD.pop); PAD.active = r ? r.id : null; }
+  if (!PAD.notes.some(x => x.id !== PAD.pop)) PAD.open = false;
+  padPersist(); padRender(); return true;
+}
+function padCloseAll() {
+  const inMain = PAD.notes.filter(n => n.id !== PAD.pop);
+  const lost = inMain.filter(n => !n.keep && !padEmpty(n));
+  if (lost.length && !confirm(t('pad.closeAllConfirm', { n: lost.length }))) return;
+  PAD.notes = PAD.notes.filter(n => n.id === PAD.pop);
+  PAD.active = null; PAD.open = false; padPersist(); padRender();
+}
+function padSetKeep(n, on) {
+  if (on) {
+    const now = toStr(Date.now());
+    if (!drawerNote(n.id)) S.notes.push({ id: n.id, title: n.title, text: n.text, created: now, modified: now });
+    n.keep = true; toast(t('pad.kept'));
+  } else {
+    if (!confirm(t('pad.unkeepConfirm'))) return false;
+    S.notes = S.notes.filter(x => x.id !== n.id); n.keep = false;
+  }
+  notesPersist(); padPersist(); return true;
+}
+function padEdit(n, field, v) {
+  n[field] = v; padPersist();
+  if (n.keep) { const d = drawerNote(n.id); if (d) { d[field] = v; d.modified = toStr(Date.now()); notesPersist(); } }
+}
+const padBody = n => (n.title.trim() ? '**' + n.title.trim() + '**\n' : '') + n.text.trim();
+async function padToTask(n) {
+  if (padEmpty(n)) return toast(t('pad.empty'), true);
+  const x = await pickTaskModal(null, t('pad.toTaskTitle'));
+  if (!x) return;
+  addEvent(x, 'note', Date.now(), padBody(n));
+  await saveTask(x); infoCache.clear();
+  if (S.cur === x.id) renderDetail(); renderList();
+  toast(t('pad.sentTask', { title: x.title }));
+  padCloseNote(n.id, false);
+}
+async function padToCard(n) {
+  if (padEmpty(n)) return toast(t('pad.empty'), true);
+  const c = await pickCardModal({ cards: [], title: n.title.trim() || n.text.trim().split('\n')[0].slice(0, 80) || t('pad.untitled', { n: 1 }) });
+  if (!c) return;
+  c.notes.push({ id: 'N' + uid(), time: toStr(Date.now()), text: padBody(n) });
+  await saveCard(c);
+  if (S.view === 'kanban') renderBoard();
+  toast(t('pad.sentCard', { title: c.title }));
+  padCloseNote(n.id, false);
+}
+function padToNewTask(n) {
+  if (padEmpty(n)) return toast(t('pad.empty'), true);
+  const lines = n.text.trim().split('\n');
+  const title = n.title.trim() || lines[0].slice(0, 120);
+  const desc = n.title.trim() ? n.text.trim() : lines.slice(1).join('\n').trim();
+  newTaskModal(null, null, null, { title, description: desc, onDone: () => padCloseNote(n.id, false) });
+}
+function padPop(n) {
+  if (PAD.pop && PAD.pop !== n.id) PAD.pop = null; // poprzednio wyjęta wraca do zakładek
+  PAD.pop = n.id;
+  if (!PAD.notes.some(x => x.id !== PAD.pop)) padNew(); else PAD.active = PAD.notes.find(x => x.id !== PAD.pop).id;
+  padPersist(); padRender();
+}
+function padUnpop() { if (!PAD.pop) return; PAD.active = PAD.pop; PAD.pop = null; PAD.open = true; PAD.min = false; padPersist(); padRender(); }
+
+/* okno: przesuwanie za nagłówek, rozmiar za róg (CSS resize), pozycja i rozmiar zapamiętane */
+function padPlace(el, r, def) {
+  const vw = innerWidth, vh = innerHeight;
+  r = r || def;
+  const w = Math.min(Math.max(260, r.w), vw - 8), h = Math.min(Math.max(190, r.h), vh - 8);
+  el.style.width = w + 'px'; el.style.height = h + 'px';
+  el.style.left = Math.min(Math.max(4, r.x), vw - w - 4) + 'px'; el.style.top = Math.min(Math.max(4, r.y), vh - h - 4) + 'px';
+}
+function padRect(el) { const b = el.getBoundingClientRect(); return { x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height) }; }
+function padWinEl(id, key) {
+  let el = document.getElementById(id);
+  if (el) return el;
+  el = document.createElement('div'); el.id = id; el.className = 'pad'; el.setAttribute('role', 'dialog');
+  document.body.appendChild(el);
+  let drag = null;
+  el.addEventListener('pointerdown', e => {
+    if (!e.target.closest('.padhead') || e.target.closest('button,input,[data-tab]')) return;
+    const b = el.getBoundingClientRect(); drag = { dx: e.clientX - b.left, dy: e.clientY - b.top };
+    el.setPointerCapture(e.pointerId); el.classList.add('moving'); e.preventDefault();
+  });
+  el.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const b = el.getBoundingClientRect();
+    el.style.left = Math.min(Math.max(4 - b.width + 80, e.clientX - drag.dx), innerWidth - 80) + 'px';
+    el.style.top = Math.min(Math.max(0, e.clientY - drag.dy), innerHeight - 40) + 'px';
+  });
+  const end = () => { if (!drag) return; drag = null; el.classList.remove('moving'); PAD[key] = padRect(el); padPersist(); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  if (window.ResizeObserver) { let rt = 0; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (!el.hidden && el.offsetWidth) { PAD[key] = padRect(el); padPersist(); } }, 300); }).observe(el); }
+  el.addEventListener('input', e => {
+    const n = padNote(el.dataset.note); if (!n) return;
+    if (e.target.classList.contains('padtitle')) { padEdit(n, 'title', e.target.value); padTabsRender(); }
+    if (e.target.classList.contains('padtext')) { padEdit(n, 'text', e.target.value); if (!n.title.trim()) padTabsRender(); }
+  });
+  el.addEventListener('change', e => {
+    if (!e.target.classList.contains('padkeep')) return;
+    const n = padNote(el.dataset.note); if (!n) return;
+    if (!padSetKeep(n, e.target.checked)) e.target.checked = n.keep;
+    padRender();
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (id === 'pad') { PAD.min = true; padPersist(); padRender(); } else document.activeElement.blur(); } });
+  el.addEventListener('click', e => {
+    const tb = e.target.closest('[data-tab]'), xt = e.target.closest('[data-xtab]'), a = e.target.closest('[data-pa]');
+    if (xt) { padCloseNote(xt.dataset.xtab); return; }
+    if (tb) { PAD.active = tb.dataset.tab; padPersist(); padRender(); $('#pad .padtext').focus(); return; }
+    if (!a) return;
+    const n = padNote(el.dataset.note), act = a.dataset.pa;
+    if (act === 'new') { padNew(); padPersist(); padRender(); $('#pad .padtext').focus(); }
+    if (act === 'min') { PAD.min = true; padPersist(); padRender(); }
+    if (act === 'close') padCloseAll();
+    if (act === 'closeNote' && n) padCloseNote(n.id);
+    if (act === 'drawer') drawerModal();
+    if (act === 'unpop') padUnpop();
+    if (!n) return;
+    if (act === 'task') padToTask(n);
+    if (act === 'card') padToCard(n);
+    if (act === 'newtask') padToNewTask(n);
+    if (act === 'pop') padPop(n);
+  });
+  return el;
+}
+function padFoot(n, popped) {
+  return '<div class="padfoot"><label class="chk" title="' + esc(t('pad.keep.tip')) + '"><input type="checkbox" class="padkeep"' + (n.keep ? ' checked' : '') + '> ' + t('pad.keep') + '</label><span class="spacer"></span>' +
+    '<button class="btn sm" data-pa="task" title="' + esc(t('pad.toTask.tip')) + '">' + t('pad.toTask') + '</button>' +
+    '<button class="btn sm" data-pa="card" title="' + esc(t('pad.toCard.tip')) + '">' + t('pad.toCard') + '</button>' +
+    '<button class="btn sm" data-pa="newtask" title="' + esc(t('pad.newTask.tip')) + '">✚</button>' +
+    (popped ? '' : '<button class="btn sm" data-pa="pop" title="' + esc(t('pad.pop.tip')) + '">⧉</button>') + '</div>';
+}
+function padFill(el, n) {
+  if (el.dataset.note === n.id && el.querySelector('.padtext')) {
+    const k = el.querySelector('.padkeep'); if (k) k.checked = n.keep;
+    el.classList.toggle('kept', n.keep);
+    return;
+  }
+  el.dataset.note = n.id;
+  el.querySelector('.padbody').innerHTML = '<input class="padtitle" maxlength="300" placeholder="' + esc(t('pad.title.ph')) + '"><textarea class="padtext" placeholder="' + esc(t('pad.text.ph')) + '"></textarea>' + padFoot(n, el.id === 'padPop');
+  el.querySelector('.padtitle').value = n.title; el.querySelector('.padtext').value = n.text;
+  el.classList.toggle('kept', n.keep);
+}
+function padTabsRender() {
+  const el = $('#pad'); if (!el || el.hidden) return;
+  const list = PAD.notes.filter(n => n.id !== PAD.pop);
+  el.querySelector('.padtabs').innerHTML = list.map((n, i) => '<span class="ptab' + (n.id === PAD.active ? ' on' : '') + (n.keep ? ' kept' : '') + '" data-tab="' + esc(n.id) + '" title="' + esc(padLabel(n, PAD.notes.indexOf(n))) + '">' + (n.keep ? '📌 ' : '') + esc(padLabel(n, PAD.notes.indexOf(n))) + '<b data-xtab="' + esc(n.id) + '" title="' + esc(t('pad.closeNote')) + '">×</b></span>').join('') +
+    '<button class="ptabnew" data-pa="new" title="' + esc(t('pad.new')) + '">+</button>';
+  const pe = $('#padPop .padhead b'); const pn = padNote(PAD.pop); if (pe && pn) pe.textContent = padLabel(pn, PAD.notes.indexOf(pn));
+}
+function padRender() {
+  // główne okno
+  const show = PAD.open && !PAD.min && PAD.notes.some(n => n.id !== PAD.pop);
+  let el = $('#pad');
+  if (show) {
+    if (!el) {
+      el = padWinEl('pad', 'rect');
+      el.innerHTML = '<div class="padhead"><span class="padico">📝</span><div class="padtabs"></div><button class="pbtn" data-pa="drawer" title="' + esc(t('pad.drawer')) + '"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" style="display:block;pointer-events:none"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 8h12M6.5 5.2h3M6.5 10.7h3" stroke-linecap="round"/></svg></button><button class="pbtn" data-pa="min" title="' + esc(t('pad.min')) + '">–</button><button class="pbtn" data-pa="close" title="' + esc(t('pad.close')) + '">×</button></div><div class="padbody"></div>';
+      padPlace(el, PAD.rect, { x: innerWidth - 440, y: innerHeight - 380, w: 420, h: 340 });
+    }
+    el.hidden = false;
+    padFill(el, padNote(PAD.active) || PAD.notes.find(n => n.id !== PAD.pop));
+    padTabsRender();
+  } else if (el) el.hidden = true;
+  // wyjęta notatka
+  let pe = $('#padPop');
+  const pn = padNote(PAD.pop);
+  if (pn) {
+    if (!pe) {
+      pe = padWinEl('padPop', 'prect');
+      pe.innerHTML = '<div class="padhead"><span class="padico">⧉</span><b></b><span class="spacer"></span><button class="pbtn" data-pa="unpop" title="' + esc(t('pad.unpop')) + '">↩</button><button class="pbtn" data-pa="closeNote" title="' + esc(t('pad.closeNote')) + '">×</button></div><div class="padbody"></div>';
+      padPlace(pe, PAD.prect, { x: Math.max(4, innerWidth - 880), y: innerHeight - 380, w: 420, h: 340 });
+    }
+    pe.hidden = false; padFill(pe, pn); padTabsRender();
+    pe.querySelector('.padhead b').textContent = padLabel(pn, PAD.notes.indexOf(pn));
+  } else if (pe) pe.remove();
+  // przycisk w nagłówku
+  const b = $('#btnPad');
+  if (b) { const n = PAD.notes.length; b.classList.toggle('on', show); b.innerHTML = t('pad.btn') + (n && !show ? ' <span class="pcount">' + n + '</span>' : ''); }
+}
+addEventListener('resize', () => { const a = $('#pad'), b = $('#padPop'); if (a && !a.hidden) padPlace(a, padRect(a)); if (b) padPlace(b, padRect(b)); });
+
+/* Szuflada – zachowane notatki */
+function drawerModal() {
+  const { box, close } = modal('<h2>' + t('drawer.title') + '</h2><p class="hint">' + t('drawer.hint') + '</p><input id="drQ" type="search" placeholder="' + esc(t('common.search')) + '" style="width:100%;margin-bottom:8px"><div class="picklist" id="drList"></div>' +
+    '<div class="mbtns"><button class="btn" id="drNew">' + t('drawer.new') + '</button><span class="spacer"></span><button class="btn primary" id="drClose">' + t('common.close') + '</button></div>', { wide: true });
+  const fill = () => {
+    const q = parseQuery($('#drQ', box).value);
+    const arr = S.notes.filter(n => !q.any || matchText(n.title + '\n' + n.text, q)).sort((a, b) => (b.modified || '').localeCompare(a.modified || ''));
+    $('#drList', box).innerHTML = arr.length ? arr.map(n => '<div class="titem drn" data-dopen="' + esc(n.id) + '"><div class="tmain"><div class="ttl">' + hl(n.title.trim() || n.text.trim().split('\n')[0].slice(0, 80) || t('pad.untitled', { n: '' }), q.hl) + '</div>' +
+      '<div class="tsub"><span>' + fmtDT(pt(n.modified || n.created)) + '</span><span class="drprev">' + esc(n.text.replace(/\s+/g, ' ').slice(0, 140)) + '</span></div></div><button class="btn sm" data-ddel="' + esc(n.id) + '" title="' + esc(t('common.remove')) + '">🗑</button></div>').join('')
+      : '<div class="empty">' + t(S.notes.length ? 'pick.none' : 'drawer.empty') + '</div>';
+  };
+  fill();
+  $('#drQ', box).addEventListener('input', fill);
+  box.addEventListener('click', e => {
+    const del = e.target.closest('[data-ddel]'), op = e.target.closest('[data-dopen]');
+    if (del) {
+      const n = drawerNote(del.dataset.ddel); if (!n || !confirm(t('drawer.delConfirm', { title: n.title || n.text.slice(0, 40) }))) return;
+      S.notes = S.notes.filter(x => x.id !== n.id); notesPersist();
+      const p = padNote(n.id); if (p) p.keep = false; padPersist(); padRender();
+      fill(); return;
+    }
+    if (op) {
+      const n = drawerNote(op.dataset.dopen); if (!n) return;
+      if (!padNote(n.id)) PAD.notes.push({ id: n.id, title: n.title, text: n.text, keep: true });
+      if (PAD.pop === n.id) { close(); return; }
+      PAD.active = n.id; close(); padShow(); return;
+    }
+    if (e.target.id === 'drNew') { close(); padNew(); padShow(); }
+    if (e.target.id === 'drClose') close();
+  });
+  $('#drQ', box).focus();
+}
+
 /* =========================================================================
    Aplikacja (PWA): instalacja ze strony http(s) – okno bez paska adresu, ikona, start bez sieci (sw.js).
    Z pliku otwartego z dysku przeglądarka nie pozwala instalować – wtedy tylko wskazówka.
@@ -3982,6 +4289,7 @@ async function init() {
   S.board = normalizeBoard(await idb.get('meta', 'board'));
   S.recurring = ((await idb.get('meta', 'recurring')) || []).map(normalizeRecur);
   S.absences = normalizeAbsences(await idb.get('meta', 'absences'));
+  S.notes = normalizeNotes(await idb.get('meta', 'notes'));
   const hc = await idb.get('meta', 'holidays'); S.holidays = hc === undefined ? null : hc;
   S.autosave = normAutosave(await idb.get('meta', 'autosave'));
   S.dirty = !!(await idb.get('meta', 'dirty')); if (S.dirty) S.dirtySince = Date.now();
@@ -4001,7 +4309,7 @@ async function init() {
   if (draft) { $('#cText').value = draft.text || ''; for (const im of (draft.imgs || [])) if (im.blob) S.pending.push({ blob: im.blob, name: im.name, url: /^image\//.test(im.blob.type || '') ? URL.createObjectURL(im.blob) : '' }); renderPending(); }
   if (S.mode === 'folder' && S.dir && (await permState(S.dir)) !== 'granted') S.needConnect = true;
   if (S.mode === 'hybrid' && S.dir) { if ((await permState(S.dir)) === 'granted') S.hybridAuto = true; else S.needConnect = true; }
-  renderAll();
+  renderAll(); padRender();
   setInterval(tick, 1000);
   if (!mode) await settingsModal(true);
   else if (S.mode === 'folder' && S.dir && !S.needConnect) await syncFolder();
@@ -4009,6 +4317,7 @@ async function init() {
   for (const x of [...S.tasks.values()]) { const i = info(x); if (i.st === 'running' && i.run < today) await staleModal(x); }
   S.ready = true;
   renderAll();
+  padSync();
   if (S.hybridAuto) { S.hybridAuto = false; await hybridConnect(); }
   await recurScan();
 }
