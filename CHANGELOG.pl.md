@@ -3,6 +3,9 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## W przygotowaniu
+- Pomoc (⋯ → Pomoc) opisuje Notatnik; README: zrzut Notatnika, skrót Alt+M, wszystkie zrzuty zrobione od nowa.
+
 ## 0.10.1 – 2026-11-30
 **Notatnik** z ulotnymi notatkami i Szufladą na zachowane. Zawiera też wszystko z 0.10.0 (instalacja jako aplikacja,
 nowa ikona, Content-Security-Policy, kopia przed importem, bezpieczne linki i załączniki) – 0.10.0 zostało tego samego

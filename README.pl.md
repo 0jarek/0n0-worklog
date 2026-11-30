@@ -64,7 +64,9 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 |---|---|
 | ![Karta](docs/screenshots/card-pl.png) | ![Raport dnia](docs/screenshots/day-pl.png) |
 
-![Zadanie cykliczne](docs/screenshots/recurring-pl.png)
+| Zadanie cykliczne | Notatnik – zachowana notatka i druga wyjęta do porównania |
+|---|---|
+| ![Zadanie cykliczne](docs/screenshots/recurring-pl.png) | ![Notatnik](docs/screenshots/notepad-pl.png) |
 
 ## Szybki start
 
@@ -72,7 +74,7 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 2. Otwórz **`0n0-worklog.html`** w **Microsoft Edge** albo **Google Chrome** (wystarczy dwuklik).
 3. Wybierz, gdzie mają być dane (opis niżej). Gotowe.
 
-Folder `lang/` musi leżeć obok `0n0-worklog.html`. Plik HTML można przemianować, a folder
+Folder `lang/` (oraz `icons/` z ikoną karty) musi leżeć obok `0n0-worklog.html`. Plik HTML można przemianować, a folder
 przenieść: dane zostają w przeglądarce.
 
 Chcesz najpierw się rozejrzeć? Otwórz **⋯ → Importuj kopię z pliku…** i wybierz `demo/demo-pl.json`.
@@ -104,7 +106,7 @@ Folder dziennika to zwykłe pliki, które można archiwizować albo synchronizow
 
 ```
 moj-dziennik/
-├── data.json            # zadania, karty, ustawienia tablicy, zadania cykliczne, urlopy
+├── data.json            # zadania, karty, ustawienia tablicy, zadania cykliczne, urlopy, zachowane notatki
 ├── data.previous.json   # poprzednia wersja (kopia o jeden krok wstecz)
 ├── data.lock            # blokada: kto teraz używa folderu
 ├── conflicts/           # kopie wersji odrzuconych przy konflikcie (do importu)
@@ -140,6 +142,7 @@ przechowują wyłącznie pliki samej aplikacji.
 | Klawisz | Działanie |
 |---|---|
 | `Alt+N` | Nowe zadanie |
+| `Alt+M` | Notatnik (otwórz / wróć do niego); `Esc` w środku go zwija |
 | `/` | Szukaj |
 | `Ctrl+V` | Wklej zrzut ekranu do notatki |
 | `Ctrl+Enter` | Dodaj notatkę |
@@ -163,6 +166,7 @@ Dostępne: polski, angielski, niemiecki, włoski, hiszpański, francuski.
 1. Skopiuj `lang/en.js` np. jako `lang/pt.js` i zmień `WORKLOG_LANG.en` na `WORKLOG_LANG.pt` (oraz `_name`, `_locale`).
 2. Przetłumacz wartości. Klucze i `{zmienne}` zostaw bez zmian (`|` oddziela formy liczby mnogiej / dni tygodnia).
 3. Dodaj `<script src="lang/pt.js"></script>` obok pozostałych plików językowych w `0n0-worklog.html`.
+4. Dopisz `'lang/pt.js'` do listy `FILES` w `sw.js`, żeby zainstalowana aplikacja miała go offline.
 
 ## Rozwój
 

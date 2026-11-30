@@ -64,7 +64,9 @@ nothing that needs admin rights, no account and no server. Your data never leave
 |---|---|
 | ![Card](docs/screenshots/card.png) | ![Day report](docs/screenshots/day.png) |
 
-![Recurring task](docs/screenshots/recurring.png)
+| Recurring task | Notepad – a kept note and a popped-out one to compare |
+|---|---|
+| ![Recurring task](docs/screenshots/recurring.png) | ![Notepad](docs/screenshots/notepad.png) |
 
 ## Quick start
 
@@ -72,7 +74,7 @@ nothing that needs admin rights, no account and no server. Your data never leave
 2. Open **`0n0-worklog.html`** in **Microsoft Edge** or **Google Chrome** (double-click is enough).
 3. Choose where your data should live (see below). Done.
 
-Keep the `lang/` folder next to `0n0-worklog.html`. You can rename the HTML file or move the
+Keep the `lang/` folder (and `icons/` for the tab icon) next to `0n0-worklog.html`. You can rename the HTML file or move the
 folder around: your data stays in the browser.
 
 Want to look around first? Open **⋯ → Import backup from file…** and pick `demo/demo-en.json`
@@ -104,7 +106,7 @@ The journal folder is plain files you can back up or put in a synced folder:
 
 ```
 my-journal/
-├── data.json            # all tasks, cards, board settings, recurring tasks, absences
+├── data.json            # all tasks, cards, board settings, recurring tasks, absences, kept notes
 ├── data.previous.json   # previous version (one-step backup)
 ├── data.lock            # lock: who is using the folder right now
 ├── conflicts/           # copies of versions discarded in a conflict (importable)
@@ -139,6 +141,7 @@ your data anywhere. The installed app adds `sw.js` and `manifest.webmanifest`, w
 | Key | Action |
 |---|---|
 | `Alt+N` | New task |
+| `Alt+M` | Notepad (open / back to it); `Esc` inside minimizes it |
 | `/` | Search |
 | `Ctrl+V` | Paste a screenshot into a note |
 | `Ctrl+Enter` | Add note |
@@ -162,6 +165,7 @@ Available: English, Polski, Deutsch, Italiano, Español, Français.
 1. Copy `lang/en.js` to e.g. `lang/pt.js` and change `WORKLOG_LANG.en` to `WORKLOG_LANG.pt` (plus `_name`, `_locale`).
 2. Translate the values. Keep the keys and `{placeholders}` as they are (`|` separates plural / weekday forms).
 3. Add `<script src="lang/pt.js"></script>` next to the other language scripts in `0n0-worklog.html`.
+4. Add `'lang/pt.js'` to the `FILES` list in `sw.js`, so the installed app has it offline.
 
 Pull requests with new languages are welcome.
 

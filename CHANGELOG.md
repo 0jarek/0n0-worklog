@@ -5,6 +5,9 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## Unreleased
+- Help (⋯ → Help) describes the Notepad; README: Notepad screenshot, Alt+M shortcut, all screenshots retaken.
+
 ## 0.10.1 – 2026-11-30
 **Notepad** with temporary notes and a Drawer for kept ones. Also includes everything from 0.10.0 (install as an app,
 new icon, Content-Security-Policy, backup before import, safe links and attachments) – 0.10.0 was replaced by this
