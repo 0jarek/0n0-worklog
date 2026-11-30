@@ -3,7 +3,30 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
-## W przygotowaniu
+## 0.10.3 – w przygotowaniu (nightly)
+### 0.10.3-nightly.1 – 2026-11-30 · kosz, powiadomienia, kalendarz, paleta poleceń, szablony, automatyczne kopie
+- **Kosz z cofaniem**: usunięcie zadania, karty Kanban albo notatki z szuflady nie pyta już o potwierdzenie – element
+  trafia na 30 dni do ⋯ → **Kosz**, a na dole pojawia się pasek **Cofnij** (także **Ctrl+Z** poza polami tekstowymi).
+  Przywrócona karta wraca powiązana ze swoimi zadaniami. Załączniki są usuwane dopiero przy opróżnieniu kosza
+  (i tylko jeśli nic innego ich nie używa).
+- **Powiadomienia** (Ustawienia → Powiadomienia, per urządzenie): nowe zaplanowane zadania (i zaległe do zatwierdzenia),
+  termin karty dziś / po terminie, data zmiany zadania 15 minut przed i w chwili, opcjonalne przypomnienie o przerwie
+  po 1–3 h ciągłej pracy. Każde powiadomienie pokazuje się raz; kliknięcie otwiera zadanie lub kartę. Przycisk
+  *Wyślij próbne* pozwala sprawdzić, czy działają.
+- Zakładka **Kalendarz**: widok **tygodnia** (bloki czasu na siatce godzin, równoległe zadania obok siebie, linia „teraz”,
+  święta, urlopy i terminy kart w nagłówku dnia) i **miesiąca** (godziny każdego dnia, najważniejsze zadania, suma
+  miesiąca). Kliknięcie bloku otwiera zadanie, kliknięcie dnia – raport dnia.
+- **Pierwszy dzień tygodnia** w Ustawieniach (domyślnie poniedziałek, albo niedziela / sobota) – dla kalendarza
+  i wyboru daty.
+- **Paleta poleceń** (**Ctrl+P**): przejście do dowolnego zadania, karty lub notatki z szuflady albo akcja – pauza /
+  zakończ / wznów, nowe zadanie (także z szablonu), notatnik, widoki, nowa karta, ustawienia, eksport…
+- **Szablony zadań** (⋯ → Szablony zadań): tytuł (z {date} itp.), nr zgłoszenia, tagi i opis / lista kroków; wybór
+  w oknie nowego zadania, w palecie albo zapis bieżącego zadania jako szablonu (odhaczone punkty wracają do [ ]).
+- **Automatyczne kopie** w folderze dziennika: przy pierwszym zapisie każdego dnia i miesiąca poprzedni `data.json`
+  trafia do `backups/daily/` (14 ostatnich) i `backups/monthly/` (12 ostatnich).
+- Nagłówek: nazwa trwającego zadania skraca się, zamiast spychać menu do drugiej linii.
+
+### Dokumentacja (po 0.10.1)
 - Pomoc (⋯ → Pomoc) opisuje Notatnik; README: zrzut Notatnika, skrót Alt+M, wszystkie zrzuty zrobione od nowa.
 
 ## 0.10.1 – 2026-11-30

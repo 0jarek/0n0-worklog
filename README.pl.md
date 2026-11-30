@@ -29,6 +29,8 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 - Edycja zdarzeń po fakcie albo wpis z inną godziną („tak naprawdę zacząłem o 9:05”).
 - Przypomnienie o zadaniu, które zostało uruchomione na noc.
 - **Raport dnia** z osią czasu, czasem na zadanie (bez podwójnego liczenia nakładania się) i kopiowaniem jako tekst.
+- **Kalendarz** – widok tygodnia z blokami czasu na siatce godzin i widok miesiąca z godzinami i zadaniami każdego dnia,
+  świętami, urlopami i terminami kart. Pierwszy dzień tygodnia ustawisz w Ustawieniach (domyślnie poniedziałek).
 - Szybkie **wyszukiwanie** we wszystkim, bez względu na polskie znaki (`zolw` znajdzie `żółw`).
 - **Zadania cykliczne** z regułami jak w iCalendar („ostatnia sobota miesiąca”, „1. dzień roboczy”, co 2 tygodnie w pn i cz…),
   koniec po N razach albo w dniu; zaległe terminy do zatwierdzenia przy uruchomieniu.
@@ -39,6 +41,13 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
   ulotne (znikają po zamknięciu), chyba że zaznaczysz **Zachowaj** – wtedy trafiają do **Szuflady** i zapisują się
   razem z danymi. Notatkę można dopisać do zadania lub karty Kanban, zrobić z niej nowe zadanie albo wyjąć do
   drugiego okna, żeby porównać dwie notatki obok siebie.
+- **Szablony zadań** (⋯ → Szablony zadań) – gotowy tytuł, nr zgłoszenia, tagi i lista kroków, wybierane przy tworzeniu zadania.
+- **Paleta poleceń** (Ctrl+P) – wpisz kilka liter, żeby przejść do zadania, karty lub notatki albo uruchomić akcję
+  (pauza, zakończ, nowe zadanie z szablonu, widoki, ustawienia…).
+- **Kosz z cofaniem** – usunięte zadania, karty i notatki z szuflady trafiają na 30 dni do ⋯ → Kosz; zaraz po usunięciu
+  możesz kliknąć *Cofnij* (albo Ctrl+Z).
+- **Powiadomienia** (Ustawienia) – nowe zaplanowane zadania, terminy kart, data zmiany zadania (15 min przed i w chwili)
+  i opcjonalne przypomnienie o przerwie, jako powiadomienia systemowe, gdy aplikacja jest otwarta.
 
 **Tablica Kanban**
 - 5 stanów, konfigurowalne **etapy** w każdym stanie, przeciąganie kart, archiwum.
@@ -67,6 +76,8 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 | Zadanie cykliczne | Notatnik – zachowana notatka i druga wyjęta do porównania |
 |---|---|
 | ![Zadanie cykliczne](docs/screenshots/recurring-pl.png) | ![Notatnik](docs/screenshots/notepad-pl.png) |
+| **Kalendarz – tydzień** | **Kalendarz – miesiąc** |
+| ![Kalendarz tydzień](docs/screenshots/calendar-pl.png) | ![Kalendarz miesiąc](docs/screenshots/calendar-month-pl.png) |
 
 ## Szybki start
 
@@ -106,11 +117,13 @@ Folder dziennika to zwykłe pliki, które można archiwizować albo synchronizow
 
 ```
 moj-dziennik/
-├── data.json            # zadania, karty, ustawienia tablicy, zadania cykliczne, urlopy, zachowane notatki
+├── data.json            # zadania, karty, tablica, zadania cykliczne, urlopy, zachowane notatki, szablony, kosz
 ├── data.previous.json   # poprzednia wersja (kopia o jeden krok wstecz)
 ├── data.lock            # blokada: kto teraz używa folderu
 ├── conflicts/           # kopie wersji odrzuconych przy konflikcie (do importu)
 ├── backups/             # dane sprzed importu (do importu)
+│   ├── daily/           #   automatyczne kopie dzienne, ostatnie 14 dni
+│   └── monthly/         #   automatyczne kopie miesięczne, ostatnie 12 miesięcy
 ├── screenshots/2026-11/ # zrzuty ekranu
 └── files/2026-11/       # inne załączniki
 ```
@@ -143,6 +156,8 @@ przechowują wyłącznie pliki samej aplikacji.
 |---|---|
 | `Alt+N` | Nowe zadanie |
 | `Alt+M` | Notatnik (otwórz / wróć do niego); `Esc` w środku go zwija |
+| `Ctrl+P` | Paleta poleceń |
+| `Ctrl+Z` | Cofnij ostatnie usunięcie (poza polami tekstowymi) |
 | `/` | Szukaj |
 | `Ctrl+V` | Wklej zrzut ekranu do notatki |
 | `Ctrl+Enter` | Dodaj notatkę |

@@ -29,6 +29,8 @@ nothing that needs admin rights, no account and no server. Your data never leave
 - Edit events afterwards, or record one with a different time ("I actually started at 9:05").
 - Reminder about a task left running overnight.
 - **Day report** with a timeline, time per task (overlaps not double-counted) and "copy as text".
+- **Calendar** – a week view with time blocks on an hour grid and a month view with hours and tasks per day,
+  holidays, leave and card due dates. The first day of the week is set in Settings (Monday by default).
 - Fast **search** across everything, accent-insensitive (`zolw` finds `żółw`).
 - **Recurring tasks** with iCalendar-style rules ("last Saturday of the month", "1st working day", every 2 weeks on Mon & Thu…),
   end after N times or on a date; missed dates are offered for confirmation at startup.
@@ -39,6 +41,13 @@ nothing that needs admin rights, no account and no server. Your data never leave
   temporary (gone when you close them) unless you tick **Keep** – then they go to the **Drawer** and are saved with
   your data. A note can be added to a task or a Kanban card, turned into a new task, or popped out into a second
   window to compare two notes side by side.
+- **Task templates** (⋯ → Task templates) – ready-made title, ticket, tags and checklist, picked when creating a task.
+- **Command palette** (Ctrl+P) – type a few letters to jump to a task, card or note, or run an action
+  (pause, finish, new task from a template, views, settings…).
+- **Trash with undo** – deleted tasks, cards and drawer notes go to ⋯ → Trash for 30 days; right after deleting
+  you can click *Undo* (or press Ctrl+Z).
+- **Notifications** (Settings) – new scheduled tasks, card due dates, a task's change date (15 min before and
+  at the time) and an optional break reminder, as system notifications while the app is open.
 
 **Kanban board**
 - 5 states, configurable **stages** inside each state, drag & drop, archive.
@@ -67,6 +76,8 @@ nothing that needs admin rights, no account and no server. Your data never leave
 | Recurring task | Notepad – a kept note and a popped-out one to compare |
 |---|---|
 | ![Recurring task](docs/screenshots/recurring.png) | ![Notepad](docs/screenshots/notepad.png) |
+| **Calendar – week** | **Calendar – month** |
+| ![Calendar week](docs/screenshots/calendar.png) | ![Calendar month](docs/screenshots/calendar-month.png) |
 
 ## Quick start
 
@@ -106,11 +117,13 @@ The journal folder is plain files you can back up or put in a synced folder:
 
 ```
 my-journal/
-├── data.json            # all tasks, cards, board settings, recurring tasks, absences, kept notes
+├── data.json            # tasks, cards, board, recurring tasks, absences, kept notes, templates, trash
 ├── data.previous.json   # previous version (one-step backup)
 ├── data.lock            # lock: who is using the folder right now
 ├── conflicts/           # copies of versions discarded in a conflict (importable)
 ├── backups/             # data from before an import (importable)
+│   ├── daily/           #   automatic daily copies, last 14 days
+│   └── monthly/         #   automatic monthly copies, last 12 months
 ├── screenshots/2026-11/ # screenshots
 └── files/2026-11/       # other attachments
 ```
@@ -142,6 +155,8 @@ your data anywhere. The installed app adds `sw.js` and `manifest.webmanifest`, w
 |---|---|
 | `Alt+N` | New task |
 | `Alt+M` | Notepad (open / back to it); `Esc` inside minimizes it |
+| `Ctrl+P` | Command palette |
+| `Ctrl+Z` | Undo the last delete (outside text fields) |
 | `/` | Search |
 | `Ctrl+V` | Paste a screenshot into a note |
 | `Ctrl+Enter` | Add note |

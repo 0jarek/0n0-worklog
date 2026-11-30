@@ -117,8 +117,8 @@ header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(
 .tabs{display:flex;gap:2px;background:var(--bg);border-radius:8px;padding:2px}
 .tabs button{border:0;background:none;padding:4px 12px;border-radius:6px;cursor:pointer}
 .tabs button.on{background:var(--panel);box-shadow:var(--shadow);font-weight:600}
-#running{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
-.runchip{display:inline-flex;align-items:center;gap:6px;background:var(--runbg);color:var(--run);border-radius:999px;padding:2px 10px;cursor:pointer;font-size:13px;max-width:360px}
+#running{display:flex;gap:6px;flex-wrap:wrap;min-width:110px;flex:4 1 0}
+.runchip{display:inline-flex;align-items:center;gap:6px;background:var(--runbg);color:var(--run);border-radius:999px;padding:2px 10px;cursor:pointer;font-size:13px;max-width:min(360px,100%);min-width:0;box-sizing:border-box}
 .runchip b{font-variant-numeric:tabular-nums}
 .runchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .runchip.none{background:var(--todobg);color:var(--muted);cursor:default}
@@ -156,6 +156,66 @@ header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(
 #btnPad .pcount{display:inline-block;min-width:16px;padding:0 4px;border-radius:8px;background:var(--acc);color:var(--onacc);font-size:11px;line-height:16px;text-align:center}
 .drn .drprev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46ch}
 .drn{align-items:center}
+/* Cofnij + kosz */
+#undo{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);display:flex;align-items:center;gap:10px;background:var(--toast);color:#fff;padding:7px 8px 7px 16px;border-radius:9px;font-size:13px;z-index:72;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#undo.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#undo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#undo .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);font-weight:600}
+#undo .ux{background:none;border:0;color:#fff;opacity:.6;cursor:pointer;font-size:16px;padding:0 4px}
+.trn,.tpl{align-items:center;gap:6px}.trico{font-size:16px;width:22px;text-align:center}
+/* Paleta poleceń */
+.mbox.cpbox{max-width:640px;padding:10px}
+#cpQ{width:100%;font-size:16px;padding:9px 11px}
+.cplist{max-height:min(60vh,520px);overflow:auto;margin-top:8px}
+.cpg{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 8px 3px}
+.cpi{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px;cursor:pointer}
+.cpi.on,.cpi:hover{background:var(--accbg)}
+.cpic{width:20px;text-align:center;flex:none;color:var(--muted)}
+.cpic.st-running{color:var(--run)}.cpic.st-paused{color:var(--pause)}.cpic.st-todo{color:var(--todo)}.cpic.st-done{color:var(--done)}.cpic.st-cancelled{color:var(--cancel)}
+.cpl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpi small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.cphint{margin-top:6px}
+/* Kalendarz */
+#vCal{padding:12px 16px;overflow:auto}
+.calbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.calbar h2{margin:0 6px;font-size:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:5px 12px;cursor:pointer;color:var(--fg)}
+.seg button.on{background:var(--accbg);color:var(--acc);font-weight:600}
+.cweek{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:760px}
+.cwhead,.cwbody{display:grid;grid-template-columns:56px repeat(7,minmax(0,1fr))}
+.cwhead{border-bottom:1px solid var(--line)}
+.cwday{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-left:1px solid var(--line);background:none;padding:6px 8px;cursor:pointer;color:var(--fg);min-width:0;font:inherit}
+.cwday:hover{background:var(--hover)}
+.cwday small{color:var(--muted)}
+.cwday.today b{color:var(--acc)}
+.cwday.off,.cwcol.off{background:color-mix(in srgb,var(--pausebg) 55%,transparent)}
+.coff,.cdue{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.coff{color:var(--pause)}.cdue{color:var(--cancel)}
+.cwhours span{display:block;font-size:11px;color:var(--muted);text-align:right;padding:0 6px 0 0;transform:translateY(-7px);box-sizing:border-box}
+.cwhours span:first-child{transform:none}
+.cwcol{position:relative;border-left:1px solid var(--line);background-image:linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:100% var(--hh)}
+.cwcol.today{background-color:color-mix(in srgb,var(--accbg) 45%,transparent)}
+.cblk{position:absolute;box-sizing:border-box;border-radius:5px;padding:2px 5px;overflow:hidden;text-decoration:none;color:var(--fg);background:hsl(var(--h) 65% 55% / .2);border-left:3px solid hsl(var(--h) 60% 48%);font-size:11px;line-height:1.25}
+.cblk:hover{background:hsl(var(--h) 65% 55% / .32);z-index:2}
+.cblk b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cblk small{color:var(--muted)}
+.cblk.tiny small{display:none}.cblk.tiny{padding-top:0}
+.cblk.running{box-shadow:inset 0 0 0 1px var(--run)}
+.cnow{position:absolute;left:0;right:0;height:2px;background:var(--cancel);z-index:3}
+.cnow::before{content:'';position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--cancel)}
+.cmonth{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:700px}
+.cmhead,.cmgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cmhead span{padding:6px 8px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.cmday{display:flex;flex-direction:column;gap:2px;min-height:104px;text-align:left;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;padding:5px 7px;cursor:pointer;color:var(--fg);min-width:0;font:inherit}
+.cmday:nth-child(7n){border-right:0}
+.cmday:hover{background:var(--hover)}
+.cmday.out{opacity:.45}
+.cmday.today .cmh b{background:var(--acc);color:var(--onacc);border-radius:10px;padding:0 6px}
+.cmh{display:flex;justify-content:space-between;align-items:center;font-size:12px}.cmh span{color:var(--muted)}
+.cmt{display:flex;gap:4px;font-size:11px;border-left:3px solid hsl(var(--h) 60% 48%);padding-left:4px;min-width:0}
+.cmt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmt small{color:var(--muted)}
+.cmore{font-size:11px;color:var(--muted)}
 .menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .menu label{display:flex;gap:8px;padding:6px 10px;cursor:pointer}
 #banner:empty{display:none}
@@ -561,7 +621,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 <body>
 <header>
   <div class="brand" id="brand"><span class="logo"><span class="org">0n0</span>/worklog<span class="cur">_</span></span><small data-i18n="app.tagline"></small><span class="ver" id="ver"></span></div>
-  <nav class="tabs"><button data-view="tasks" class="on" data-i18n="tab.tasks"></button><button data-view="kanban" data-i18n="tab.kanban"></button><button data-view="day" data-i18n="tab.day"></button></nav>
+  <nav class="tabs"><button data-view="tasks" class="on" data-i18n="tab.tasks"></button><button data-view="kanban" data-i18n="tab.kanban"></button><button data-view="cal" data-i18n="tab.cal"></button><button data-view="day" data-i18n="tab.day"></button></nav>
   <div id="running"></div>
   <div class="spacer"></div>
   <button class="btn primary" id="btnNew" data-i18n="btn.newTask" data-i18n-title="btn.newTask.tip"></button>
@@ -577,7 +637,9 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
       <button data-m="recurring" data-i18n="menu.recurring"></button>
       <button data-m="absence" data-i18n="menu.absence"></button>
       <button data-m="holidays" data-i18n="menu.holidays"></button>
+      <button data-m="templates" data-i18n="menu.templates"></button>
       <button data-m="drawer" data-i18n="menu.drawer"></button>
+      <button data-m="trash" data-i18n="menu.trash"></button>
       <hr>
       <button data-m="export" data-i18n="menu.export"></button>
       <button data-m="import" data-i18n="menu.import"></button>
@@ -655,6 +717,19 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
   </div>
 </section>
 
+<section id="vCal" class="view" hidden>
+  <div class="calbar">
+    <button class="btn" id="cPrev" data-i18n-title="cal.prev">‹</button>
+    <button class="btn" id="cToday" data-i18n="day.today"></button>
+    <button class="btn" id="cNext" data-i18n-title="cal.next">›</button>
+    <h2 id="cTitle"></h2>
+    <span class="spacer"></span>
+    <span id="cSum" class="muted"></span>
+    <div class="seg"><button data-cm="week" data-i18n="cal.week"></button><button data-cm="month" data-i18n="cal.month"></button></div>
+  </div>
+  <div id="cMain"></div>
+</section>
+
 <div id="modal" hidden><div class="mbox"></div></div>
 <div id="lb" hidden>
   <button class="lbb" id="lbClose" data-i18n-title="lb.close">×</button>
@@ -671,7 +746,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.1';
+const APP_VERSION = '0.10.3-nightly.1';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -765,7 +840,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ESC[c]);
 const DATE_FMTS = ['DD.MM.YYYY', 'DD/MM/YYYY', 'DD-MM-YYYY', 'YYYY-MM-DD', 'MM/DD/YYYY'];
 function savedDateFmt() { try { const v = localStorage.getItem('worklog.datefmt'); return DATE_FMTS.includes(v) ? v : DATE_FMTS[0]; } catch (e) { return DATE_FMTS[0]; } }
 function savedTimeFmt() { try { return localStorage.getItem('worklog.timefmt') === '12' ? '12' : '24'; } catch (e) { return '24'; } }
-const DTF = { d: savedDateFmt(), t: savedTimeFmt() };
+function savedWeekStart() { try { const v = localStorage.getItem('worklog.weekstart'); return v === '0' || v === '6' ? +v : 1; } catch (e) { return 1; } }
+const DTF = { d: savedDateFmt(), t: savedTimeFmt(), w: savedWeekStart() }; // w: 1 = poniedziałek (domyślnie), 0 = niedziela, 6 = sobota
 document.documentElement.dataset.tf = DTF.t;
 function setDtFormat(d, tf) {
   DTF.d = DATE_FMTS.includes(d) ? d : DATE_FMTS[0]; DTF.t = tf === '12' ? '12' : '24';
@@ -906,13 +982,13 @@ class WlDt extends HTMLElement {
       '<div class="dp-f"><button type="button" class="btn sm" data-dpa="now">' + t(isDT ? 'dt.now' : 'dt.today') + '</button>' +
       (this.hasAttribute('required') ? '' : '<button type="button" class="btn sm" data-dpa="clear">' + t('dt.clear') + '</button>') +
       '<span class="spacer"></span>' + (isDT ? '<button type="button" class="btn sm primary" data-dpa="ok">' + t('dt.ok') + '</button>' : '') + '</div>';
-    const sun = DTF.d === 'MM/DD/YYYY';
-    const wd = [...Array(7)].map((_, i) => new Date(2024, 0, (sun ? 7 : 1) + i).toLocaleDateString(LOC, { weekday: 'short' }).replace(/\.$/, '').slice(0, 2));
+    const ws = DTF.w;
+    const wd = [...Array(7)].map((_, i) => new Date(2024, 0, 7 + ws + i).toLocaleDateString(LOC, { weekday: 'short' }).replace(/\.$/, '').slice(0, 2));
     const today = dayStart(Date.now());
     const grid = () => {
       if (isT) return;
       $('.dp-h b', pop).textContent = new Date(st.y, st.m, 1).toLocaleDateString(LOC, { month: 'long', year: 'numeric' });
-      const first = new Date(st.y, st.m, 1), off = (first.getDay() - (sun ? 0 : 1) + 7) % 7;
+      const first = new Date(st.y, st.m, 1), off = (first.getDay() - ws + 7) % 7;
       let h = wd.map(w => '<span>' + esc(w) + '</span>').join('');
       for (let i = 0; i < 42; i++) {
         const d = new Date(st.y, st.m, 1 - off + i), ms = d.getTime();
@@ -1253,7 +1329,7 @@ const S = {
   cur: null, view: 'tasks', q: '', flt: 'open', kq: '', kArch: false, kBlk: false,
   pending: [], dirty: false, changeNo: 0, dir: null, autoPause: true, deleted: [],
   mode: 'hybrid', lastSync: '', lastSaveAt: 0, needConnect: false, conflict: false, saving: false, lastExport: 0,
-  dayMs: dayStart(Date.now()), modal: null, recurring: [], absences: [], notes: [], holidays: null, autosave: { folder: 300, hybrid: 600 }, dirtySince: 0,
+  dayMs: dayStart(Date.now()), modal: null, recurring: [], absences: [], notes: [], trash: [], templates: [], calMode: (() => { try { return localStorage.getItem('worklog.calmode') === 'month' ? 'month' : 'week'; } catch (e) { return 'week'; } })(), calMs: Date.now(), holidays: null, autosave: { folder: 300, hybrid: 600 }, dirtySince: 0,
   ready: false, inactive: false, lockedBy: null
 };
 const rev = new Map(), infoCache = new Map(), hayCache = new Map(), urlCache = new Map();
@@ -1565,14 +1641,13 @@ async function createTask(d) {
   selectTask(x.id);
   toast(t(d.start ? 'task.createdStarted' : 'task.created', { title: x.title }));
 }
+// usunięcie → kosz (załączniki zostają do opróżnienia kosza), pasek „Cofnij”
 async function deleteTask(x) {
-  if (!confirm(t('task.deleteConfirm', { title: x.title }))) return;
-  for (const e of x.events) for (const id of e.images) await deleteImage(id);
   S.tasks.delete(x.id); await idb.del('tasks', x.id);
-  markDirty();
-  if (S.cur === x.id) S.cur = null;
+  infoCache.delete(x.id); hayCache.delete(x.id);
+  if (S.cur === x.id) { S.cur = null; meta('cur', null); }
+  await toTrash('task', x);
   renderAll();
-  toast(t('task.deleted'));
 }
 function selectTask(id) {
   S.cur = id; meta('cur', id);
@@ -1713,6 +1788,7 @@ function renderAll() {
   renderList(); renderDetail(); renderRunning(); updateSaveBtn();
   if (S.view === 'day') renderDay();
   if (S.view === 'kanban') renderBoard();
+  if (S.view === 'cal') renderCal();
 }
 
 /* =========================================================================
@@ -1834,6 +1910,7 @@ function newTaskModal(linkTo, linkType, cardId, pre) {
   const quick = recentClosed(null, 3);
   const { box, close } = modal(
     '<h2>' + t('nt.title') + '</h2>' +
+    (S.templates.length ? '<label class="f">' + t('tpl.pick') + '<select id="nTpl">' + tplOptions(pre && pre.tpl) + '</select></label>' : '') +
     '<label class="f">' + t('nt.titleF') + '<input id="nTitle" autocomplete="off"></label>' +
     '<div class="row2"><label class="f">' + t('f.ticket') + '<input id="nTicket"></label><label class="f">' + t('f.tags') + '<input id="nTags"></label></div>' +
     '<div class="row2"><label class="f">' + t('f.changeDate') + '<wl-dt id="nChange" type="datetime"></wl-dt></label><label class="f">' + t('nt.card') + '<select id="nCard">' + cardOpts + '</select></label></div>' +
@@ -1861,7 +1938,13 @@ function newTaskModal(linkTo, linkType, cardId, pre) {
   };
   if (link) { $('#nLinkType', box).value = linkType || 'continuation'; setLink(link); }
   else if (cardId && S.cards.get(cardId)) { $('#nTitle', box).value = S.cards.get(cardId).title; setTimeout(() => $('#nTitle', box).select(), 0); }
-  if (pre) { $('#nTitle', box).value = pre.title || ''; $('#nDesc', box).value = pre.description || ''; }
+  if (pre && !pre.tpl) { $('#nTitle', box).value = pre.title || ''; $('#nDesc', box).value = pre.description || ''; }
+  const applyTpl = id => {
+    const x = S.templates.find(y => y.id === id); if (!x) return;
+    $('#nTitle', box).value = rrTitle(x.title || x.name, dayStart(Date.now())); $('#nTicket', box).value = x.ticket; $('#nTags', box).value = x.tags.join(', '); $('#nDesc', box).value = x.description;
+  };
+  if ($('#nTpl', box)) $('#nTpl', box).addEventListener('change', e => applyTpl(e.target.value));
+  if (pre && pre.tpl) applyTpl(pre.tpl);
   const ok = async () => {
     const title = $('#nTitle', box).value.trim();
     if (!title) { $('#nTitle', box).focus(); return toast(t('nt.needTitle'), true); }
@@ -2126,6 +2209,8 @@ function buildData() {
     recurring: S.recurring,
     absences: S.absences,
     notes: S.notes,
+    templates: S.templates,
+    trash: S.trash,
     settings: { holidays: S.holidays, autosave: S.autosave },
     images: [...S.images.values()].map(r => ({ id: r.id, path: r.path, name: r.name, type: r.type, size: r.size, kind: r.kind || 'image', created: r.created }))
   };
@@ -2196,9 +2281,11 @@ async function saveToFolder(opts) {
       try { const parts = p.split('/'); let d = dir; for (const y of parts.slice(0, -1)) d = await d.getDirectoryHandle(y); await d.removeEntry(parts[parts.length - 1]); } catch (e) { }
     }
     S.deleted = []; await meta('deleted', []);
-    if (await fileExists(dir, F.data)) await writeFile(dir, F.prev, await (await readFile(dir, F.data)).text());
+    let prevText = '';
+    if (await fileExists(dir, F.data)) { prevText = await (await readFile(dir, F.data)).text(); await writeFile(dir, F.prev, prevText); }
     const data = buildData();
     await writeFile(dir, F.data, JSON.stringify(data, null, 1));
+    await autoBackup(dir, prevText);
     S.lastSync = data.savedAt; await meta('lastSync', S.lastSync);
     S.lastSaveAt = Date.now(); S.conflict = false; stopAutosave();
     if (S.changeNo === changeAtStart) { S.dirty = false; await meta('dirty', false); }
@@ -2440,6 +2527,8 @@ async function replaceAll(data, getBlob) {
   S.recurring = (Array.isArray(data.recurring) ? data.recurring : []).map(normalizeRecur); await meta('recurring', S.recurring);
   S.absences = normalizeAbsences(data.absences); await meta('absences', S.absences);
   S.notes = normalizeNotes(data.notes); await meta('notes', S.notes); padSync();
+  S.templates = normalizeTemplates(data.templates); await meta('templates', S.templates);
+  S.trash = normalizeTrash(data.trash); await meta('trash', S.trash);
   if (data.settings && 'holidays' in data.settings) { S.holidays = data.settings.holidays; await meta('holidays', S.holidays); }
   if (data.settings && data.settings.autosave) { S.autosave = normAutosave(data.settings.autosave); await meta('autosave', S.autosave); }
   let i = 0, missing = 0;
@@ -2646,16 +2735,19 @@ function settingsModal(first) {
       '<h3 class="sec">' + t('settings.storage') + '</h3><div class="modes">' +
       modes.map(m => '<label class="mode' + (!fsOK && m !== 'browser' ? ' dis' : '') + '"><input type="radio" name="smode" value="' + m + '"' + (m === mode ? ' checked' : '') + (!fsOK && m !== 'browser' ? ' disabled' : '') + '><div><b>' + t('mode.' + m) + '</b>' + (m === 'hybrid' ? ' <span class="badge b-todo">' + t('mode.recommended') + '</span>' : '') + '<div class="hint">' + t('mode.' + m + '.desc') + '</div></div></label>').join('') +
       '</div>' + (!fsOK ? '<p class="hint">' + t('banner.noFs') + '</p>' : '') +
-      '<div id="sFolder" class="sfolder"><span>' + t('settings.folder') + '</span> <b id="sFolderName"></b> <button class="btn sm" id="sPick">' + t('settings.pickFolder') + '</button><div class="hint">' + t('settings.folderHint') + '</div></div>' +
+      '<div id="sFolder" class="sfolder"><span>' + t('settings.folder') + '</span> <b id="sFolderName"></b> <button class="btn sm" id="sPick">' + t('settings.pickFolder') + '</button><div class="hint">' + t('settings.folderHint') + '</div><div class="hint">' + t('settings.backupsHint') + '</div></div>' +
       '<h3 class="sec">' + t('settings.language') + '</h3><select id="sLang"><option value="">' + t('lang.auto') + '</option>' + LANG_CODES.map(c => '<option value="' + c + '"' + (savedLang() === c ? ' selected' : '') + '>' + esc(LANGS[c]._name || c) + '</option>').join('') + '</select>' +
       '<h3 class="sec">' + t('settings.datetime') + '</h3><div class="dtfrow"><label>' + t('settings.dateFmt') + ' <select id="sDateFmt">' + DATE_FMTS.map(f => '<option value="' + f + '"' + (DTF.d === f ? ' selected' : '') + '>' + f + ' (' + dtSample(f, DTF.t).split(' ')[0] + ')</option>').join('') + '</select></label>' +
-      '<label>' + t('settings.timeFmt') + ' <select id="sTimeFmt">' + ['24', '12'].map(f => '<option value="' + f + '"' + (DTF.t === f ? ' selected' : '') + '>' + t('settings.time' + f) + ' (' + dtSample(DTF.d, f).split(' ').slice(1).join(' ') + ')</option>').join('') + '</select></label></div>' +
+      '<label>' + t('settings.timeFmt') + ' <select id="sTimeFmt">' + ['24', '12'].map(f => '<option value="' + f + '"' + (DTF.t === f ? ' selected' : '') + '>' + t('settings.time' + f) + ' (' + dtSample(DTF.d, f).split(' ').slice(1).join(' ') + ')</option>').join('') + '</select></label>' +
+      '<label>' + t('settings.weekStart') + ' <select id="sWeek">' + [1, 0, 6].map(w => '<option value="' + w + '"' + (DTF.w === w ? ' selected' : '') + '>' + esc(new Date(2024, 0, 7 + w).toLocaleDateString(LOC, { weekday: 'long' })) + '</option>').join('') + '</select></label></div>' +
       '<h3 class="sec">' + t('settings.autosave') + '</h3><div class="dtfrow">' +
       ['folder', 'hybrid'].map(m => '<label>' + t('settings.autosave.' + m) + ' <select id="sAs_' + m + '">' + AS_OPTS[m].map(v => '<option value="' + v + '"' + (S.autosave[m] === v ? ' selected' : '') + '>' + esc(asLabel(v)) + '</option>').join('') + '</select></label>').join('') +
       '</div><div class="hint">' + t('settings.autosave.hint') + '</div>' +
       '<h3 class="sec">' + t('settings.device') + '</h3><input id="sDev" style="width:280px;max-width:100%" placeholder="' + esc(autoDeviceName()) + '" value="' + esc(DEVICE.custom) + '"><div class="hint">' + t('settings.device.hint') + '</div>' +
       '<h3 class="sec">' + t('settings.holidays') + '</h3><select id="sHol"><option value="">' + t('settings.holidays.none') + '</option>' + countryOptions(holiCountry()) + '</select><div class="hint">' + t('settings.holidays.hint') + '</div>' +
       '<h3 class="sec">' + t('settings.work') + '</h3><label class="chk"><input type="checkbox" id="sAuto"' + (S.autoPause ? ' checked' : '') + '> ' + t('menu.autoPause') + '</label>' +
+      '<h3 class="sec">' + t('settings.notify') + '</h3>' + (notifySupported() ? '<label class="chk"><input type="checkbox" id="sNotify"' + (NOTIFY.on && Notification.permission === 'granted' ? ' checked' : '') + '> ' + t('settings.notify.on') + '</label> <button class="btn sm" id="sNotifyTest">' + t('settings.notify.test') + '</button>' +
+        '<div class="dtfrow" style="margin-top:6px"><label>' + t('settings.notify.break') + ' <select id="sBreak">' + [0, 60, 90, 120, 180].map(v => '<option value="' + v + '"' + (NOTIFY.brk === v ? ' selected' : '') + '>' + (v ? esc(fmtDurL(v * 60000)) : t('settings.notify.breakOff')) + '</option>').join('') + '</select></label></div><div class="hint">' + t('settings.notify.hint') + '</div>' : '<div class="hint">' + t('settings.notify.unsupported') + '</div>') +
       '<div class="mbtns">' + (first ? '' : '<button class="btn" id="sCancel">' + t('common.cancel') + '</button>') + '<button class="btn primary" id="sOk">' + t(first ? 'setup.start' : 'common.save') + '</button></div>',
       { onCancel: () => { if (!first) { close(); res(false); } } });
     const sync = () => {
@@ -2665,6 +2757,9 @@ function settingsModal(first) {
     sync();
     box.addEventListener('change', e => {
       if (e.target.name === 'smode') { mode = e.target.value; sync(); }
+      if (e.target.id === 'sNotify' && e.target.checked && Notification.permission !== 'granted') {
+        Notification.requestPermission().then(p => { if (p !== 'granted') { e.target.checked = false; toast(t('settings.notify.denied'), true); } });
+      }
       if (e.target.id === 'sLang') {
         try { localStorage.setItem('worklog.lang', e.target.value); } catch (er) { }
         if (first) location.reload(); // kreator pokaże się ponownie w wybranym języku
@@ -2672,6 +2767,7 @@ function settingsModal(first) {
     });
     box.addEventListener('click', async e => {
       if (e.target.id === 'sPick') { const r = await pickFolder(); sync(); if (r && r.loaded) renderAll(); }
+      if (e.target.id === 'sNotifyTest') { if (Notification.permission !== 'granted' && (await Notification.requestPermission()) !== 'granted') return toast(t('settings.notify.denied'), true); if (!notifyShow(t('nf.test'), t('nf.test.body'))) toast(t('settings.notify.denied'), true); }
       if (e.target.id === 'sCancel') { close(); res(false); }
       if (e.target.id === 'sOk') {
         if (mode === 'folder' && !S.dir) { const r = await pickFolder(); sync(); if (!r) return toast(t('settings.needFolder'), true); }
@@ -2682,8 +2778,11 @@ function settingsModal(first) {
         S.autoPause = $('#sAuto', box).checked; await meta('autoPause', S.autoPause); $('#optAutoPause').checked = S.autoPause;
         try { localStorage.setItem('worklog.lang', langAfter); } catch (er) { }
         const dfA = $('#sDateFmt', box).value, tfA = $('#sTimeFmt', box).value;
-        try { localStorage.setItem('worklog.datefmt', dfA); localStorage.setItem('worklog.timefmt', tfA); } catch (er) { }
+        const wsA = $('#sWeek', box).value;
+        try { localStorage.setItem('worklog.datefmt', dfA); localStorage.setItem('worklog.timefmt', tfA); localStorage.setItem('worklog.weekstart', wsA); } catch (er) { }
+        DTF.w = +wsA === 0 || +wsA === 6 ? +wsA : 1;
         setDtFormat(dfA, tfA);
+        if ($('#sNotify', box)) { try { localStorage.setItem('worklog.notify', $('#sNotify', box).checked ? '1' : '0'); localStorage.setItem('worklog.breakmin', $('#sBreak', box).value); } catch (er) { } }
         S.holidays = $('#sHol', box).value; await meta('holidays', S.holidays);
         const asNew = normAutosave({ folder: $('#sAs_folder', box).value, hybrid: $('#sAs_hybrid', box).value });
         if (JSON.stringify(asNew) !== JSON.stringify(S.autosave)) { S.autosave = asNew; await meta('autosave', S.autosave); stopAutosave(); }
@@ -2997,6 +3096,7 @@ async function recurScan(opts) {
   opts = opts || {};
   const now = Date.now(), today = dayStart(now), missed = [];
   let created = 0, changed = false;
+  const made = [];
   for (const x of S.recurring) {
     if (!x.active) continue;
     const h0 = x.handled, s0 = x.skip.length, seen = new Set();
@@ -3011,14 +3111,15 @@ async function recurScan(opts) {
       if (e.date === today) {
         const tm = /^(\d\d):(\d\d)$/.exec(x.time || '');
         if (tm && now < today + (+tm[1] * 60 + +tm[2]) * 60000) break;
-        await createFromTemplate(x, b, e.date); created++;
+        made.push(await createFromTemplate(x, b, e.date)); created++;
       } else missed.push({ x, base: b, date: e.date, moved: e.moved });
     }
     recurCompact(x);
     if (x.handled !== h0 || x.skip.length !== s0) changed = true;
   }
   if (changed || created) await saveRecurring();
-  if (created) { renderList(); if (S.view === 'day') renderDay(); toast(t('rr.createdToday', { n: created })); }
+  if (created) { renderList(); if (S.view === 'day') renderDay(); toast(t('rr.createdToday', { n: created })); notifyRecurCreated(made); }
+  if (missed.length) notifyOnce('rrmiss:' + ymd(now) + ':' + missed.length, t('nf.recurMissed', { n: missed.length }), missed.slice(0, 4).map(m => rrTitle(m.x.title, m.date)).join('\n'), () => recurScan({ ask: true }));
   if (missed.length && !S.modal && (!recurAsked || opts.ask)) { recurAsked = true; await catchUpModal(missed); }
 }
 function catchUpModal(list) {
@@ -3368,11 +3469,9 @@ async function moveCard(id, ci, beforeId) {
 }
 async function deleteCard(c) {
   const ts = cardTasks(c.id);
-  if (!confirm(t('k.deleteConfirm', { title: c.title }) + (ts.length ? '\n\n' + t('k.deleteConfirmTasks', { n: ts.length }) : ''))) return false;
   for (const x of ts) { x.cards = x.cards.filter(y => y !== c.id); await saveTask(x); }
-  for (const id of c.files) await deleteImage(id);
   S.cards.delete(c.id); await idb.del('cards', c.id);
-  markDirty();
+  await toTrash('card', c, ts.map(x => x.id));
   return true;
 }
 function matchCard(c, q) {
@@ -3682,12 +3781,18 @@ async function linkCardToTask(x) {
 function setView(v) {
   S.view = v;
   $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-  $('#vTasks').hidden = v !== 'tasks'; $('#vDay').hidden = v !== 'day'; $('#vKanban').hidden = v !== 'kanban';
+  $('#vTasks').hidden = v !== 'tasks'; $('#vDay').hidden = v !== 'day'; $('#vKanban').hidden = v !== 'kanban'; $('#vCal').hidden = v !== 'cal';
   if (v === 'day') renderDay();
+  if (v === 'cal') renderCal();
   if (v === 'kanban') renderBoard();
 }
 $$('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
 $('#btnNew').addEventListener('click', () => newTaskModal());
+$('#cPrev').addEventListener('click', () => calStep(-1));
+$('#cNext').addEventListener('click', () => calStep(1));
+$('#cToday').addEventListener('click', () => { S.calMs = Date.now(); renderCal(); });
+$$('[data-cm]').forEach(b => b.addEventListener('click', () => calSetMode(b.dataset.cm)));
+$('#cMain').addEventListener('click', e => { if (e.target.closest('[data-goto]')) return; const d = e.target.closest('[data-cday]'); if (d) { S.dayMs = +d.dataset.cday; setView('day'); } });
 $('#btnPad').addEventListener('click', () => { if (PAD.open && !PAD.min) { PAD.min = true; padPersist(); padRender(); } else padShow(); });
 $('#btnSave').addEventListener('click', onSaveBtn);
 $('#btnMenu').addEventListener('click', e => { e.stopPropagation(); $('#menu').hidden = !$('#menu').hidden; });
@@ -3703,6 +3808,8 @@ function menuAction(a) {
   if (a === 'about') aboutModal();
   if (a === 'install') installApp();
   if (a === 'drawer') drawerModal();
+  if (a === 'templates') tplListModal();
+  if (a === 'trash') trashModal();
   if (a === 'theme') themeModal();
   if (a === 'retryLock') folderLock().then(ok => { if (!ok) toast(t('lock.still', { name: lockWho(S.lockedBy) }), true); });
   if (a === 'takeLock') takeLock();
@@ -3944,6 +4051,7 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.target.tagName === 'TEXTAREA' && /^[bik]$/i.test(e.key)) {
     e.preventDefault(); mdAction(e.target, { b: 'b', i: 'i', k: 'link' }[e.key.toLowerCase()]); return;
   }
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); if (!S.modal && $('#lb').hidden) palette(); return; }
   if (!$('#lb').hidden) {
     if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') stepLb(-1); else if (e.key === 'ArrowRight') stepLb(1);
     return;
@@ -3956,6 +4064,7 @@ document.addEventListener('keydown', e => {
   if (e.ctrlKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); if (S.mode === 'browser') exportFile(); else onSaveBtn(); return; }
   if (e.altKey && (e.key === 'n' || e.key === 'N')) { e.preventDefault(); newTaskModal(); return; }
   if (e.altKey && !e.ctrlKey && (e.key === 'm' || e.key === 'M')) { e.preventDefault(); padToggle(); return; }
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z') && undoFn && !/INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); undoRun(); return; }
   if (e.target.closest && e.target.closest('.pad')) return; // w notatniku pozostałe skróty nie działają
   if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); const ae = document.activeElement, fe = ae && ae.closest ? (ae.closest('wl-dt') || ae) : ae; if (fe && /^f[A-Z]/.test(fe.id || '')) ae.blur(); doAction(curTask(), 'note'); return; }
   const inField = /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
@@ -3971,10 +4080,12 @@ function tick() {
   const x = curTask();
   if (x && info(x).run !== null && $('#dstats')) $('#dstats').innerHTML = statsHtml(x);
   if (tickN % 60 === 5 && !S.inactive) recurScan();
+  if (tickN % 30 === 12) notifyScan();
   if (tickN % 30 === 0) {
     infoCache.clear();
     renderList();
     if (S.view === 'day' && S.dayMs === dayStart(Date.now())) renderDay();
+    if (S.view === 'cal' && !S.modal) renderCal();
     if (S.view === 'kanban' && !S.modal && !$('.kaddbox') && !$('.kcard.dragging')) renderBoard();
   }
 }
@@ -4232,11 +4343,11 @@ function drawerModal() {
   };
   fill();
   $('#drQ', box).addEventListener('input', fill);
-  box.addEventListener('click', e => {
+  box.addEventListener('click', async e => {
     const del = e.target.closest('[data-ddel]'), op = e.target.closest('[data-dopen]');
     if (del) {
-      const n = drawerNote(del.dataset.ddel); if (!n || !confirm(t('drawer.delConfirm', { title: n.title || n.text.slice(0, 40) }))) return;
-      S.notes = S.notes.filter(x => x.id !== n.id); notesPersist();
+      const n = drawerNote(del.dataset.ddel); if (!n) return;
+      S.notes = S.notes.filter(x => x.id !== n.id); await meta('notes', S.notes); await toTrash('note', n);
       const p = padNote(n.id); if (p) p.keep = false; padPersist(); padRender();
       fill(); return;
     }
@@ -4250,6 +4361,396 @@ function drawerModal() {
     if (e.target.id === 'drClose') close();
   });
   $('#drQ', box).focus();
+}
+
+/* =========================================================================
+   Kosz: usunięte zadania, karty i notatki z szuflady – 30 dni, przywracanie, „Cofnij” zaraz po usunięciu.
+   Załączniki usuniętych elementów zostają (w przeglądarce i w folderze) do czasu opróżnienia kosza.
+   ========================================================================= */
+const TRASH_DAYS = 30;
+function normalizeTrash(a) {
+  const out = [];
+  for (const e of (Array.isArray(a) ? a : [])) {
+    if (!e || typeof e !== 'object' || !['task', 'card', 'note'].includes(e.kind) || !e.item || typeof e.item !== 'object' || typeof e.item.id !== 'string') continue;
+    let item = null;
+    try {
+      if (e.kind === 'task') item = normalizeTask(e.item);
+      else if (e.kind === 'card') item = normalizeCard(e.item);
+      else item = normalizeNotes([e.item])[0] || null;
+    } catch (er) { item = null; }
+    if (!item) continue;
+    out.push({ kind: e.kind, deleted: typeof e.deleted === 'string' ? e.deleted.slice(0, 19) : toStr(Date.now()), item, links: Array.isArray(e.links) ? e.links.filter(x => typeof x === 'string') : [] });
+  }
+  return out;
+}
+const trashTitle = e => (e.kind === 'note' ? (e.item.title || e.item.text.split('\n')[0].slice(0, 60)) : e.item.title) || '—';
+const trashIcon = k => ({ task: '📋', card: '▦', note: '🗄' })[k];
+async function saveTrash() { await meta('trash', S.trash); markDirty(); }
+async function toTrash(kind, item, links) {
+  const e = { kind, deleted: toStr(Date.now()), item: JSON.parse(JSON.stringify(item)), links: links || [] };
+  S.trash.unshift(e);
+  await saveTrash();
+  undoBar(t('trash.moved.' + kind, { title: trashTitle(e) }), () => restoreTrash(e));
+}
+// czy załącznik jest jeszcze używany poza danym elementem kosza
+function imageUsed(id, except) {
+  for (const x of S.tasks.values()) for (const ev of x.events) if (ev.images.includes(id)) return true;
+  for (const c of S.cards.values()) if (c.files.includes(id)) return true;
+  for (const e of S.trash) if (e !== except && trashImages(e).includes(id)) return true;
+  return false;
+}
+const trashImages = e => e.kind === 'task' ? e.item.events.flatMap(ev => ev.images) : e.kind === 'card' ? e.item.files.slice() : [];
+async function restoreTrash(e) {
+  if (!S.trash.includes(e)) return false;
+  const it = e.item;
+  if ((e.kind === 'task' && S.tasks.has(it.id)) || (e.kind === 'card' && S.cards.has(it.id)) || (e.kind === 'note' && drawerNote(it.id))) { toast(t('trash.exists'), true); return false; }
+  S.trash = S.trash.filter(y => y !== e);
+  if (e.kind === 'task') {
+    S.tasks.set(it.id, it); rev.set(it.id, (rev.get(it.id) || 0) + 1); infoCache.delete(it.id); hayCache.delete(it.id);
+    await idb.put('tasks', it);
+  } else if (e.kind === 'card') {
+    S.cards.set(it.id, it); await idb.put('cards', it);
+    for (const id of e.links) { const x = S.tasks.get(id); if (x && !x.cards.includes(it.id)) { x.cards.push(it.id); await idb.put('tasks', x); rev.set(x.id, (rev.get(x.id) || 0) + 1); } }
+  } else {
+    S.notes.push(it); await meta('notes', S.notes);
+  }
+  await saveTrash();
+  renderAll();
+  toast(t('trash.restored', { title: trashTitle(e) }));
+  return true;
+}
+async function purgeTrash(e) {
+  S.trash = S.trash.filter(y => y !== e);
+  for (const id of trashImages(e)) if (!imageUsed(id, e)) await deleteImage(id);
+}
+async function purgeOldTrash() {
+  const cut = toStr(addDays(dayStart(Date.now()), -TRASH_DAYS));
+  const old = S.trash.filter(e => e.deleted < cut);
+  if (!old.length) return;
+  for (const e of old) await purgeTrash(e);
+  await saveTrash();
+}
+/* pasek „Cofnij” po usunięciu (10 s, także Ctrl+Z poza polami tekstowymi) */
+let undoFn = null, undoTimer = 0;
+function undoBar(text, fn) {
+  let el = $('#undo');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'undo'; el.setAttribute('role', 'status');
+    el.innerHTML = '<span></span><button class="btn sm"></button><button class="ux" aria-label="×">×</button>';
+    document.body.appendChild(el);
+    el.addEventListener('click', ev => {
+      if (ev.target.closest('.ux')) return undoHide();
+      if (ev.target.closest('.btn')) undoRun();
+    });
+  }
+  el.querySelector('span').textContent = text;
+  el.querySelector('.btn').textContent = t('trash.undo');
+  undoFn = fn; el.classList.add('show');
+  clearTimeout(undoTimer); undoTimer = setTimeout(undoHide, 10000);
+}
+function undoHide() { const el = $('#undo'); if (el) el.classList.remove('show'); undoFn = null; }
+async function undoRun() { const f = undoFn; undoHide(); if (f) await f(); }
+function trashModal() {
+  const { box, close } = modal('<h2>' + t('trash.title') + '</h2><p class="hint">' + t('trash.hint', { n: TRASH_DAYS }) + '</p><div class="picklist" id="trList"></div>' +
+    '<div class="mbtns"><button class="btn" id="trEmpty">' + t('trash.empty') + '</button><span class="spacer"></span><button class="btn primary" id="trClose">' + t('common.close') + '</button></div>', { wide: true });
+  const fill = () => {
+    $('#trEmpty', box).disabled = !S.trash.length;
+    $('#trList', box).innerHTML = S.trash.length ? S.trash.map((e, i) => {
+      const left = Math.max(0, TRASH_DAYS - Math.floor((dayStart(Date.now()) - dayStart(pt(e.deleted))) / 86400000));
+      return '<div class="titem trn"><span class="trico">' + trashIcon(e.kind) + '</span><div class="tmain"><div class="ttl">' + esc(trashTitle(e)) + '</div><div class="tsub"><span>' + t('trash.kind.' + e.kind) + '</span><span>' + t('trash.deletedAt', { d: fmtDT(pt(e.deleted)) }) + '</span><span>' + t('trash.left', { n: left }) + '</span></div></div>' +
+        '<button class="btn sm" data-trr="' + i + '">' + t('trash.restore') + '</button><button class="btn sm" data-trd="' + i + '" title="' + esc(t('trash.purge')) + '">🗑</button></div>';
+    }).join('') : '<div class="empty">' + t('trash.none') + '</div>';
+  };
+  fill();
+  box.addEventListener('click', async ev => {
+    const r = ev.target.closest('[data-trr]'), d = ev.target.closest('[data-trd]');
+    if (r) { await restoreTrash(S.trash[+r.dataset.trr]); fill(); return; }
+    if (d) { const e = S.trash[+d.dataset.trd]; if (e && confirm(t('trash.purgeConfirm', { title: trashTitle(e) }))) { await purgeTrash(e); await saveTrash(); fill(); } return; }
+    if (ev.target.id === 'trEmpty') { if (S.trash.length && confirm(t('trash.emptyConfirm', { n: S.trash.length }))) { for (const e of S.trash.slice()) await purgeTrash(e); await saveTrash(); fill(); } return; }
+    if (ev.target.id === 'trClose') close();
+  });
+}
+
+/* =========================================================================
+   Powiadomienia systemowe (Notification API, bez sieci): nowe zaplanowane zadania, terminy kart,
+   data zmiany zadania (15 min przed i w chwili), przypomnienie o przerwie. Ustawienie per urządzenie (localStorage).
+   ========================================================================= */
+const NOTIFY = {
+  get on() { try { return localStorage.getItem('worklog.notify') === '1'; } catch (e) { return false; } },
+  get brk() { try { return Math.max(0, parseInt(localStorage.getItem('worklog.breakmin'), 10) || 0); } catch (e) { return 0; } }
+};
+const notifySupported = () => 'Notification' in window;
+const notifyOK = () => notifySupported() && Notification.permission === 'granted' && NOTIFY.on;
+let notified = {};
+try { notified = JSON.parse(localStorage.getItem('worklog.notified') || '{}') || {}; } catch (e) { notified = {}; }
+function notifyShow(title, body, onClick, tag) {
+  try {
+    const n = new Notification(title, { body: body || '', icon: 'icons/icon-192.png', tag: tag || undefined });
+    n.onclick = () => { try { window.focus(); } catch (e) { } n.close(); if (onClick) onClick(); };
+    return true;
+  } catch (e) { return false; }
+}
+function notifyOnce(key, title, body, onClick) {
+  if (!notifyOK() || notified[key]) return false;
+  notified[key] = ymd(Date.now());
+  const cut = ymd(addDays(dayStart(Date.now()), -7));
+  for (const k in notified) if (notified[k] < cut) delete notified[k];
+  try { localStorage.setItem('worklog.notified', JSON.stringify(notified)); } catch (e) { }
+  return notifyShow(title, body, onClick, key);
+}
+function notifyScan() {
+  if (!notifyOK() || S.inactive || !S.ready) return;
+  const now = Date.now(), today = ymd(now);
+  for (const c of S.cards.values()) {
+    if (c.archived || c.col === 4 || !c.due) continue;
+    const d = String(c.due).slice(0, 10);
+    if (d <= today) notifyOnce('due:' + c.id + ':' + today, t(d < today ? 'nf.overdue' : 'nf.dueToday', { d: fmtD(pt(d)) }), c.title, () => { setView('kanban'); cardModal(c); });
+  }
+  for (const x of S.tasks.values()) {
+    if (!x.changeDate) continue;
+    const st = info(x).st; if (st === 'done' || st === 'cancelled') continue;
+    const at = pt(x.changeDate); if (!at || isNaN(at)) continue;
+    if (now >= at - 15 * 60000 && now < at) notifyOnce('chg15:' + x.id + ':' + x.changeDate, t('nf.changeSoon', { time: fmtHM(at) }), x.title, () => selectTask(x.id));
+    else if (now >= at && now < at + 10 * 60000) notifyOnce('chg:' + x.id + ':' + x.changeDate, t('nf.changeNow', { time: fmtHM(at) }), x.title, () => selectTask(x.id));
+  }
+  const brk = NOTIFY.brk;
+  if (brk) {
+    let from = null, task = null;
+    for (const x of S.tasks.values()) { const i = info(x); if (i.run !== null && (from === null || i.run < from)) { from = i.run; task = x; } }
+    if (from !== null && now - from >= brk * 60000) notifyOnce('brk:' + from + ':' + Math.floor((now - from) / (brk * 60000)), t('nf.break', { dur: fmtDurL(now - from) }), task.title, () => selectTask(task.id));
+  }
+}
+function notifyRecurCreated(list) {
+  if (!list.length) return;
+  if (list.length === 1) notifyOnce('rr:' + list[0].id, t('nf.recurNew'), list[0].title, () => selectTask(list[0].id));
+  else notifyOnce('rr:' + list.map(y => y.id).join(','), t('nf.recurNewN', { n: list.length }), list.map(y => y.title).slice(0, 4).join('\n'), () => setView('tasks'));
+}
+
+/* =========================================================================
+   Kalendarz: widok tygodnia (bloki czasu na osi godzin) i miesiąca (godziny i zadania dnia).
+   Pierwszy dzień tygodnia – Ustawienia (DTF.w, domyślnie poniedziałek).
+   ========================================================================= */
+function weekStartOf(ms) { const d = dayStart(ms); return addDays(d, -((new Date(d).getDay() - DTF.w + 7) % 7)); }
+const wdHeader = i => new Date(2024, 0, 7 + DTF.w + i).toLocaleDateString(LOC, { weekday: 'short' }).replace(/\.$/, '');
+// odcień z identyfikatora (FNV-1a + złoty kąt) – podobne identyfikatory dostają wyraźnie różne kolory
+function taskHue(id) { let h = 2166136261; for (const ch of String(id)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return Math.round((h % 1000) * 137.508) % 360; }
+function calDayTasks(ds, de) {
+  const key = ymd(ds), out = [];
+  for (const x of S.tasks.values()) {
+    if (!info(x).days.has(key)) continue;
+    const w = worked(x, ds, de);
+    if (w > 0) out.push({ x, w, sg: segs(x, ds, de) });
+  }
+  return out.sort((a, b) => b.w - a.w);
+}
+const calDue = ds => { const k = ymd(ds); return [...S.cards.values()].filter(c => !c.archived && c.due && String(c.due).slice(0, 10) === k); };
+function calSetMode(m) { S.calMode = m === 'month' ? 'month' : 'week'; try { localStorage.setItem('worklog.calmode', S.calMode); } catch (e) { } renderCal(); }
+function calStep(n) {
+  if (S.calMode === 'month') { const d = new Date(S.calMs); S.calMs = new Date(d.getFullYear(), d.getMonth() + n, 1).getTime(); }
+  else S.calMs = addDays(weekStartOf(S.calMs), 7 * n);
+  renderCal();
+}
+function renderCal() {
+  $$('[data-cm]').forEach(b => b.classList.toggle('on', b.dataset.cm === S.calMode));
+  if (S.calMode === 'month') renderMonth(); else renderWeek();
+}
+function renderWeek() {
+  const w0 = weekStartOf(S.calMs), days = [...Array(7)].map((_, i) => addDays(w0, i)), now = Date.now(), today = dayStart(now);
+  const cols = days.map(d => ({ d, tasks: calDayTasks(d, addDays(d, 1)), off: dayOff(d), due: calDue(d), uni: unionDur(d, addDays(d, 1)) }));
+  let lo = 8, hi = 17;
+  for (const c of cols) for (const r of c.tasks) for (const [a, b] of r.sg) { lo = Math.min(lo, Math.floor((a - c.d) / 3600000)); hi = Math.max(hi, Math.ceil((b - c.d) / 3600000)); }
+  lo = Math.max(0, lo);
+  if (days.some(d => d === today)) { const hn = new Date(now).getHours(); lo = Math.min(lo, hn); hi = Math.max(hi, hn + 1); }
+  hi = Math.min(24, Math.max(hi, lo + 4));
+  const H = 44, span = (hi - lo) * 3600000, top = (d, ms) => ((ms - d - lo * 3600000) / 3600000 * H);
+  const total = cols.reduce((s, c) => s + c.uni, 0);
+  $('#cTitle').textContent = t('cal.weekTitle', { n: isoWeek(w0), from: fmtDateF(w0, true), to: fmtD(days[6]) });
+  $('#cSum').textContent = t('cal.total', { dur: fmtDurL(total) });
+  let h = '<div class="cweek" style="--hh:' + H + 'px"><div class="cwhead"><div></div>' + cols.map((c, i) =>
+    '<button class="cwday' + (c.d === today ? ' today' : '') + (c.off ? ' off' : '') + '" data-cday="' + c.d + '" title="' + esc(t('cal.openDay')) + '"><b>' + esc(wdHeader(i)) + ' ' + fmtDateF(c.d, true) + '</b><small>' + (c.uni ? fmtDur(c.uni) : '—') + '</small>' +
+    (c.off ? '<span class="coff">' + (c.off.kind === 'abs' ? '🏖 ' : '🎉 ') + esc(c.off.label) + '</span>' : '') +
+    c.due.map(k => '<span class="cdue" title="' + esc(t('cal.due')) + '">⏰ ' + esc(k.title) + '</span>').join('') + '</button>').join('') + '</div>' +
+    '<div class="cwbody"><div class="cwhours">' + [...Array(hi - lo)].map((_, i) => '<span style="height:' + H + 'px">' + fmtTimeF(dayStart(now) + (lo + i) * 3600000) + '</span>').join('') + '</div>' +
+    cols.map(c => {
+      const segsAll = [];
+      for (const r of c.tasks) for (const [a, b] of r.sg) segsAll.push({ x: r.x, a, b });
+      segsAll.sort((p, q) => p.a - q.a);
+      const lanes = [];
+      for (const s of segsAll) { let l = lanes.findIndex(end => end <= s.a); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = s.b; s.l = l; }
+      const n = Math.max(1, lanes.length);
+      return '<div class="cwcol' + (c.d === today ? ' today' : '') + (c.off ? ' off' : '') + '" style="height:' + ((hi - lo) * H) + 'px">' +
+        segsAll.map(s => {
+          const tp = Math.max(0, top(c.d, s.a)), ht = Math.max(4, top(c.d, s.b) - tp), run = info(s.x).run !== null && s.b >= now - 2000;
+          return '<a href="#" class="cblk' + (run ? ' running' : '') + (ht < 30 ? ' tiny' : '') + '" data-goto="' + esc(s.x.id) + '" style="--h:' + taskHue(s.x.id) + ';top:' + tp.toFixed(1) + 'px;height:' + ht.toFixed(1) + 'px;left:calc(' + (s.l * 100 / n) + '% + 2px);width:calc(' + (100 / n) + '% - 4px)" title="' + esc(s.x.title + ' · ' + fmtHM(s.a) + '–' + fmtHM(s.b) + ' (' + fmtDurL(s.b - s.a) + ')') + '"><b>' + esc(s.x.title) + '</b><small>' + fmtHM(s.a) + '–' + fmtHM(s.b) + '</small></a>';
+        }).join('') +
+        (c.d === today && now >= today + lo * 3600000 && now < today + hi * 3600000 ? '<i class="cnow" style="top:' + top(c.d, now).toFixed(1) + 'px"></i>' : '') + '</div>';
+    }).join('') + '</div></div>';
+  $('#cMain').innerHTML = h;
+  const b = $('.cwbody', $('#cMain'));
+  if (b && !b.dataset.scrolled) { b.dataset.scrolled = '1'; }
+}
+function renderMonth() {
+  const d0 = new Date(S.calMs), m0 = new Date(d0.getFullYear(), d0.getMonth(), 1).getTime(), mon = new Date(m0).getMonth();
+  const start = weekStartOf(m0), daysIn = new Date(d0.getFullYear(), mon + 1, 0).getDate();
+  const rows = Math.ceil(((m0 - start) / 86400000 + daysIn) / 7);
+  const today = dayStart(Date.now());
+  let total = 0, workDays = 0, cells = '';
+  for (let i = 0; i < rows * 7; i++) {
+    const d = addDays(start, i), inM = new Date(d).getMonth() === mon;
+    const tasks = calDayTasks(d, addDays(d, 1)), uni = unionDur(d, addDays(d, 1)), off = dayOff(d), due = calDue(d);
+    if (inM) { total += uni; if (uni > 0) workDays++; }
+    cells += '<button class="cmday' + (inM ? '' : ' out') + (d === today ? ' today' : '') + (off ? ' off' : '') + '" data-cday="' + d + '" title="' + esc(t('cal.openDay')) + '">' +
+      '<div class="cmh"><b>' + new Date(d).getDate() + '</b>' + (uni ? '<span>' + fmtDur(uni) + '</span>' : '') + '</div>' +
+      (off ? '<div class="coff">' + (off.kind === 'abs' ? '🏖 ' : '🎉 ') + esc(off.label) + '</div>' : '') +
+      tasks.slice(0, 3).map(r => '<div class="cmt" style="--h:' + taskHue(r.x.id) + '"><span>' + esc(r.x.title) + '</span><small>' + fmtDur(r.w) + '</small></div>').join('') +
+      (tasks.length > 3 ? '<div class="cmore">' + t('cal.more', { n: tasks.length - 3 }) + '</div>' : '') +
+      due.map(k => '<div class="cdue">⏰ ' + esc(k.title) + '</div>').join('') + '</button>';
+  }
+  $('#cTitle').textContent = new Date(m0).toLocaleDateString(LOC, { month: 'long', year: 'numeric' });
+  $('#cSum').textContent = t('cal.monthTotal', { dur: fmtDurL(total), n: workDays });
+  $('#cMain').innerHTML = '<div class="cmonth"><div class="cmhead">' + [...Array(7)].map((_, i) => '<span>' + esc(wdHeader(i)) + '</span>').join('') + '</div><div class="cmgrid">' + cells + '</div></div>';
+}
+
+/* =========================================================================
+   Szablony zadań (bez powtarzania): wybierane przy tworzeniu zadania, zarządzane w ⋯ → Szablony zadań.
+   ========================================================================= */
+function normalizeTemplates(a) {
+  return (Array.isArray(a) ? a : []).filter(x => x && typeof x === 'object' && typeof x.id === 'string' && /^[\w-]{1,40}$/.test(x.id))
+    .map(x => ({ id: x.id, name: toPlain(x.name).slice(0, 120) || '—', title: toPlain(x.title).slice(0, 300), ticket: toPlain(x.ticket).slice(0, 120),
+      tags: (Array.isArray(x.tags) ? x.tags : []).filter(g => typeof g === 'string').map(g => g.slice(0, 60)).slice(0, 30), description: toPlain(x.description) }));
+}
+async function saveTemplates() { await meta('templates', S.templates); markDirty(); }
+function tplOptions(sel) { return '<option value="">' + t('tpl.none') + '</option>' + S.templates.slice().sort((a, b) => a.name.localeCompare(b.name)).map(x => '<option value="' + esc(x.id) + '"' + (x.id === sel ? ' selected' : '') + '>' + esc(x.name) + '</option>').join(''); }
+function tplEditModal(src, onSaved) {
+  const x = src ? Object.assign({}, src) : { id: 'TP' + uid(), name: '', title: '', ticket: '', tags: [], description: '' };
+  const isNew = !src || !S.templates.some(y => y.id === src.id);
+  const { box, close } = modal('<h2>' + t(isNew ? 'tpl.new' : 'tpl.edit') + '</h2>' +
+    '<label class="f">' + t('tpl.name') + ' *<input id="tpName" maxlength="120" autocomplete="off"></label>' +
+    '<label class="f">' + t('nt.titleF') + '<input id="tpTitle" maxlength="300" autocomplete="off"></label><div class="hint" style="margin:-6px 0 8px">' + t('tpl.vars') + '</div>' +
+    '<div class="row2"><label class="f">' + t('f.ticket') + '<input id="tpTicket"></label><label class="f">' + t('f.tags') + '<input id="tpTags"></label></div>' +
+    '<div class="mdlbl">' + t('f.desc') + '</div>' + mdBar('tpDesc') + '<textarea id="tpDesc" rows="6" style="width:100%" placeholder="' + esc(t('tpl.desc.ph')) + '"></textarea>' +
+    '<div class="mbtns"><button class="btn" id="tpCancel">' + t('common.cancel') + '</button><button class="btn primary" id="tpOk">' + t('common.save') + '</button></div>',
+    { wide: true, onOk: () => ok() });
+  $('#tpName', box).value = x.name; $('#tpTitle', box).value = x.title; $('#tpTicket', box).value = x.ticket; $('#tpTags', box).value = x.tags.join(', '); $('#tpDesc', box).value = x.description;
+  const ok = async () => {
+    const name = $('#tpName', box).value.trim();
+    if (!name) { $('#tpName', box).focus(); return toast(t('tpl.needName'), true); }
+    Object.assign(x, { name, title: $('#tpTitle', box).value.trim(), ticket: $('#tpTicket', box).value.trim(), tags: parseTags($('#tpTags', box).value), description: $('#tpDesc', box).value.trim() });
+    const i = S.templates.findIndex(y => y.id === x.id);
+    if (i >= 0) S.templates[i] = x; else S.templates.push(x);
+    await saveTemplates();
+    close(); toast(t('tpl.saved', { name }));
+    if (onSaved) onSaved(x);
+  };
+  box.addEventListener('click', e => { if (e.target.id === 'tpCancel') close(); if (e.target.id === 'tpOk') ok(); });
+  $('#tpName', box).focus();
+}
+function tplFromTask(x) {
+  return { id: 'TP' + uid(), name: x.title, title: x.title, ticket: x.ticket, tags: x.tags.slice(),
+    description: (x.description || '').replace(/^(\s*[-*] )\[[xX]\]/gm, '$1[ ]') }; // odhaczone punkty listy wracają do [ ]
+}
+function tplListModal() {
+  const { box, close } = modal('<h2>' + t('tpl.title') + '</h2><p class="hint">' + t('tpl.hint') + '</p><div class="picklist" id="tpList"></div>' +
+    '<div class="mbtns"><button class="btn" id="tpNew">' + t('tpl.new') + '</button>' + (curTask() ? '<button class="btn" id="tpFromCur">' + t('tpl.fromCur') + '</button>' : '') + '<span class="spacer"></span><button class="btn primary" id="tpClose">' + t('common.close') + '</button></div>', { wide: true });
+  const fill = () => {
+    const arr = S.templates.slice().sort((a, b) => a.name.localeCompare(b.name));
+    $('#tpList', box).innerHTML = arr.length ? arr.map(x => '<div class="titem tpl"><div class="tmain"><div class="ttl">' + esc(x.name) + '</div><div class="tsub">' + (x.title ? '<span>' + esc(x.title) + '</span>' : '') + (x.ticket ? '<span>' + esc(x.ticket) + '</span>' : '') + (x.tags.length ? '<span>#' + x.tags.map(esc).join(' #') + '</span>' : '') + '</div></div>' +
+      '<button class="btn sm primary" data-tpu="' + esc(x.id) + '">' + t('tpl.use') + '</button><button class="btn sm" data-tpe="' + esc(x.id) + '">✎</button><button class="btn sm" data-tpd="' + esc(x.id) + '" title="' + esc(t('common.remove')) + '">🗑</button></div>').join('')
+      : '<div class="empty">' + t('tpl.empty') + '</div>';
+  };
+  fill();
+  box.addEventListener('click', async e => {
+    const u = e.target.closest('[data-tpu]'), ed = e.target.closest('[data-tpe]'), d = e.target.closest('[data-tpd]');
+    if (u) { close(); newTaskModal(null, null, null, { tpl: u.dataset.tpu }); return; }
+    if (ed) { const x = S.templates.find(y => y.id === ed.dataset.tpe); if (x) tplEditModal(x, () => tplListModal()); return; }
+    if (d) { const x = S.templates.find(y => y.id === d.dataset.tpd); if (x && confirm(t('tpl.delConfirm', { name: x.name }))) { S.templates = S.templates.filter(y => y !== x); await saveTemplates(); fill(); } return; }
+    if (e.target.id === 'tpNew') tplEditModal(null, () => tplListModal());
+    if (e.target.id === 'tpFromCur') { const x = curTask(); if (x) tplEditModal(tplFromTask(x), () => tplListModal()); }
+    if (e.target.id === 'tpClose') close();
+  });
+}
+
+/* =========================================================================
+   Paleta poleceń (Ctrl+P): akcje, zadania, karty, notatki z szuflady – wpisz kilka liter, Enter.
+   ========================================================================= */
+function paletteItems() {
+  const A = [], AT = [], run = (x, act) => () => { selectTask(x.id); doAction(x, act); };
+  const act = (ic, label, fn, kw) => A.push({ g: 'a', ic, label, sub: '', fn, hay: norm(label + ' ' + (kw || '')) });
+  const tact = (ic, label, fn, kw) => AT.push({ g: 'x', ic, label, sub: '', fn, hay: norm(label + ' ' + (kw || '')) });
+  act('＋', t('btn.newTask').replace(/^\+\s*/, ''), () => newTaskModal(), 'new task');
+  act('📝', t('pad.btn').replace(/^📝\s*/, ''), () => padShow(), 'notepad note');
+  for (const x of S.templates) act('📄', t('cp.fromTpl', { name: x.name }), () => newTaskModal(null, null, null, { tpl: x.id }), 'template');
+  for (const x of S.tasks.values()) {
+    const i = info(x);
+    if (i.st === 'running') { tact('❚❚', t('cp.pause', { title: x.title }), run(x, 'pause'), 'pause'); tact('✔', t('cp.done', { title: x.title }), run(x, 'done'), 'finish done'); }
+  }
+  const paused = [...S.tasks.values()].filter(x => info(x).st === 'paused').sort((a, b) => info(b).last - info(a).last).slice(0, 3);
+  for (const x of paused) tact('▶', t('cp.resume', { title: x.title }), run(x, 'resume'), 'resume start');
+  act('☰', t('tab.tasks'), () => setView('tasks'), 'view'); act('▦', t('tab.kanban'), () => setView('kanban'), 'view board');
+  act('🗓', t('tab.cal'), () => setView('cal'), 'view calendar week month'); act('📊', t('tab.day'), () => { S.dayMs = dayStart(Date.now()); setView('day'); }, 'view report');
+  act('▦', t('k.new'), () => { setView('kanban'); setTimeout(() => $('#kNew').click(), 0); }, 'card');
+  if (curTask()) tact('📄', t('cp.saveTpl', { title: curTask().title }), () => tplEditModal(tplFromTask(curTask())), 'template');
+  const M = [['recurring', 'menu.recurring', recurListModal], ['templates', 'menu.templates', tplListModal], ['absence', 'menu.absence', absenceModal], ['holidays', 'menu.holidays', holidayModal],
+    ['drawer', 'menu.drawer', drawerModal], ['trash', 'menu.trash', trashModal], ['settings', 'menu.settings', () => settingsModal(false)], ['theme', 'menu.theme', themeModal],
+    ['export', 'menu.export', exportFile], ['import', 'menu.import', () => $('#fileImport').click()], ['help', 'menu.help', helpModal], ['about', 'menu.about', aboutModal]];
+  if (S.mode !== 'browser') M.unshift(['save', 'save.btn', () => onSaveBtn()]);
+  for (const [k, key, fn] of M) act('⋯', t(key).replace(/…$/, ''), fn, k);
+  const T = [...S.tasks.values()].sort((a, b) => info(b).last - info(a).last).map(x => ({ g: 't', ic: '●', cls: 'st-' + info(x).st, label: x.title, sub: ST(info(x).st) + (x.ticket ? ' · ' + x.ticket : '') + ' · ' + fmtD(info(x).last), fn: () => selectTask(x.id), hay: norm(x.title + ' ' + x.ticket + ' ' + x.tags.join(' ')) }));
+  const C = [...S.cards.values()].sort((a, b) => a.col - b.col || a.order - b.order).map(c => ({ g: 'c', ic: '▦', label: c.title, sub: cardLabel(c) + (c.archived ? ' · ' + t('pc.archived') : ''), fn: () => { setView('kanban'); cardModal(c); }, hay: norm(c.title) }));
+  const N = S.notes.map(n => ({ g: 'n', ic: '🗄', label: n.title || n.text.split('\n')[0].slice(0, 80) || '—', sub: t('drawer.title'), fn: () => { if (!padNote(n.id)) PAD.notes.push({ id: n.id, title: n.title, text: n.text, keep: true }); if (PAD.pop !== n.id) PAD.active = n.id; padShow(); }, hay: norm(n.title + ' ' + n.text) }));
+  return { A, AT, T, C, N };
+}
+function palette() {
+  if (S.modal) return;
+  const src = paletteItems();
+  let list = [], sel = 0;
+  const { box, close } = modal('<input id="cpQ" type="search" autocomplete="off" placeholder="' + esc(t('cp.ph')) + '"><div class="cplist" id="cpList"></div><div class="hint cphint">' + t('cp.hint') + '</div>', { onOk: () => go() });
+  box.classList.add('cpbox');
+  const fill = () => {
+    const q = norm($('#cpQ', box).value.trim()), terms = q.split(/\s+/).filter(Boolean);
+    const m = it => terms.every(w => it.hay.includes(w));
+    if (!terms.length) list = src.AT.filter(it => it.ic !== '📄').concat(src.A.slice(0, 10), src.T.slice(0, 8));
+    else list = src.A.filter(m).slice(0, 12).concat(src.T.filter(m).slice(0, 25), src.AT.filter(m).slice(0, 8), src.C.filter(m).slice(0, 15), src.N.filter(m).slice(0, 10));
+    sel = Math.min(sel, Math.max(0, list.length - 1));
+    let g = '';
+    $('#cpList', box).innerHTML = list.length ? list.map((it, i) => {
+      const head = it.g !== g ? '<div class="cpg">' + t('cp.g.' + it.g) + '</div>' : ''; g = it.g;
+      return head + '<div class="cpi' + (i === sel ? ' on' : '') + '" data-cpi="' + i + '"><span class="cpic ' + (it.cls || '') + '">' + it.ic + '</span><span class="cpl">' + esc(it.label) + '</span>' + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</div>';
+    }).join('') : '<div class="empty">' + t('pick.none') + '</div>';
+    const on = $('.cpi.on', box); if (on) on.scrollIntoView({ block: 'nearest' });
+  };
+  const go = (i) => { const it = list[i == null ? sel : i]; if (!it) return; close(); it.fn(); };
+  $('#cpQ', box).addEventListener('input', () => { sel = 0; fill(); });
+  $('#cpQ', box).addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(list.length - 1, sel + 1); fill(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); fill(); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(); }
+  });
+  box.addEventListener('click', e => { const it = e.target.closest('[data-cpi]'); if (it) go(+it.dataset.cpi); });
+  fill();
+  $('#cpQ', box).focus();
+}
+
+/* =========================================================================
+   Automatyczne kopie w folderze: przy pierwszym zapisie dnia/miesiąca poprzednia wersja data.json trafia do
+   backups/daily/data-RRRR-MM-DD.json (14 ostatnich) i backups/monthly/data-RRRR-MM.json (12 ostatnich).
+   ========================================================================= */
+const BK_KEEP = { daily: 14, monthly: 12 };
+async function autoBackup(dir, prevText) {
+  if (!prevText) return;
+  try {
+    const day = ymd(Date.now());
+    const bd = await dir.getDirectoryHandle(F.backups, { create: true });
+    for (const [kind, name] of [['daily', 'data-' + day + '.json'], ['monthly', 'data-' + day.slice(0, 7) + '.json']]) {
+      const d = await bd.getDirectoryHandle(kind, { create: true });
+      if (await fileExists(d, name)) continue;
+      const w = await (await d.getFileHandle(name, { create: true })).createWritable(); await w.write(prevText); await w.close();
+      const names = [];
+      for await (const [n, h] of d.entries()) if (h.kind === 'file' && /^data-\d{4}-\d\d(-\d\d)?\.json$/.test(n)) names.push(n);
+      names.sort().reverse();
+      for (const n of names.slice(BK_KEEP[kind])) { try { await d.removeEntry(n); } catch (e) { } }
+    }
+  } catch (e) { /* kopia nie może zablokować zapisu */ }
 }
 
 /* =========================================================================
@@ -4290,6 +4791,8 @@ async function init() {
   S.recurring = ((await idb.get('meta', 'recurring')) || []).map(normalizeRecur);
   S.absences = normalizeAbsences(await idb.get('meta', 'absences'));
   S.notes = normalizeNotes(await idb.get('meta', 'notes'));
+  S.trash = normalizeTrash(await idb.get('meta', 'trash'));
+  S.templates = normalizeTemplates(await idb.get('meta', 'templates'));
   const hc = await idb.get('meta', 'holidays'); S.holidays = hc === undefined ? null : hc;
   S.autosave = normAutosave(await idb.get('meta', 'autosave'));
   S.dirty = !!(await idb.get('meta', 'dirty')); if (S.dirty) S.dirtySince = Date.now();
@@ -4316,6 +4819,7 @@ async function init() {
   const today = dayStart(Date.now());
   for (const x of [...S.tasks.values()]) { const i = info(x); if (i.st === 'running' && i.run < today) await staleModal(x); }
   S.ready = true;
+  await purgeOldTrash();
   renderAll();
   padSync();
   if (S.hybridAuto) { S.hybridAuto = false; await hybridConnect(); }

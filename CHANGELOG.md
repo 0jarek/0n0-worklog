@@ -5,7 +5,27 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
-## Unreleased
+## 0.10.3 – unreleased (nightly)
+### 0.10.3-nightly.1 – 2026-11-30 · trash, notifications, calendar, command palette, templates, automatic backups
+- **Trash with undo**: deleting a task, a Kanban card or a drawer note no longer asks for confirmation – it moves the item
+  to ⋯ → **Trash** for 30 days and shows an **Undo** bar (also **Ctrl+Z** outside text fields). Restoring a card links it
+  back to its tasks. Attachments are removed only when the trash is emptied (and only if nothing else uses them).
+- **Notifications** (Settings → Notifications, per device): new scheduled tasks (and missed ones to confirm), Kanban card
+  due today / overdue, a task's change date 15 minutes before and at the time, optional break reminder after 1–3 h of
+  continuous work. Each notification is shown once; clicking it opens the task or card. A *Send a test* button checks it.
+- **Calendar** tab: **week** view (time blocks on an hour grid, parallel tasks side by side, "now" line, holidays, leave
+  and card due dates in the day header) and **month** view (hours per day, top tasks, totals for the month).
+  Click a block to open the task, a day to open its day report.
+- **First day of the week** in Settings (Monday by default, or Sunday / Saturday) – used by the calendar and date pickers.
+- **Command palette** (**Ctrl+P**): jump to any task, card or drawer note, or run an action – pause / finish / resume,
+  new task (also from a template), notepad, views, new card, settings, export…
+- **Task templates** (⋯ → Task templates): title (with {date} etc.), ticket, tags and description / checklist; pick one in
+  the new task dialog, from the palette, or save the current task as a template (checked items are reset).
+- **Automatic backups** in the journal folder: on the first save of each day and month the previous `data.json` is copied
+  to `backups/daily/` (last 14) and `backups/monthly/` (last 12).
+- Header: the running-task chip shrinks instead of pushing the menu to a second line.
+
+### Docs (after 0.10.1)
 - Help (⋯ → Help) describes the Notepad; README: Notepad screenshot, Alt+M shortcut, all screenshots retaken.
 
 ## 0.10.1 – 2026-11-30
