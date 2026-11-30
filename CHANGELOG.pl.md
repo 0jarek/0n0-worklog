@@ -3,6 +3,15 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.9.8 – 2026-11-30
+- **Poprawka: zmiana języka tłumaczy teraz tablicę Kanban i wpisy systemowe.** Domyślne nazwy kolumn i etapów są
+  zapisywane jako neutralne identyfikatory (`@col3`, `@s3.1`) i wyświetlane w bieżącym języku; własne nazwy zostają
+  takie, jak je wpisano. Istniejące dane są przerabiane automatycznie (nazwy zgodne z domyślnymi w którymkolwiek z 6 języków).
+- Wpisy systemowe – historia karty („Utworzono w stanie…”, „Stan: A → B”, blokery), etap zapisany przy blokerze
+  i automatyczne notatki na osi czasu („Automatyczna pauza…”, zapomniana pauza, początek nieobecności) – są zapisywane
+  jako klucz tekstu + dane i wyświetlane w bieżącym języku; starsze wpisy też są rozpoznawane i tłumaczone.
+- Nowe zrzuty ekranu z podłączonym folderem (bez paska „wybierz folder”).
+
 ## 0.9.7 – 2026-11-30
 - Motywy kolorystyczne przeniesione z Ustawień do osobnej pozycji menu (⋯ → **Motyw kolorystyczny…**, podgląd na żywo,
   Anuluj/Esc przywraca poprzedni) – okno Ustawień jest krótsze i czytelniejsze.

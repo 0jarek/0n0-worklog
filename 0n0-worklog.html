@@ -634,7 +634,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.9.7';
+const APP_VERSION = '0.9.8';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1210,7 +1210,10 @@ const curTask = () => S.tasks.get(S.cur) || null;
 function normalizeTask(x) {
   for (const k of ['title', 'ticket', 'description', 'changeDate', 'created', 'modified', 'status']) if (x[k] == null) x[k] = '';
   for (const k of ['tags', 'links', 'events', 'cards']) if (!Array.isArray(x[k])) x[k] = x[k] ? [x[k]] : [];
-  for (const e of x.events) { if (!e.id) e.id = 'E' + uid(); if (!Array.isArray(e.images)) e.images = []; if (e.text == null) e.text = ''; }
+  for (const e of x.events) {
+    if (!e.id) e.id = 'E' + uid(); if (!Array.isArray(e.images)) e.images = []; if (e.text == null) e.text = '';
+    if (!e.sys && e.text && e.text.length < 300 && typeof parseSys === 'function') { const p = parseSys(e.text, EV_KEYS); if (p) e.sys = p; } // automatyczne wpisy sprzed 0.9.8
+  }
   x.events.sort((a, b) => pt(a.time) - pt(b.time));
   if (!x.created) x.created = x.events.length ? x.events[0].time : toStr(Date.now());
   return x;
@@ -1261,7 +1264,7 @@ function hay(x) {
   if (c && c.r === r) return c.v;
   const v = {
     main: norm([x.title, x.ticket, x.tags.join(' '), x.description, x.changeDate].join('\n')),
-    notes: norm(x.events.map(e => e.text || '').join('\n') + '\n' + x.events.map(e => e.images.map(id => (S.images.get(id) || {}).name || '').join(' ')).join(' ')),
+    notes: norm(x.events.map(e => evText(e)).join('\n') + '\n' + x.events.map(e => e.images.map(id => (S.images.get(id) || {}).name || '').join(' ')).join(' ')),
     tags: x.tags.map(norm)
   };
   hayCache.set(x.id, { r, v });
@@ -1308,9 +1311,12 @@ async function saveTask(x) {
   await idb.put('tasks', x);
   markDirty();
 }
-function addEvent(x, type, ms, text, images) {
-  x.events.push({ id: 'E' + uid(), time: toStr(ms), type, text: text || '', images: images || [] });
+function addEvent(x, type, ms, text, images, sys) {
+  const e = { id: 'E' + uid(), time: toStr(ms), type, text: text || '', images: images || [] };
+  if (sys) { e.sys = sys; e.text = sysText([sys]); } // sys = [klucz, dane] – tekst automatyczny, tłumaczony przy wyświetlaniu
+  x.events.push(e);
 }
+const evText = e => (e.sys ? sysText([e.sys]) : e.text || '');
 
 /* =========================================================================
    Załączniki (obrazy i dowolne pliki)
@@ -1453,7 +1459,7 @@ async function pauseOthers(x, ms) {
   for (const o of S.tasks.values()) {
     if (o.id === x.id || info(o).st !== 'running') continue;
     const lastMs = Math.max(...o.events.map(e => pt(e.time)).filter(y => !isNaN(y)));
-    addEvent(o, 'pause', Math.max(ms, lastMs + 1000), t('ev.autoPause', { title: x.title }));
+    addEvent(o, 'pause', Math.max(ms, lastMs + 1000), '', null, ['ev.autoPause', { title: x.title }]);
     await saveTask(o);
   }
 }
@@ -1623,7 +1629,7 @@ function renderDetail() {
       const ms = pt(e.time), d = ymd(ms);
       if (d !== lastDay) { tl += '<div class="tld">' + esc(fmtDay(ms)) + '</div>'; lastDay = d; }
       tl += '<div class="ev e-' + esc(e.type) + '" data-ev="' + esc(e.id) + '"><div class="et">' + fmtHM(ms) + '</div><div class="eb">' + esc(EV(e.type)) + '</div><div class="ex">' +
-        (e.text ? '<div class="etx md">' + md(e.text) + '</div>' : '') + shotsHtml(e.images) + '</div><button class="eedit" data-edit="' + esc(e.id) + '" title="' + esc(t('tl.edit')) + '">✎</button></div>';
+        (evText(e) ? '<div class="etx md' + (e.sys ? ' sys' : '') + '">' + md(evText(e)) + '</div>' : '') + shotsHtml(e.images) + '</div><button class="eedit" data-edit="' + esc(e.id) + '" title="' + esc(t('tl.edit')) + '">✎</button></div>';
     }
   }
 
@@ -1696,7 +1702,7 @@ function renderDay() {
         '</div></div>').join('') + '</div></div>';
     h += '<div class="card"><h4>' + t('day.events', { n: evs.length }) + '</h4>' + evs.map(y =>
       '<div class="dayev e-' + esc(y.e.type) + '"><div class="et">' + fmtHM(y.ms) + '</div><div><a href="#" data-goto="' + esc(y.x.id) + '">' + esc(y.x.title) + '</a></div><div><span class="eb">' + esc(EV(y.e.type)) + '</span></div><div>' +
-      (y.e.text ? '<div class="etx md">' + md(y.e.text) + '</div>' : '') + shotsHtml(y.e.images) + '</div></div>').join('') + '</div>';
+      (evText(y.e) ? '<div class="etx md">' + md(evText(y.e)) + '</div>' : '') + shotsHtml(y.e.images) + '</div></div>').join('') + '</div>';
   }
   $('#dMain').innerHTML = h;
   hydrate($('#dMain'));
@@ -1719,10 +1725,10 @@ function dayReportText() {
   rows.sort((a, b) => b.w - a.w);
   const off = dayOff(ds);
   let s = fmtDay(ds) + (off ? ' – ' + off.label : '') + '\n\n';
-  const autoPrefix = t('ev.autoPause', { title: '' }).trim();
+  const autoPrefix = t('ev.autoPause', { title: '' }).trim(); // starsze wpisy bez pola sys
   for (const r of rows) {
     s += '• ' + r.x.title + (r.x.ticket ? ' [' + r.x.ticket + ']' : '') + ' – ' + (r.w ? fmtDurL(r.w) : t('dur.m', { m: 0 })) + ' (' + ST(info(r.x).st).toLowerCase() + ')\n';
-    for (const e of r.es) if (e.text && !e.text.startsWith(autoPrefix)) s += '    ' + fmtHM(pt(e.time)) + ' ' + EV(e.type) + ': ' + e.text.replace(/\s*\n\s*/g, ' / ') + '\n';
+    for (const e of r.es) if (e.text && !(e.sys && e.sys[0] === 'ev.autoPause') && !e.text.startsWith(autoPrefix)) s += '    ' + fmtHM(pt(e.time)) + ' ' + EV(e.type) + ': ' + evText(e).replace(/\s*\n\s*/g, ' / ') + '\n';
   }
   s += '\n' + t('day.worktime') + ': ' + fmtDurL(unionDur(ds, de)) + '\n';
   return s;
@@ -1770,7 +1776,7 @@ function newTaskModal(linkTo, linkType, cardId) {
   const opts = '<option value="">' + t('nt.noLink') + '</option>' + LINK_KEYS.map(k => '<option value="' + k + '">' + LK(k, 'out') + '</option>').join('');
   const cardOpts = '<option value="">' + t('common.noneOpt') + '</option>' + S.board.cols.map((col, ci) => {
     const cs = [...S.cards.values()].filter(c => c.col === ci && !c.archived).sort((a, b) => a.order - b.order);
-    return cs.length ? '<optgroup label="' + esc(col.name) + '">' + cs.map(c => '<option value="' + esc(c.id) + '"' + (c.id === cardId ? ' selected' : '') + '>' + esc(c.title) + (c.stage ? ' (' + esc(c.stage) + ')' : '') + '</option>').join('') + '</optgroup>' : '';
+    return cs.length ? '<optgroup label="' + esc(colName(ci)) + '">' + cs.map(c => '<option value="' + esc(c.id) + '"' + (c.id === cardId ? ' selected' : '') + '>' + esc(c.title) + (c.stage ? ' (' + esc(lbl(c.stage)) + ')' : '') + '</option>').join('') + '</optgroup>' : '';
   }).join('');
   const quick = recentClosed(null, 3);
   const { box, close } = modal(
@@ -1863,7 +1869,7 @@ function editEventModal(x, ev) {
   const { box, close } = modal(
     '<h2>' + t('ee.title') + '</h2><div class="row2"><label class="f">' + t('ee.time') + '<wl-dt type="datetime" seconds required id="eTime" value="' + esc(toStr(pt(ev.time)).replace(' ', 'T')) + '"></wl-dt></label>' +
     '<label class="f">' + t('ee.type') + '<select id="eType">' + EV_TYPES.map(k => '<option value="' + k + '"' + (k === ev.type ? ' selected' : '') + '>' + EV(k) + '</option>').join('') + '</select></label></div>' +
-    '<div class="f mdlbl">' + t('ee.text') + '</div>' + mdBar('eText') + '<textarea id="eText" rows="7" style="width:100%">' + esc(ev.text) + '</textarea><div class="hint" style="margin-bottom:10px">' + t('md.hint') + '</div>' +
+    '<div class="f mdlbl">' + t('ee.text') + '</div>' + mdBar('eText') + '<textarea id="eText" rows="7" style="width:100%">' + esc(evText(ev)) + '</textarea><div class="hint" style="margin-bottom:10px">' + t('md.hint') + '</div>' +
     '<div id="eImgs"></div>' +
     '<div class="mbtns"><button class="btn danger" id="eDel">' + t('ee.delete') + '</button><span class="spacer"></span><button class="btn" id="eCancel">' + t('common.cancel') + '</button><button class="btn primary" id="eOk">' + t('common.save') + '</button></div>',
     { onOk: () => save() });
@@ -1875,7 +1881,7 @@ function editEventModal(x, ev) {
   const save = async () => {
     const ms = pt($('#eTime', box).value);
     if (isNaN(ms)) return toast(t('ee.badDate'), true);
-    ev.time = toStr(ms); ev.type = $('#eType', box).value; ev.text = $('#eText', box).value.trim(); ev.images = imgs;
+    ev.time = toStr(ms); ev.type = $('#eType', box).value; const nt = $('#eText', box).value.trim(); if (!ev.sys || nt !== evText(ev)) { ev.text = nt; delete ev.sys; } ev.images = imgs;
     for (const id of removed) await deleteImage(id);
     await saveTask(x); close(); renderAll(); toast(t('ee.saved'));
   };
@@ -1909,7 +1915,7 @@ function staleModal(x) {
       if (b.dataset.v !== 'keep') {
         let ms = pt($('#sTime', box).value);
         if (isNaN(ms) || ms <= run) ms = run + 60000;
-        addEvent(x, b.dataset.v, ms, t('stale.note'));
+        addEvent(x, b.dataset.v, ms, '', null, ['stale.note', {}]);
         await saveTask(x);
       }
       close(); res();
@@ -2951,7 +2957,7 @@ function catchUpModal(list) {
 function cardOptions(sel) {
   return '<option value="">' + t('common.noneOpt') + '</option>' + S.board.cols.map((col, ci) => {
     const cs = [...S.cards.values()].filter(c => c.col === ci && !c.archived).sort((a, b) => a.order - b.order);
-    return cs.length ? '<optgroup label="' + esc(col.name) + '">' + cs.map(c => '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.title) + (c.stage ? ' (' + esc(c.stage) + ')' : '') + '</option>').join('') + '</optgroup>' : '';
+    return cs.length ? '<optgroup label="' + esc(colName(ci)) + '">' + cs.map(c => '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.title) + (c.stage ? ' (' + esc(lbl(c.stage)) + ')' : '') + '</option>').join('') + '</optgroup>' : '';
   }).join('');
 }
 function recurListModal() {
@@ -3097,7 +3103,7 @@ function absenceModal(dayMs) {
       const run = [...S.tasks.values()].filter(x => info(x).run !== null);
       if (from <= today && today <= to && run.length) {
         const ch = await choice(t('abs.pauseTitle'), t('abs.pauseText', { n: run.length }), [['p', t('abs.pauseYes'), 'primary'], ['', t('abs.pauseNo')]]);
-        if (ch === 'p') { for (const x of run) { addEvent(x, 'pause', Date.now(), t('abs.pauseNote')); await saveTask(x); } renderAll(); }
+        if (ch === 'p') { for (const x of run) { addEvent(x, 'pause', Date.now(), '', null, ['abs.pauseNote', {}]); await saveTask(x); } renderAll(); }
       }
     }
   });
@@ -3146,14 +3152,35 @@ function holidayModal() {
 /* =========================================================================
    Kanban – karty niezależne od zadań dziennika, z możliwością powiązania
    ========================================================================= */
+/* Domyślne nazwy kolumn i etapów są zapisywane jako identyfikatory (@col3, @s3.2) i wyświetlane w bieżącym języku;
+   własne nazwy użytkownika zostają zwykłym tekstem. */
+const defStages = (L, ci) => String((L && L['board.stages' + ci]) || '').split(',').map(s => s.trim()).filter(Boolean);
+const lbl = v => {
+  let m;
+  if ((m = /^@col([1-5])$/.exec(v || ''))) return t('board.col' + m[1]);
+  if ((m = /^@s([1-5])\.(\d+)$/.exec(v || ''))) return defStages(L, m[1])[m[2] - 1] || defStages(LFB, m[1])[m[2] - 1] || v;
+  return v || '';
+};
+// tekst → identyfikator, jeśli to domyślna nazwa w którymkolwiek języku (migracja danych sprzed 0.9.8)
+function colToken(name, ci) {
+  if (/^@col[1-5]$/.test(name)) return name;
+  for (const L2 of Object.values(LANGS)) if (L2['board.col' + ci] && L2['board.col' + ci].trim().toLowerCase() === String(name).trim().toLowerCase()) return '@col' + ci;
+  return name;
+}
+function stageToken(st, ci) {
+  if (!st || /^@s[1-5]\.\d+$/.test(st)) return st;
+  const k = String(st).trim().toLowerCase();
+  for (const L2 of Object.values(LANGS)) { const j = defStages(L2, ci).findIndex(y => y.toLowerCase() === k); if (j >= 0) return '@s' + ci + '.' + (j + 1); }
+  return st;
+}
 function defaultBoard() {
-  return { cols: [1, 2, 3, 4, 5].map(i => ({ name: t('board.col' + i), stages: t('board.stages' + i).split(',').map(s => s.trim()).filter(Boolean) })) };
+  return { cols: [1, 2, 3, 4, 5].map(i => ({ name: '@col' + i, stages: defStages(L, i).map((_, j) => '@s' + i + '.' + (j + 1)) })) };
 }
 function normalizeBoard(b) {
   const def = defaultBoard(), out = { cols: [] };
   for (let i = 0; i < 5; i++) {
     const c = (b && Array.isArray(b.cols) && b.cols[i]) || def.cols[i];
-    out.cols.push({ name: String(c.name || def.cols[i].name), stages: (Array.isArray(c.stages) ? c.stages : []).map(String).filter(Boolean) });
+    out.cols.push({ name: colToken(String(c.name || def.cols[i].name), i + 1), stages: (Array.isArray(c.stages) ? c.stages : []).map(String).filter(Boolean).map(y => stageToken(y, i + 1)) });
   }
   return out;
 }
@@ -3163,32 +3190,72 @@ function normalizeCard(c) {
   for (const k of ['notes', 'files', 'links', 'blockers', 'checklist']) if (!Array.isArray(c[k])) c[k] = [];
   if (typeof c.order !== 'number') c.order = pt(c.created) || Date.now();
   c.archived = !!c.archived;
+  c.stage = stageToken(c.stage, c.col + 1);
+  for (const n of c.notes) if (n.sys && !n.parts && n.text) { // wpisy sprzed 0.9.8
+    const parts = n.text.split('; ').map(x => parseSys(x, NOTE_KEYS));
+    if (parts.every(Boolean)) n.parts = parts;
+  }
   return c;
 }
-const colName = i => (S.board.cols[i] || {}).name || '?';
-const cardLabel = c => colName(c.col) + (c.stage ? ' · ' + c.stage : '');
-const sysNote = text => ({ id: 'N' + uid(), time: toStr(Date.now()), text, sys: true });
+const colName = i => lbl((S.board.cols[i] || {}).name) || '?';
+// etap przy blokerze: zapisywany jako „@col3 · @s3.1” (albo stary tekst w dowolnym języku) – wyświetlany w bieżącym
+const cardWhere = c => ((S.board.cols[c.col] || {}).name || '') + (c.stage ? ' · ' + c.stage : '');
+function whereLabel(w) {
+  const [a, b] = String(w || '').split(' · ');
+  let ci = 0, col = a;
+  for (let i = 1; i <= 5 && !ci; i++) { const tk = colToken(a, i); if (tk !== a || tk === '@col' + i) { ci = i; col = tk; } }
+  const st = b == null ? null : (ci ? stageToken(b, ci) : b);
+  return lbl(col) + (st != null ? ' · ' + lbl(st) : '');
+}
+const cardLabel = c => colName(c.col) + (c.stage ? ' · ' + lbl(c.stage) : '');
+/* Wpisy systemowe (na karcie i w osi czasu) zapisują klucz tekstu + dane; zdanie powstaje przy wyświetlaniu,
+   więc tłumaczy się po zmianie języka. Pole text zostaje jako zapas (starsze wersje, wpisy sprzed 0.9.8). */
+function sysVars(v) { const o = {}; for (const k in v || {}) { const x = v[k]; o[k] = k === 'dur' && typeof x === 'number' ? fmtSpan(x) : typeof x === 'string' ? lbl(x) : x; } return o; }
+const sysText = (parts, extra) => parts.map(([k, v]) => t(k, sysVars(v))).join('; ') + (extra ? ' – ' + extra : '');
+const noteText = n => (n.parts ? sysText(n.parts, n.extra) : n.text || '');
+// rozpoznanie starych wpisów zapisanych jako gotowe zdanie (w dowolnym z języków) → klucz + dane
+const nameToken = v => { for (let i = 1; i <= 5; i++) { const c = colToken(v, i); if (c !== v || c === '@col' + i) return c; } for (let i = 1; i <= 5; i++) { const st = stageToken(v, i); if (st !== v) return st; } return v; };
+const tplCache = new Map();
+function parseSys(text, keys) {
+  for (const k of keys) {
+    for (const L2 of Object.values(LANGS)) {
+      const tpl = L2[k]; if (!tpl) continue;
+      const ck = k + '|' + tpl;
+      if (!tplCache.has(ck)) {
+        const names = []; const re = new RegExp('^' + tpl.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\w+)\}/g, (m, n) => { names.push(n); return '(.+?)'; }) + '$');
+        tplCache.set(ck, { re, names });
+      }
+      const { re, names } = tplCache.get(ck), m = re.exec(text);
+      if (m) { const v = {}; names.forEach((n, i) => { v[n] = ['col', 'a', 'b'].includes(n) ? nameToken(m[i + 1]) : m[i + 1]; }); return [k, v]; }
+    }
+  }
+  return null;
+}
+const NOTE_KEYS = ['k.sys.created', 'k.sys.state', 'k.sys.stage', 'k.sys.arch', 'k.sys.unarch', 'k.sys.blkAdd', 'k.sys.blkReopen'];
+const EV_KEYS = ['ev.autoPause', 'stale.note', 'abs.pauseNote'];
+const sysNote = (parts, extra) => ({ id: 'N' + uid(), time: toStr(Date.now()), sys: true, parts, extra: extra || '', text: sysText(parts, extra) });
 const cardTasks = cid => [...S.tasks.values()].filter(x => x.cards.includes(cid));
 const maxOrder = ci => Math.max(-1, ...[...S.cards.values()].filter(c => c.col === ci).map(c => c.order));
-const isBlockStage = st => /zablok|anul|poprawk|problem|wstrzym|block|cancel|rework|fix|blockiert|abgebrochen|nacharbeit/i.test(st || '');
+const BLOCK_TOK = new Set(['@s2.3', '@s3.3', '@s4.3', '@s5.3']);
+const isBlockStage = st => BLOCK_TOK.has(st) || /zablok|anul|poprawk|problem|wstrzym|block|cancel|rework|fix|blockiert|abgebrochen|nacharbeit|bloccat|annullat|rivedere|bloquead|cancelad|rehacer|bloqu|annulé|reprendre/i.test(lbl(st));
 const openBlockers = c => c.blockers.filter(b => !b.resolved);
 
 async function saveCard(c) { c.modified = toStr(Date.now()); S.cards.set(c.id, c); await idb.put('cards', c); markDirty(); }
 async function createCard(ci, title) {
-  const c = normalizeCard({ id: 'K' + uid(), title, col: ci, stage: S.board.cols[ci].stages[0] || '', created: toStr(Date.now()), order: maxOrder(ci) + 1, notes: [sysNote(t('k.sys.created', { col: colName(ci) }))] });
+  const c = normalizeCard({ id: 'K' + uid(), title, col: ci, stage: S.board.cols[ci].stages[0] || '', created: toStr(Date.now()), order: maxOrder(ci) + 1, notes: [sysNote([['k.sys.created', { col: S.board.cols[ci].name }]])] });
   await saveCard(c);
   return c;
 }
 async function setCardState(c, ci, stage) {
   const msgs = [];
   if (ci !== c.col) {
-    msgs.push(t('k.sys.state', { a: colName(c.col), b: colName(ci) }));
+    msgs.push(['k.sys.state', { a: S.board.cols[c.col].name, b: S.board.cols[ci].name }]);
     c.col = ci; c.order = maxOrder(ci) + 1;
     if (stage == null) stage = S.board.cols[ci].stages[0] || '';
   }
-  if (stage != null && stage !== c.stage) { msgs.push(t('k.sys.stage', { a: c.stage || '—', b: stage || '—' })); c.stage = stage; }
+  if (stage != null && stage !== c.stage) { msgs.push(['k.sys.stage', { a: c.stage || '—', b: stage || '—' }]); c.stage = stage; }
   if (!msgs.length) return;
-  c.notes.push(sysNote(msgs.join('; ')));
+  c.notes.push(sysNote(msgs));
   await saveCard(c);
 }
 async function moveCard(id, ci, beforeId) {
@@ -3211,7 +3278,7 @@ async function deleteCard(c) {
   return true;
 }
 function matchCard(c, q) {
-  const h = norm([c.title, c.description, c.stage, colName(c.col), c.notes.map(n => n.text).join('\n'), c.links.map(l => l.title + ' ' + l.url).join(' '),
+  const h = norm([c.title, c.description, lbl(c.stage), colName(c.col), c.notes.map(n => n.text).join('\n'), c.links.map(l => l.title + ' ' + l.url).join(' '),
     c.blockers.map(b => b.text + ' ' + (b.resolution || '')).join('\n'), c.checklist.map(i => i.text).join('\n'),
     c.files.map(id => (S.images.get(id) || {}).name || '').join(' '), cardTasks(c.id).map(x => x.title + ' ' + x.ticket).join(' ')].join('\n'));
   for (const y of q.terms.concat(q.tags)) if (!h.includes(y)) return false;
@@ -3223,7 +3290,7 @@ function stageOptions(c) {
   S.board.cols.forEach((col, ci) => {
     const st = col.stages.length ? col.stages.slice() : [''];
     if (ci === c.col && c.stage && !st.includes(c.stage)) st.unshift(c.stage);
-    h += '<optgroup label="' + esc(col.name) + '">' + st.map(y => '<option value="' + ci + '|' + esc(y) + '"' + (ci === c.col && y === c.stage ? ' selected' : '') + '>' + esc(col.name + (y ? ' · ' + y : '')) + '</option>').join('') + '</optgroup>';
+    h += '<optgroup label="' + esc(colName(ci)) + '">' + st.map(y => '<option value="' + ci + '|' + esc(y) + '"' + (ci === c.col && y === c.stage ? ' selected' : '') + '>' + esc(colName(ci) + (y ? ' · ' + lbl(y) : '')) + '</option>').join('') + '</optgroup>';
   });
   return h;
 }
@@ -3232,14 +3299,14 @@ function renderBoard() {
   const q = parseQuery(S.kq), today = ymd(Date.now());
   $('#board').innerHTML = S.board.cols.map((col, ci) => {
     const cards = [...S.cards.values()].filter(c => c.col === ci && (S.kArch || !c.archived) && (!S.kBlk || openBlockers(c).length) && (!q.any || matchCard(c, q))).sort((a, b) => a.order - b.order);
-    return '<div class="kcol" data-col="' + ci + '"><div class="khead"><b>' + esc(col.name) + '</b><span class="kcount">' + cards.length + '</span><button class="kplus" data-kadd="' + ci + '" title="' + esc(t('k.add')) + '">+</button></div>' +
+    return '<div class="kcol" data-col="' + ci + '"><div class="khead"><b>' + esc(colName(ci)) + '</b><span class="kcount">' + cards.length + '</span><button class="kplus" data-kadd="' + ci + '" title="' + esc(t('k.add')) + '">+</button></div>' +
       '<div class="kcards" data-col="' + ci + '">' + cards.map(c => cardHtml(c, q.hl, today, ci === 4)).join('') + '</div></div>';
   }).join('');
 }
 function cardHtml(c, terms, today, last) {
   const ts = cardTasks(c.id), run = ts.some(x => info(x).st === 'running'), tot = ts.reduce((s, x) => s + worked(x), 0);
   const nNotes = c.notes.filter(n => !n.sys).length, ob = openBlockers(c).length, m = [];
-  if (c.stage) m.push('<span class="kstage' + (isBlockStage(c.stage) ? ' block' : '') + '">' + esc(c.stage) + '</span>');
+  if (c.stage) m.push('<span class="kstage' + (isBlockStage(c.stage) ? ' block' : '') + '">' + esc(lbl(c.stage)) + '</span>');
   if (ob) m.push('<span class="kblk" title="' + esc(t('k.blkOpen.tip')) + '">⚠ ' + t('k.blkN', { n: ob }) + '</span>');
   if (c.checklist.length) { const d = c.checklist.filter(i => i.done).length; m.push('<span class="kchk' + (d === c.checklist.length ? ' full' : '') + '" title="' + esc(t('k.sec.chk')) + '">✓ ' + d + '/' + c.checklist.length + '</span>'); }
   if (c.due) m.push('<span class="kdue' + (!last && c.due < today ? ' late' : '') + '" title="' + esc(t('k.f.due')) + '">' + t('k.due', { d: fmtD(pt(c.due)) }) + '</span>');
@@ -3275,13 +3342,13 @@ function taskPreview(x) {
   const i = info(x), evs = x.events.slice(-4).reverse();
   return '<div class="ktask"><div class="ktask-h"><span class="dot ' + i.st + '"></span><a href="#" data-kgoto="' + esc(x.id) + '" title="' + esc(t('k.openInJournal')) + '">' + esc(x.title) + '</a><button class="x" data-kunlink="' + esc(x.id) + '" title="' + esc(t('k.unlinkTask')) + '">×</button></div>' +
     '<div class="tsub"><span>' + ST(i.st) + '</span>' + (x.ticket ? '<span>' + esc(x.ticket) + '</span>' : '') + '<span>' + t('list.total') + ' <b>' + fmtDur(worked(x)) + '</b></span><span>' + t('k.lastAct', { d: fmtDM(i.last) }) + '</span></div>' +
-    (evs.length ? '<div class="kprev">' + evs.map(e => '<div><span class="muted">' + fmtDM(pt(e.time)) + '</span> <b>' + esc(EV(e.type)) + '</b> <span class="md">' + mdInline((e.text || '').split('\n')[0]) + ((e.text || '').includes('\n') ? ' …' : '') + '</span>' + (e.images.length ? ' <small class="muted">' + t('k.atts', { n: e.images.length }) + '</small>' : '') + '</div>').join('') + '</div>' : '') + '</div>';
+    (evs.length ? '<div class="kprev">' + evs.map(e => '<div><span class="muted">' + fmtDM(pt(e.time)) + '</span> <b>' + esc(EV(e.type)) + '</b> <span class="md">' + mdInline(evText(e).split('\n')[0]) + (evText(e).includes('\n') ? ' …' : '') + '</span>' + (e.images.length ? ' <small class="muted">' + t('k.atts', { n: e.images.length }) + '</small>' : '') + '</div>').join('') + '</div>' : '') + '</div>';
 }
 function blockerHtml(b) {
   const open = !b.resolved, o = pt(b.opened), r = pt(b.resolved), id = esc(b.id);
   return '<div class="blk ' + (open ? 'open' : 'res') + '"><div class="blk-h"><span class="blk-ic">' + (open ? '⚠' : '✓') + '</span><div class="blk-t md">' + mdInline(b.text) + '</div><button class="x" data-brm="' + id + '" title="' + esc(t('common.remove')) + '">×</button></div>' +
     '<div class="blk-m"><label>' + t('k.blk.opened') + ' <wl-dt type="datetime" required data-bo="' + id + '" value="' + toInput(o) + '"></wl-dt></label>' +
-    (b.where ? '<span>' + esc(t('k.blk.at', { where: b.where })) + '</span>' : '') +
+    (b.where ? '<span>' + esc(t('k.blk.at', { where: whereLabel(b.where) })) + '</span>' : '') +
     (open ? '<span class="blk-dur">' + esc(t('k.blk.lasting', { d: fmtSpan(Date.now() - o) })) + '</span>'
           : '<label>' + t('k.blk.resolved') + ' <wl-dt type="datetime" required data-br="' + id + '" value="' + toInput(r) + '"></wl-dt></label><span class="blk-dur">' + esc(t('k.blk.lasted', { d: fmtSpan(Math.max(0, r - o)) })) + '</span>') + '</div>' +
     (open ? '<div class="blk-a"><input data-bhow="' + id + '" placeholder="' + esc(t('k.blk.how.ph')) + '"><button class="btn sm ok" data-bres="' + id + '">' + t('k.blk.resolve') + '</button></div>'
@@ -3308,8 +3375,8 @@ function cardModal(c) {
   };
   const addBlocker = async () => {
     const inp = $('#kBlk', box), v = inp.value.trim(); if (!v) return;
-    c.blockers.push({ id: 'B' + uid(), text: v, opened: toStr(Date.now()), resolved: '', resolution: '', where: cardLabel(c) });
-    c.notes.push(sysNote(t('k.sys.blkAdd', { text: v })));
+    c.blockers.push({ id: 'B' + uid(), text: v, opened: toStr(Date.now()), resolved: '', resolution: '', where: cardWhere(c) });
+    c.notes.push(sysNote([['k.sys.blkAdd', { text: v }]]));
     await saveCard(c); draw();
   };
   const addCheck = async () => {
@@ -3335,15 +3402,15 @@ function cardModal(c) {
     const col = S.board.cols[c.col];
     const stOpts = (!c.stage || col.stages.includes(c.stage)) ? col.stages : [c.stage].concat(col.stages);
     const links = c.links.length ? c.links.map(l => '<div class="klink"><a href="' + esc(l.url) + '" target="_blank" rel="noopener" title="' + esc(l.url) + '">' + esc(l.title || l.url) + '</a>' + (l.title ? '<small class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(l.url) + '</small>' : '') + '<button class="x" data-rml="' + esc(l.id) + '" title="' + esc(t('k.link.remove')) + '">×</button></div>').join('') : '<span class="muted">' + t('common.none') + '</span>';
-    const notes = c.notes.slice().reverse().map(n => '<div class="knote' + (n.sys ? ' sys' : '') + '"><span class="kn-t">' + fmtDT(pt(n.time)) + '</span>' + (n.sys ? esc(n.text) : '<div class="md">' + md(n.text) + '</div>') + (n.sys ? '' : ' <button class="x" data-rmn="' + esc(n.id) + '" title="' + esc(t('k.note.remove')) + '">×</button>') + '</div>').join('');
+    const notes = c.notes.slice().reverse().map(n => '<div class="knote' + (n.sys ? ' sys' : '') + '"><span class="kn-t">' + fmtDT(pt(n.time)) + '</span>' + (n.sys ? esc(noteText(n)) : '<div class="md">' + md(n.text) + '</div>') + (n.sys ? '' : ' <button class="x" data-rmn="' + esc(n.id) + '" title="' + esc(t('k.note.remove')) + '">×</button>') + '</div>').join('');
     const ob = openBlockers(c), blks = ob.concat(c.blockers.filter(b => b.resolved).sort((a, b) => pt(b.resolved) - pt(a.resolved)));
     const done = c.checklist.filter(i => i.done).length, pct = c.checklist.length ? Math.round(done / c.checklist.length * 100) : 0;
     box.innerHTML =
       '<div class="cm"><div>' +
         '<input id="kTitle" class="ftitle" value="' + esc(c.title) + '" title="' + esc(t('f.title.tip')) + '">' +
         '<div class="row3" style="margin-top:10px">' +
-          '<label class="f">' + t('k.f.state') + '<select id="kCol">' + S.board.cols.map((y, i) => '<option value="' + i + '"' + (i === c.col ? ' selected' : '') + '>' + esc(y.name) + '</option>').join('') + '</select></label>' +
-          '<label class="f">' + t('k.f.stage') + '<select id="kStage"><option value="">—</option>' + stOpts.map(y => '<option' + (y === c.stage ? ' selected' : '') + '>' + esc(y) + '</option>').join('') + '</select></label>' +
+          '<label class="f">' + t('k.f.state') + '<select id="kCol">' + S.board.cols.map((y, i) => '<option value="' + i + '"' + (i === c.col ? ' selected' : '') + '>' + esc(colName(i)) + '</option>').join('') + '</select></label>' +
+          '<label class="f">' + t('k.f.stage') + '<select id="kStage"><option value="">—</option>' + stOpts.map(y => '<option value="' + esc(y) + '"' + (y === c.stage ? ' selected' : '') + '>' + esc(lbl(y)) + '</option>').join('') + '</select></label>' +
           '<label class="f">' + t('k.f.due') + '<wl-dt type="date" id="kDue" value="' + esc(c.due) + '"></wl-dt></label>' +
         '</div>' +
         mdField('kDesc', t('f.desc'), c.description, t('k.desc.ph'), '') + '<div style="height:10px"></div>' +
@@ -3390,7 +3457,7 @@ function cardModal(c) {
       if (x && !x.cards.includes(c.id)) { x.cards.push(c.id); await saveTask(x); }
       draw(); return;
     }
-    if (id === 'kArchBtn') { c.archived = !c.archived; c.notes.push(sysNote(t(c.archived ? 'k.sys.arch' : 'k.sys.unarch'))); await saveCard(c); close(); refresh(); return; }
+    if (id === 'kArchBtn') { c.archived = !c.archived; c.notes.push(sysNote([[c.archived ? 'k.sys.arch' : 'k.sys.unarch', {}]])); await saveCard(c); close(); refresh(); return; }
     if (id === 'kDel') { if (await deleteCard(c)) { close(); refresh(); } return; }
     const g = e.target.closest('[data-kgoto]');
     if (g) { e.preventDefault(); close(); selectTask(g.dataset.kgoto); return; }
@@ -3407,11 +3474,11 @@ function cardModal(c) {
       const b = findB(br.dataset.bres); if (!b) return;
       const how = $('[data-bhow="' + CSS.escape(b.id) + '"]', box);
       b.resolved = toStr(Date.now()); b.resolution = how ? how.value.trim() : '';
-      c.notes.push(sysNote(t('k.sys.blkRes', { text: b.text, dur: fmtSpan(Math.max(0, pt(b.resolved) - pt(b.opened))) }) + (b.resolution ? ' – ' + b.resolution : '')));
+      c.notes.push(sysNote([['k.sys.blkRes', { text: b.text, dur: Math.max(0, pt(b.resolved) - pt(b.opened)) }]], b.resolution));
       await saveCard(c); draw(); return;
     }
     const bo = e.target.closest('[data-breopen]');
-    if (bo) { const b = findB(bo.dataset.breopen); if (!b) return; b.resolved = ''; c.notes.push(sysNote(t('k.sys.blkReopen', { text: b.text }))); await saveCard(c); draw(); return; }
+    if (bo) { const b = findB(bo.dataset.breopen); if (!b) return; b.resolved = ''; c.notes.push(sysNote([['k.sys.blkReopen', { text: b.text }]])); await saveCard(c); draw(); return; }
     const bm = e.target.closest('[data-brm]');
     if (bm) { if (!confirm(t('k.blk.removeConfirm'))) return; c.blockers = c.blockers.filter(b => b.id !== bm.dataset.brm); await saveCard(c); draw(); return; }
     const cr = e.target.closest('[data-crm]');
@@ -3452,18 +3519,25 @@ function cardModal(c) {
 }
 function boardSettingsModal() {
   const { box, close } = modal('<h2>' + t('bs.title') + '</h2><p class="hint">' + t('bs.hint') + '</p>' +
-    S.board.cols.map((c, i) => '<div class="row2"><label class="f">' + t('bs.state', { n: i + 1 }) + '<input data-bn="' + i + '" value="' + esc(c.name) + '"></label><label class="f">' + t('bs.stages') + '<input data-bs="' + i + '" value="' + esc(c.stages.join(', ')) + '"></label></div>').join('') +
+    S.board.cols.map((c, i) => '<div class="row2"><label class="f">' + t('bs.state', { n: i + 1 }) + '<input data-bn="' + i + '" value="' + esc(lbl(c.name)) + '"></label><label class="f">' + t('bs.stages') + '<input data-bs="' + i + '" value="' + esc(c.stages.map(lbl).join(', ')) + '"></label></div>').join('') +
     '<div class="mbtns"><button class="btn" id="bReset">' + t('bs.reset') + '</button><span class="spacer"></span><button class="btn" id="bCancel">' + t('common.cancel') + '</button><button class="btn primary" id="bOk">' + t('common.save') + '</button></div>',
     { onOk: () => save() });
   const save = async () => {
+    // nazwy zgodne z domyślnymi (w dowolnym języku) wracają do identyfikatorów, reszta zostaje tekstem
+    const old = S.board;
     S.board = normalizeBoard({ cols: S.board.cols.map((c, i) => ({ name: $('[data-bn="' + i + '"]', box).value.trim() || c.name, stages: $('[data-bs="' + i + '"]', box).value.split(',').map(y => y.trim()).filter(Boolean) })) });
+    // karty z etapem przemianowanym na tej samej pozycji dostają nową nazwę
+    for (const c of S.cards.values()) {
+      const j = old.cols[c.col].stages.indexOf(c.stage), nw = S.board.cols[c.col].stages[j];
+      if (j >= 0 && nw && nw !== c.stage && old.cols[c.col].stages.length === S.board.cols[c.col].stages.length) { c.stage = nw; await saveCard(c); }
+    }
     await meta('board', S.board); markDirty();
     close(); renderBoard(); toast(t('bs.saved'));
   };
   box.addEventListener('click', e => {
     if (e.target.id === 'bOk') save();
     if (e.target.id === 'bCancel') close();
-    if (e.target.id === 'bReset') defaultBoard().cols.forEach((c, i) => { $('[data-bn="' + i + '"]', box).value = c.name; $('[data-bs="' + i + '"]', box).value = c.stages.join(', '); });
+    if (e.target.id === 'bReset') defaultBoard().cols.forEach((c, i) => { $('[data-bn="' + i + '"]', box).value = lbl(c.name); $('[data-bs="' + i + '"]', box).value = c.stages.map(lbl).join(', '); });
   });
 }
 function taskCardsHtml(x) {

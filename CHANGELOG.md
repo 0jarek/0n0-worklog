@@ -5,6 +5,15 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.9.8 – 2026-11-30
+- **Fix: changing the language now translates the Kanban board and system entries.** Default column and stage names
+  are stored as neutral identifiers (`@col3`, `@s3.1`) and shown in the current language; your own names stay as typed.
+  Existing data is converted automatically (names matching the defaults in any of the 6 languages).
+- System entries – card history ("Created in state…", "State: A → B", blockers), the stage recorded with a blocker
+  and automatic timeline notes ("Automatic pause…", forgotten pause, start of absence) – are stored as text key + data
+  and rendered in the current language; older entries are recognised and translated too.
+- Screenshots retaken with a connected folder (no "choose a folder" banner).
+
 ## 0.9.7 – 2026-11-30
 - Colour themes moved out of Settings into their own menu item (⋯ → **Colour theme…**, live preview,
   Cancel/Esc restores the previous one) – the Settings dialog is shorter and easier to read.
