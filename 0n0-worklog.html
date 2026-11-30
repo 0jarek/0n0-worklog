@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>0n0 WorkLog</title>
+<!-- CSP: aplikacja nie łączy się z siecią – nawet gdyby jakaś treść przemyciła skrypt, nie wyśle danych na zewnątrz -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1d2233">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <!-- 0n0 WorkLog – dziennik pracy i zadań w jednym pliku · https://github.com/0jarek/0n0-worklog · teksty interfejsu: folder lang/ -->
 <script>try{var th=localStorage.getItem("worklog.theme");if(th&&th!=="auto")document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
 <style>
@@ -124,6 +130,7 @@ header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(
 .ddm{left:0;right:auto;min-width:180px}
 .menu button,.ddm button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px;border-radius:5px;cursor:pointer}
 .menu button:hover,.ddm button:hover{background:var(--hover)}
+.menu [hidden]{display:none}
 .menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .menu label{display:flex;gap:8px;padding:6px 10px;cursor:pointer}
 #banner:empty{display:none}
@@ -300,7 +307,7 @@ legend{font-size:12px;color:var(--muted);padding:0 4px}
 .lbb{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:24px;cursor:pointer}
 .lbb:hover{background:rgba(255,255,255,.28)}
 #lbClose{top:14px;right:14px}#lbPrev{left:14px;top:50%}#lbNext{right:14px;top:50%}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--toast);color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast{white-space:pre-line;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--toast);color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 #toast.show{opacity:1}
 #toast.err{background:#a3362e}
 #busy{position:fixed;inset:0;background:rgba(10,14,20,.35);z-index:80;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
@@ -550,6 +557,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
       <hr>
       <label><input type="checkbox" id="optAutoPause"> <span data-i18n="menu.autoPause"></span></label>
       <hr>
+      <button data-m="install" id="mInstall" data-i18n="menu.install"></button>
       <button data-m="help" data-i18n="menu.help"></button>
       <button data-m="about" data-i18n="menu.about"></button>
     </div>
@@ -636,7 +644,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.9.9-nightly.2';
+const APP_VERSION = '0.9.9-nightly.3';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -2017,7 +2025,7 @@ async function writeFile(dir, path, data) {
 }
 /* Nazwy w folderze dziennika. Do 0.9.2 były polskie – migrateFolder() przenosi starą strukturę na nową.
    TODO 0.12: usunąć obsługę starych folderów (LEGACY, migrateFolder, normPath, 'dziennik-zadan' w DATA_FORMATS, klucz fs.migrated). */
-const F = { data: 'data.json', prev: 'data.previous.json', lock: 'data.lock', shots: 'screenshots', files: 'files', conflicts: 'conflicts' };
+const F = { data: 'data.json', prev: 'data.previous.json', lock: 'data.lock', shots: 'screenshots', files: 'files', conflicts: 'conflicts', backups: 'backups' };
 const LEGACY = { data: 'dane.json', prev: 'dane.poprzednie.json', lock: 'dane.lock', dirs: { zrzuty: F.shots, pliki: F.files, konflikty: F.conflicts } };
 const DATA_FORMATS = ['0n0-worklog', 'dziennik-zadan'];
 // ścieżka załącznika z danych: tylko screenshots/RRRR-MM/plik albo files/RRRR-MM/plik – inaczej nowa, bezpieczna
@@ -2431,13 +2439,14 @@ async function loadFromDir(dir, opts) {
     const data = opts.remote || await readRemote(dir);
     if (!data) return toast(t('fs.noData', { name: dir.name }), true);
     if (!opts.noConfirm && S.tasks.size && !confirm(t('fs.replaceConfirm', { name: dir.name }) + (S.dirty ? '\n\n' + t('fs.replaceDirty') : ''))) return;
+    const bk = !opts.noConfirm && S.dirty && S.tasks.size ? await backupBeforeReplace() : '';
     const miss = await replaceAll(data, im => readFile(dir, im.path));
     S.dir = dir; await meta('dir', dir);
     S.lastSync = data.savedAt || ''; await meta('lastSync', S.lastSync);
     S.dirty = false; await meta('dirty', false);
     S.needConnect = false; S.conflict = false;
     renderAll();
-    if (!opts.quiet) toast(t('fs.loaded', { n: S.tasks.size, name: dir.name }) + (miss ? ' ' + t('fs.missing', { n: miss }) : ''));
+    if (!opts.quiet) toast(t('fs.loaded', { n: S.tasks.size, name: dir.name }) + (miss ? ' ' + t('fs.missing', { n: miss }) : '') + (bk ? '\n' + t('im.backup', { name: bk }) : ''));
   } catch (e) {
     busy();
     toast(t('fs.loadErr', { msg: (e && e.message) || e }), true);
@@ -2450,15 +2459,42 @@ function dataURLToBlob(u) {
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
   return new Blob([arr], { type });
 }
+// dane z załącznikami osadzonymi w pliku (only = które załączniki osadzić; domyślnie wszystkie)
+async function dataWithFiles(only) {
+  const data = buildData();
+  for (const im of data.images) { if (only && !only(im)) continue; const b = await idb.get('blobs', im.id); if (b && b.full) im.data = await blobToDataURL(b.full); }
+  return data;
+}
+function downloadJSON(data, name) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+/* Kopia bieżących danych, zanim import (albo wczytanie innego folderu) je zastąpi.
+   Z dostępem do folderu: backups/before-import-….json w folderze (osadzone tylko niezapisane załączniki – reszta leży w files/ i screenshots/).
+   Bez folderu: pełny plik pobierany przez przeglądarkę. Zwraca nazwę kopii albo '' gdy się nie udało. */
+async function backupBeforeReplace() {
+  const d = new Date(), stamp = ymd(d.getTime()) + '_' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+  busy(t('ex.preparing'));
+  try {
+    if (S.dir && S.mode !== 'browser' && (await permState(S.dir)) === 'granted') {
+      try {
+        const data = await dataWithFiles(im => !(S.images.get(im.id) || {}).saved);
+        const name = F.backups + '/before-import-' + stamp + '.json';
+        await writeFile(S.dir, name, JSON.stringify(data));
+        return S.dir.name + '/' + name;
+      } catch (e) { /* niżej: pobranie pliku */ }
+    }
+    const name = '0n0-worklog-before-import-' + stamp + '.json';
+    downloadJSON(await dataWithFiles(), name);
+    return name;
+  } catch (e) { return ''; } finally { busy(); }
+}
 async function exportFile() {
   busy(t('ex.preparing'));
   try {
-    const data = buildData();
-    for (const im of data.images) { const b = await idb.get('blobs', im.id); if (b && b.full) im.data = await blobToDataURL(b.full); }
-    const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-    const a = document.createElement('a'); a.href = url; a.download = '0n0-worklog-' + ymd(Date.now()) + '.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    downloadJSON(await dataWithFiles(), '0n0-worklog-' + ymd(Date.now()) + '.json');
     S.lastExport = Date.now(); await meta('lastExport', S.lastExport);
     renderBanner();
     toast(t('ex.done'));
@@ -2467,12 +2503,16 @@ async function exportFile() {
 async function importFile(file) {
   try {
     const data = JSON.parse(await file.text());
-    if (S.tasks.size && !confirm(t('im.confirm', { name: file.name }))) return;
+    if (!data || !DATA_FORMATS.includes(data.format) || !Array.isArray(data.tasks)) throw new Error(t('fs.notJournal'));
+    const has = S.tasks.size || S.cards.size || S.recurring.length;
+    if (has && !confirm(t('im.confirm', { name: file.name }))) return;
+    const bk = has ? await backupBeforeReplace() : '';
+    if (has && !bk && !confirm(t('im.backupFail'))) return;
     const miss = await replaceAll(data, async im => (im.data ? dataURLToBlob(im.data) : null));
     for (const r of S.images.values()) { r.saved = false; await idb.put('images', r); }
     S.lastSync = ''; await meta('lastSync', '');
     markDirty(); renderAll();
-    toast(t('im.done', { n: S.tasks.size }) + (miss ? ' ' + t('fs.missing', { n: miss }) : ''));
+    toast(t('im.done', { n: S.tasks.size }) + (miss ? ' ' + t('fs.missing', { n: miss }) : '') + (bk ? '\n' + t('im.backup', { name: bk }) : ''));
   } catch (e) { busy(); toast(t('im.err', { msg: e.message }), true); }
 }
 
@@ -3628,6 +3668,7 @@ function menuAction(a) {
   if (a === 'help') helpModal();
   if (a === 'recurring') recurListModal();
   if (a === 'about') aboutModal();
+  if (a === 'install') installApp();
   if (a === 'theme') themeModal();
   if (a === 'retryLock') folderLock().then(ok => { if (!ok) toast(t('lock.still', { name: lockWho(S.lockedBy) }), true); });
   if (a === 'takeLock') takeLock();
@@ -3904,6 +3945,28 @@ function tick() {
 /* =========================================================================
    Start
    ========================================================================= */
+/* =========================================================================
+   Aplikacja (PWA): instalacja ze strony http(s) – okno bez paska adresu, ikona, start bez sieci (sw.js).
+   Z pliku otwartego z dysku przeglądarka nie pozwala instalować – wtedy tylko wskazówka.
+   ========================================================================= */
+let installEv = null;
+const standalone = () => matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay)').matches || navigator.standalone === true;
+if (/^https?:$/.test(location.protocol)) {
+  const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; });
+  addEventListener('appinstalled', () => { installEv = null; $('#mInstall').hidden = true; toast(t('app.installed')); });
+}
+if (standalone()) $('#mInstall').hidden = true;
+async function installApp() {
+  if (installEv) {
+    const ev = installEv; installEv = null;
+    try { await ev.prompt(); await ev.userChoice; } catch (e) { }
+    return;
+  }
+  await choice(t('app.title'), t(location.protocol === 'file:' ? 'app.howFile' : 'app.howWeb'), [['', t('common.close'), 'primary']]);
+}
+
 async function init() {
   $('#cBarSlot').innerHTML = mdBar('cText');
   await tabGate();

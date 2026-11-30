@@ -1,3 +1,5 @@
+<img src="icons/icon.svg" width="72" alt="" align="right">
+
 # 0n0 WorkLog
 
 **Dziennik dnia pracy i tablica Kanban w jednym pliku HTML.**
@@ -71,6 +73,18 @@ przenieść: dane zostają w przeglądarce.
 
 Chcesz najpierw się rozejrzeć? Otwórz **⋯ → Importuj kopię z pliku…** i wybierz `demo/demo-pl.json`.
 Import zastępuje bieżący dziennik, więc zrób to na czystym starcie.
+Przed każdym importem aplikacja robi kopię bieżących danych (w folderze: `backups/`, w przeciwnym razie pobrany plik).
+
+### Instalacja jako aplikacja
+
+Otwórz **https://worklog.0n0.pl** w Chrome lub Edge i wybierz **⋯ → Zainstaluj jako aplikację…** (albo ikonę
+instalacji na końcu paska adresu). WorkLog dostaje własne okno bez paska adresu, ikonę na pasku zadań / w menu Start
+i uruchamia się także bez internetu (mały service worker przechowuje pliki aplikacji – nigdy Twoje dane).
+Aktualizacje przychodzą same przy następnym uruchomieniu z dostępem do sieci.
+
+Przeglądarki nie pozwalają zainstalować pliku otwartego z dysku. Zainstalowana aplikacja (tak jak strona) ma własne
+dane, osobne od `0n0-worklog.html` otwieranego z dysku – przenieś je przez *Eksport → Import* albo wskaż w obu
+ten sam folder dziennika.
 
 ## Gdzie są dane
 
@@ -90,6 +104,7 @@ moj-dziennik/
 ├── data.previous.json   # poprzednia wersja (kopia o jeden krok wstecz)
 ├── data.lock            # blokada: kto teraz używa folderu
 ├── conflicts/           # kopie wersji odrzuconych przy konflikcie (do importu)
+├── backups/             # dane sprzed importu (do importu)
 ├── screenshots/2026-11/ # zrzuty ekranu
 └── files/2026-11/       # inne załączniki
 ```
@@ -111,7 +126,10 @@ a okno prywatne / incognito startuje z pustą pamięcią – jeśli wskażesz w 
 ## Prywatność
 
 Aplikacja **nie wykonuje żadnych połączeń sieciowych**: bez analityki, CDN-ów i czcionek z internetu.
-Cały kod to `0n0-worklog.html` + `lang/*.js`, więc możesz go przeczytać.
+Cały kod to `0n0-worklog.html` + `lang/*.js`, więc możesz go przeczytać. Polityka Content-Security-Policy
+w stronie blokuje wszelkie połączenia na zewnątrz, więc nawet treść, która próbowałaby przemycić skrypt, nie wyśle
+nigdzie Twoich danych. Zainstalowana aplikacja korzysta dodatkowo z `sw.js` i `manifest.webmanifest`, które
+przechowują wyłącznie pliki samej aplikacji.
 
 ## Skróty klawiszowe
 

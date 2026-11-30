@@ -6,6 +6,21 @@ Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
 ## 0.9.9 – unreleased (nightly)
+### 0.9.9-nightly.3 – 2026-11-30 · security hardening, part 2 + app install
+- **Install as an app** (⋯ → *Install as an app…*): from https://worklog.0n0.pl in Chrome / Edge WorkLog gets its own
+  window, a taskbar icon and starts offline (`manifest.webmanifest` + `sw.js`, which caches only the app files;
+  network first, so updates arrive on the next online start). Opening the app again focuses the existing window.
+  For a file opened from disk the menu item explains how to install from the website.
+- **New icon and favicon**: a stopwatch whose ring is split into work sessions (work · pause · current) with a check mark,
+  on a tile divided into two halves – work and life.
+- **Content-Security-Policy**: the page may not connect anywhere (`connect-src 'none'`), load images from outside,
+  submit forms or embed plugins – even injected content could not send data out. Attachments (PDF, text, images)
+  still open in a tab.
+- **Backup before import**: before an import replaces the data, the current data is saved – with a connected folder to
+  `backups/before-import-YYYY-MM-DD_HHMMSS.json` (unsaved attachments embedded), otherwise as a downloaded file with
+  all attachments. The same happens when loading another folder while there are unsaved changes. An invalid file is
+  rejected before anything is changed.
+
 ### 0.9.9-nightly.2 – 2026-11-30
 - Fix: a `file://` link with invalid percent-encoding (e.g. `%ZZ`) no longer breaks rendering of the note –
   the path is kept as typed (reported in an external code review).

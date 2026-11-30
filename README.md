@@ -1,3 +1,5 @@
+<img src="icons/icon.svg" width="72" alt="" align="right">
+
 # 0n0 WorkLog
 
 **A work-day journal and Kanban board in a single HTML file.**
@@ -71,6 +73,18 @@ folder around: your data stays in the browser.
 
 Want to look around first? Open **⋯ → Import backup from file…** and pick `demo/demo-en.json`
 (or `demo-pl.json`). This replaces the current journal, so do it on a fresh start.
+Before any import the app saves a copy of the current data (in the folder: `backups/`, otherwise as a downloaded file).
+
+### Install as an app
+
+Open **https://worklog.0n0.pl** in Chrome or Edge and choose **⋯ → Install as an app…** (or the install icon
+at the end of the address bar). WorkLog gets its own window without the address bar, a taskbar / Start menu icon,
+and starts even without internet (a small service worker keeps the app files – never your data).
+Updates arrive automatically the next time you start it online.
+
+Browsers do not allow installing a file opened from disk. Note that the installed app (like the website) keeps
+its own data, separate from `0n0-worklog.html` opened from disk – move it with *Export → Import*, or simply point
+both to the same journal folder.
 
 ## Where your data lives
 
@@ -90,6 +104,7 @@ my-journal/
 ├── data.previous.json   # previous version (one-step backup)
 ├── data.lock            # lock: who is using the folder right now
 ├── conflicts/           # copies of versions discarded in a conflict (importable)
+├── backups/             # data from before an import (importable)
 ├── screenshots/2026-11/ # screenshots
 └── files/2026-11/       # other attachments
 ```
@@ -111,7 +126,9 @@ window starts with empty storage – pick the same folder there and the folder l
 ## Privacy
 
 The app makes **no network requests**: no analytics, no CDN, no fonts from the web.
-Everything is in `0n0-worklog.html` + `lang/*.js`, so you can read all of it.
+Everything is in `0n0-worklog.html` + `lang/*.js`, so you can read all of it. A Content-Security-Policy
+in the page blocks any connection to the outside, so even content that tried to smuggle in a script could not send
+your data anywhere. The installed app adds `sw.js` and `manifest.webmanifest`, which only cache the app's own files.
 
 ## Keyboard shortcuts
 

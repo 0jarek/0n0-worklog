@@ -4,6 +4,22 @@ Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmienia�
 (dane ze starszych wersji są przenoszone automatycznie).
 
 ## 0.9.9 – w przygotowaniu (nightly)
+### 0.9.9-nightly.3 – 2026-11-30 · wzmocnienie bezpieczeństwa, część 2 + instalacja jako aplikacja
+- **Instalacja jako aplikacja** (⋯ → *Zainstaluj jako aplikację…*): ze strony https://worklog.0n0.pl w Chrome / Edge
+  WorkLog dostaje własne okno, ikonę na pasku zadań i uruchamia się bez internetu (`manifest.webmanifest` + `sw.js`,
+  który przechowuje tylko pliki aplikacji; najpierw sieć, więc aktualizacje przychodzą przy kolejnym starcie online).
+  Ponowne uruchomienie przełącza do otwartego już okna. Dla pliku otwartego z dysku pozycja menu wyjaśnia,
+  jak zainstalować ze strony.
+- **Nowa ikona i favicon**: stoper, którego pierścień dzieli się na sesje pracy (praca · pauza · bieżąca) z ptaszkiem,
+  na kafelku podzielonym na dwie połowy – pracę i życie.
+- **Content-Security-Policy**: strona nie może się nigdzie łączyć (`connect-src 'none'`), ładować obrazów z zewnątrz,
+  wysyłać formularzy ani osadzać wtyczek – nawet wstrzyknięta treść nie wyśle danych na zewnątrz. Załączniki (PDF,
+  tekst, obrazy) dalej otwierają się w karcie.
+- **Kopia przed importem**: zanim import zastąpi dane, bieżące dane są zapisywane – przy podłączonym folderze do
+  `backups/before-import-RRRR-MM-DD_GGMMSS.json` (z osadzonymi niezapisanymi załącznikami), w przeciwnym razie jako
+  pobrany plik ze wszystkimi załącznikami. To samo przy wczytaniu innego folderu, gdy są niezapisane zmiany.
+  Niepoprawny plik jest odrzucany, zanim cokolwiek zostanie zmienione.
+
 ### 0.9.9-nightly.2 – 2026-11-30
 - Poprawka: link `file://` z błędnym kodowaniem procentowym (np. `%ZZ`) nie psuje już wyświetlania notatki –
   ścieżka zostaje taka, jak ją wpisano (zgłoszone w zewnętrznym przeglądzie kodu).
