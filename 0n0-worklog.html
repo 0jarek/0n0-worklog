@@ -504,6 +504,8 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 .about .ver2{font:500 13px ui-monospace,Consolas,monospace;color:var(--muted);vertical-align:middle}
 .about .ver2 b{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);border:1px solid currentColor;border-radius:3px;padding:1px 4px;margin-left:4px}
 .about-links{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.plink{text-decoration-style:dashed}
+.plink::after{content:" ⧉";font-size:.85em;opacity:.7}
 .rbadge{font-variant-numeric:tabular-nums}
 .rbadge.late{color:var(--cancel);font-weight:600}
 .recinfo{font-size:13px;margin:-4px 0 10px;color:var(--muted)}
@@ -634,7 +636,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.9.8';
+const APP_VERSION = '0.9.9-nightly.1';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -661,7 +663,7 @@ const LOC = L._locale || 'en-GB';
 function t(k, v) {
   let s = L[k];
   if (s == null) s = LFB[k];
-  if (s == null) return k;
+  if (s == null) return String(k).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); // klucz może pochodzić z danych (np. typ) – nigdy surowy HTML
   if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => (v[n] != null ? v[n] : m));
   return s;
 }
@@ -970,8 +972,7 @@ function rich(s, terms) {
   for (const m of s.matchAll(URL_RE)) {
     const u = m[0].replace(/[.,;:!?)\]]+$/, '');
     out += hl(s.slice(pos, m.index), terms);
-    const href = /^www\./i.test(u) ? 'http://' + u : (/^\\\\/.test(u) ? 'file:' + u.replace(/\\/g, '/') : u);
-    out += '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(u) + '</a>';
+    out += linkTag(u, esc(u)) || esc(u);
     pos = m.index + u.length;
   }
   return out + hl(s.slice(pos), terms);
@@ -989,6 +990,22 @@ function safeHref(u) {
   if (/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(u)) return 'https://' + u;
   return '';
 }
+// ścieżka plikowa z linku: \\serwer\udział, C:\…, file://serwer/udział, file:///C:/…
+function filePathOf(u) {
+  u = String(u || '').trim();
+  if (/^\\\\|^[a-z]:\\/i.test(u)) return u;
+  let m = /^file:\/\/\/([a-z]:.*)$/i.exec(u); if (m) return decodeURIComponent(m[1]).replace(/\//g, '\\');
+  m = /^file:\/\/([^/]+)(\/.*)?$/i.exec(u); if (m) return '\\\\' + m[1] + decodeURIComponent(m[2] || '').replace(/\//g, '\\');
+  return u.replace(/^file:/i, '');
+}
+/* Jedyny sposób tworzenia linków z treści: http(s)/mailto otwierane w nowej karcie, ścieżki plikowe i sieciowe
+   (UNC) tylko kopiowane do schowka – kliknięcie nie łączy komputera z obcym serwerem (wyciek NTLM). */
+function linkTag(u, inner) {
+  const h = safeHref(u);
+  if (!h) return '';
+  if (/^file:/i.test(h)) { const p = filePathOf(/^file:/i.test(u) ? u : String(u).trim()); return '<a href="#" class="plink" data-copy="' + esc(p) + '" title="' + esc(t('link.copyTip')) + '">' + inner + '</a>'; }
+  return '<a href="' + esc(h) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+}
 function mdEmph(h) {
   return h
     .replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g, '<b>$1</b>')
@@ -1003,12 +1020,11 @@ function mdText(s) {
   for (const m of s.matchAll(MD_LINK_RE)) {
     out += mdEmph(esc(s.slice(pos, m.index)));
     if (m[1] != null) {
-      const href = safeHref(m[2]);
-      out += href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + mdEmph(esc(m[1])) + '</a>' : esc(m[0]);
+      out += linkTag(m[2], mdEmph(esc(m[1]))) || esc(m[0]);
       pos = m.index + m[0].length;
     } else {
       const u = m[3].replace(/[.,;:!?)\]]+$/, '');
-      out += '<a href="' + esc(safeHref(u)) + '" target="_blank" rel="noopener">' + esc(u) + '</a>';
+      out += linkTag(u, esc(u)) || esc(u);
       pos = m.index + u.length;
     }
   }
@@ -1401,7 +1417,8 @@ async function openFile(id) {
   if (!u) return toast(t('file.missing'), true);
   const a = document.createElement('a');
   a.href = u;
-  if (/^(application\/pdf|text\/plain|image\/)/.test(r.type || '')) a.target = '_blank';
+  // w karcie tylko typy, które nie mogą zawierać skryptów (SVG, HTML itp. – zawsze pobieranie)
+  if (/^(application\/pdf|text\/plain|image\/(png|jpeg|gif|webp|bmp|avif))$/i.test(r.type || '')) a.target = '_blank';
   else a.download = r.name || 'file';
   document.body.appendChild(a); a.click(); a.remove();
 }
@@ -2002,6 +2019,12 @@ async function writeFile(dir, path, data) {
 const F = { data: 'data.json', prev: 'data.previous.json', lock: 'data.lock', shots: 'screenshots', files: 'files', conflicts: 'conflicts' };
 const LEGACY = { data: 'dane.json', prev: 'dane.poprzednie.json', lock: 'dane.lock', dirs: { zrzuty: F.shots, pliki: F.files, konflikty: F.conflicts } };
 const DATA_FORMATS = ['0n0-worklog', 'dziennik-zadan'];
+// ścieżka załącznika z danych: tylko screenshots/RRRR-MM/plik albo files/RRRR-MM/plik – inaczej nowa, bezpieczna
+function safeAttPath(p, im) {
+  if (/^(screenshots|files)\/\d{4}-\d\d\/[^/\\:*?"<>|]+$/.test(p) && !/(^|\/)\.\.?(\/|$)/.test(p)) return p;
+  const id = String(im.id || uid()).replace(/[^\w-]/g, '_').slice(0, 40), name = String(im.name || 'file').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').slice(-80);
+  return (im.kind === 'image' ? 'screenshots/' : 'files/') + (String(im.created || '').slice(0, 7).match(/^\d{4}-\d\d$/) || [ymd(Date.now()).slice(0, 7)])[0] + '/' + id + '_' + name;
+}
 const normPath = p => String(p || '').replace(/^(zrzuty|pliki|konflikty)\//, (m, d) => LEGACY.dirs[d] + '/');
 async function dirExists(dir, name) { try { await dir.getDirectoryHandle(name); return true; } catch (e) { return false; } }
 // przeniesienie pliku (move(), a gdy przeglądarka go nie ma – kopia + usunięcie)
@@ -2375,14 +2398,14 @@ async function replaceAll(data, getBlob) {
   for (const c of (data.cards || [])) { normalizeCard(c); S.cards.set(c.id, c); await idb.put('cards', c); }
   S.board = normalizeBoard(data.board); await meta('board', S.board);
   S.recurring = (Array.isArray(data.recurring) ? data.recurring : []).map(normalizeRecur); await meta('recurring', S.recurring);
-  S.absences = Array.isArray(data.absences) ? data.absences : []; await meta('absences', S.absences);
+  S.absences = normalizeAbsences(data.absences); await meta('absences', S.absences);
   if (data.settings && 'holidays' in data.settings) { S.holidays = data.settings.holidays; await meta('holidays', S.holidays); }
   if (data.settings && data.settings.autosave) { S.autosave = normAutosave(data.settings.autosave); await meta('autosave', S.autosave); }
   let i = 0, missing = 0;
   const imgs = data.images || [];
   for (const im of imgs) {
     i++; if (i % 10 === 0) busy(t('fs.loadingFiles', { i, n: imgs.length }));
-    im.path = normPath(im.path);
+    im.path = safeAttPath(normPath(im.path), im);
     let blob = null;
     try { blob = await getBlob(im); } catch (e) { blob = null; }
     const kind = im.kind || 'image';
@@ -2764,6 +2787,8 @@ const countryOptions = sel => [[t('hol.grp.eu'), HOLI_EU], [t('hol.grp.other'), 
    Urlopy / nieobecności i święta – dni wolne
    ========================================================================= */
 const ABS_TYPES = ['vacation', 'sick', 'other'];
+const normalizeAbsences = arr => (Array.isArray(arr) ? arr : []).filter(a => a && /^\d{4}-\d\d-\d\d$/.test(a.from) && /^\d{4}-\d\d-\d\d$/.test(a.to))
+  .map(a => ({ id: String(a.id || 'A' + uid()), from: a.from, to: a.to, type: ABS_TYPES.includes(a.type) ? a.type : 'other', note: String(a.note || '') }));
 function holiCountry() { return S.holidays == null ? ({ pl: 'PL', de: 'DE', it: 'IT', es: 'ES', fr: 'FR' }[LANG] || '') : S.holidays; }
 function absenceOn(ms) { const d = ymd(ms); return S.absences.find(a => a.from <= d && d <= a.to) || null; }
 // powód, dla którego dzień jest wolny: { kind: 'abs'|'hol', label } albo null
@@ -3083,7 +3108,7 @@ function absenceModal(dayMs) {
       '<div class="absadd"><label class="f">' + t('abs.from') + '<wl-dt type="date" id="aFrom" required value="' + defDay + '"></wl-dt></label><label class="f">' + t('abs.to') + '<wl-dt type="date" id="aTo" required value="' + defDay + '"></wl-dt></label>' +
       '<label class="f">' + t('abs.type') + '<select id="aType">' + ABS_TYPES.map(k => '<option value="' + k + '">' + t('abs.' + k) + '</option>').join('') + '</select></label>' +
       '<label class="f" style="flex:1">' + t('abs.note') + '<input id="aNote"></label><button class="btn primary" id="aAdd">' + t('abs.add') + '</button></div>' +
-      (S.absences.length ? '<div class="abslist">' + S.absences.map(a => '<div class="absitem abs-' + a.type + (a.to < today ? ' past' : '') + '"><b>' + fmtD(pt(a.from)) + (a.to !== a.from ? ' – ' + fmtD(pt(a.to)) : '') + '</b> <span class="badge">' + t('abs.' + a.type) + '</span> <span class="muted">' + wdays(a) + '</span>' + (a.note ? ' <span>' + esc(a.note) + '</span>' : '') +
+      (S.absences.length ? '<div class="abslist">' + S.absences.map(a => '<div class="absitem abs-' + a.type + (a.to < today ? ' past' : '') + '"><b>' + fmtD(pt(a.from)) + (a.to !== a.from ? ' – ' + fmtD(pt(a.to)) : '') + '</b> <span class="badge">' + esc(t('abs.' + a.type)) + '</span> <span class="muted">' + wdays(a) + '</span>' + (a.note ? ' <span>' + esc(a.note) + '</span>' : '') +
         '<span class="spacer"></span><button class="x" data-arm="' + esc(a.id) + '" title="' + esc(t('common.remove')) + '">×</button></div>').join('') + '</div>' : '<div class="empty">' + t('abs.none') + '</div>') +
       '<div class="mbtns"><span class="spacer"></span><button class="btn primary" id="aClose">' + t('common.close') + '</button></div>';
   };
@@ -3401,7 +3426,7 @@ function cardModal(c) {
     const ts = cardTasks(c.id).sort((a, b) => info(b).last - info(a).last), tot = ts.reduce((s, x) => s + worked(x), 0);
     const col = S.board.cols[c.col];
     const stOpts = (!c.stage || col.stages.includes(c.stage)) ? col.stages : [c.stage].concat(col.stages);
-    const links = c.links.length ? c.links.map(l => '<div class="klink"><a href="' + esc(l.url) + '" target="_blank" rel="noopener" title="' + esc(l.url) + '">' + esc(l.title || l.url) + '</a>' + (l.title ? '<small class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(l.url) + '</small>' : '') + '<button class="x" data-rml="' + esc(l.id) + '" title="' + esc(t('k.link.remove')) + '">×</button></div>').join('') : '<span class="muted">' + t('common.none') + '</span>';
+    const links = c.links.length ? c.links.map(l => '<div class="klink">' + (linkTag(l.url, esc(l.title || l.url)) || '<span title="' + esc(t('link.unsafe')) + '">' + esc(l.title || l.url) + '</span>') + (l.title ? '<small class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(l.url) + '</small>' : '') + '<button class="x" data-rml="' + esc(l.id) + '" title="' + esc(t('k.link.remove')) + '">×</button></div>').join('') : '<span class="muted">' + t('common.none') + '</span>';
     const notes = c.notes.slice().reverse().map(n => '<div class="knote' + (n.sys ? ' sys' : '') + '"><span class="kn-t">' + fmtDT(pt(n.time)) + '</span>' + (n.sys ? esc(noteText(n)) : '<div class="md">' + md(n.text) + '</div>') + (n.sys ? '' : ' <button class="x" data-rmn="' + esc(n.id) + '" title="' + esc(t('k.note.remove')) + '">×</button>') + '</div>').join('');
     const ob = openBlockers(c), blks = ob.concat(c.blockers.filter(b => b.resolved).sort((a, b) => pt(b.resolved) - pt(a.resolved)));
     const done = c.checklist.filter(i => i.done).length, pct = c.checklist.length ? Math.round(done / c.checklist.length * 100) : 0;
@@ -3623,6 +3648,18 @@ document.addEventListener('click', e => {
   const g = e.target.closest('[data-goto]');
   if (g && !e.target.closest('#modal')) { e.preventDefault(); selectTask(g.dataset.goto); }
 });
+// linki do ścieżek plikowych / sieciowych: kopiowanie do schowka
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (e) { }
+  const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } ta.remove(); return ok;
+}
+document.addEventListener('click', async e => {
+  const a = e.target.closest('[data-copy]'); if (!a) return;
+  e.preventDefault(); e.stopPropagation();
+  const p = a.dataset.copy;
+  toast((await copyText(p)) ? t('link.copied', { path: p }) : p, false, 5000);
+}, true);
 // otwieranie załączników-plików (wszędzie, również w oknach)
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-file]');
@@ -3880,7 +3917,7 @@ async function init() {
   for (const c of await idb.all('cards')) S.cards.set(c.id, normalizeCard(c));
   S.board = normalizeBoard(await idb.get('meta', 'board'));
   S.recurring = ((await idb.get('meta', 'recurring')) || []).map(normalizeRecur);
-  S.absences = (await idb.get('meta', 'absences')) || [];
+  S.absences = normalizeAbsences(await idb.get('meta', 'absences'));
   const hc = await idb.get('meta', 'holidays'); S.holidays = hc === undefined ? null : hc;
   S.autosave = normAutosave(await idb.get('meta', 'autosave'));
   S.dirty = !!(await idb.get('meta', 'dirty')); if (S.dirty) S.dirtySince = Date.now();

@@ -5,6 +5,18 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.9.9 – unreleased (nightly)
+### 0.9.9-nightly.1 – 2026-11-30 · security hardening, part 1
+- **Links to files and network shares** (`\\server\share`, `C:\…`, `file://`) are no longer opened – clicking copies
+  the path to the clipboard ("paste it into File Explorer"). Opening such a link could make Windows connect to a foreign
+  server and expose the NTLM hash. Web links (http/https/mailto) work as before.
+- Kanban card links now go through the same safe link builder (a `javascript:` address from imported data is not a link).
+- **Attachments**: only PDF, plain text and raster images (PNG, JPEG, GIF, WebP, BMP, AVIF) open in a browser tab;
+  everything else – including SVG and HTML, which can contain scripts – is downloaded.
+- **Imported data**: attachment paths are accepted only as `screenshots/YYYY-MM/…` or `files/YYYY-MM/…`
+  (anything else gets a new safe path); absence entries are validated; a missing translation key coming from data
+  is always shown as plain text (fixes an HTML injection via the absence type).
+
 ## 0.9.8 – 2026-11-30
 - **Fix: changing the language now translates the Kanban board and system entries.** Default column and stage names
   are stored as neutral identifiers (`@col3`, `@s3.1`) and shown in the current language; your own names stay as typed.

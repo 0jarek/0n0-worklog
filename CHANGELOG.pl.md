@@ -3,6 +3,18 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.9.9 – w przygotowaniu (nightly)
+### 0.9.9-nightly.1 – 2026-11-30 · wzmocnienie bezpieczeństwa, część 1
+- **Linki do plików i udziałów sieciowych** (`\\serwer\udział`, `C:\…`, `file://`) nie są już otwierane – kliknięcie
+  kopiuje ścieżkę do schowka („wklej w Eksploratorze”). Otwarcie takiego linku mogło skłonić Windows do połączenia
+  z obcym serwerem i ujawnienia skrótu hasła (NTLM). Linki www (http/https/mailto) działają jak dotąd.
+- Linki na kartach Kanban przechodzą przez ten sam bezpieczny mechanizm (adres `javascript:` z importu nie stanie się linkiem).
+- **Załączniki**: w karcie przeglądarki otwierają się tylko PDF, zwykły tekst i obrazy rastrowe (PNG, JPEG, GIF, WebP,
+  BMP, AVIF); wszystko inne – także SVG i HTML, które mogą zawierać skrypty – jest pobierane.
+- **Importowane dane**: ścieżki załączników są akceptowane tylko jako `screenshots/RRRR-MM/…` lub `files/RRRR-MM/…`
+  (inne dostają nową, bezpieczną ścieżkę); wpisy nieobecności są sprawdzane; brakujący klucz tłumaczenia pochodzący
+  z danych jest zawsze pokazywany jako zwykły tekst (naprawia wstrzyknięcie HTML przez rodzaj nieobecności).
+
 ## 0.9.8 – 2026-11-30
 - **Poprawka: zmiana języka tłumaczy teraz tablicę Kanban i wpisy systemowe.** Domyślne nazwy kolumn i etapów są
   zapisywane jako neutralne identyfikatory (`@col3`, `@s3.1`) i wyświetlane w bieżącym języku; własne nazwy zostają
