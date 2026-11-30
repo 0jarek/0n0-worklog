@@ -209,7 +209,32 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 #composer{border-top:1px solid var(--line);background:var(--panel);padding:10px 22px 12px}
 #composer textarea{min-height:58px}
 .cbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.cbar input[type=datetime-local]{padding:2px 6px}
+.cbar wl-dt .dt-in{padding:2px 6px}
+wl-dt{display:inline-flex;align-items:stretch;vertical-align:middle;min-width:0}
+label.f wl-dt,.fields label wl-dt{display:flex}
+wl-dt .dt-in{flex:1;min-width:0;border-top-right-radius:0;border-bottom-right-radius:0;font-variant-numeric:tabular-nums}
+wl-dt .dt-btn{border:1px solid var(--line);border-left:0;background:var(--panel);border-radius:0 6px 6px 0;padding:0 7px;cursor:pointer;color:var(--muted);display:flex;align-items:center}
+wl-dt .dt-btn:hover:not(:disabled){color:var(--acc)}
+wl-dt[disabled]{opacity:.55}
+wl-dt[disabled] .dt-btn{cursor:default}
+wl-dt .dt-in.bad{outline:2px solid var(--cancel);outline-offset:-1px}
+.dtpop{position:fixed;z-index:70;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.28);padding:10px;width:256px;font-size:13px}
+.dtpop .dp-h{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.dtpop .dp-h b{flex:1;text-align:center}
+.dtpop .dp-h b::first-letter{text-transform:uppercase}
+.dtpop .dp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dtpop .dp-g span{text-align:center;font-size:11px;color:var(--muted);padding:2px 0}
+.dtpop .dp-g button{border:0;background:none;border-radius:6px;padding:5px 0;cursor:pointer;font-variant-numeric:tabular-nums}
+.dtpop .dp-g button:hover{background:var(--hover)}
+.dtpop .dp-g button.o{color:var(--muted);opacity:.65}
+.dtpop .dp-g button.td{box-shadow:inset 0 0 0 1px var(--acc)}
+.dtpop .dp-g button.on{background:var(--acc);color:var(--onacc);opacity:1}
+.dtpop .dp-t{display:flex;align-items:center;gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted)}
+.dtpop .dp-t input{width:52px;padding:2px 4px;color:var(--fg);font-variant-numeric:tabular-nums}
+.dtpop .dp-t select{padding:2px 4px;color:var(--fg)}
+.dtpop .dp-f{display:flex;gap:6px;align-items:center;margin-top:8px}
+html[data-tf="12"] .ev{grid-template-columns:66px 118px minmax(0,1fr) 26px}
+html[data-tf="12"] .dayev{grid-template-columns:66px minmax(120px,220px) 110px minmax(0,1fr)}
 .hint{font-size:12px;color:var(--muted)}
 .pending{display:flex;gap:8px;flex-wrap:wrap}
 .pending:not(:empty){margin-bottom:8px}
@@ -340,6 +365,8 @@ select.cstage{padding:1px 4px;font-size:12px;max-width:230px}
 .brand small{font-weight:400;color:var(--muted);font-size:12px}
 @media (max-width:1100px){.brand small{display:none}}
 .langrow{align-items:center}
+.dtfrow{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+.dtfrow select{margin-left:4px}
 .langrow select{margin-left:auto;padding:2px 6px}
 .kcard.hasblk{border-left:3px solid var(--cancel)}
 .kblk{color:var(--cancel);font-weight:600}
@@ -491,7 +518,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
         <button class="btn" id="cShot" data-i18n="composer.shot" data-i18n-title="composer.shot.tip"></button>
         <span class="spacer"></span>
         <label class="chk hint" data-i18n-title="composer.otherTime.tip"><input type="checkbox" id="cTimeOn"> <span data-i18n="composer.otherTime"></span></label>
-        <input type="datetime-local" id="cTime" step="60" disabled>
+        <wl-dt type="datetime" id="cTime" required disabled></wl-dt>
       </div>
     </div>
   </main>
@@ -515,7 +542,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
     <div>
       <div class="daybar">
         <button class="btn" id="dPrev" data-i18n-title="day.prev">‹</button>
-        <input type="date" id="dDate">
+        <wl-dt type="date" id="dDate" required></wl-dt>
         <button class="btn" id="dNext" data-i18n-title="day.next">›</button>
         <button class="btn" id="dToday" data-i18n="day.today"></button>
         <h2 id="dTitle"></h2>
@@ -544,7 +571,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.6.2';
+const APP_VERSION = '0.7.0';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -622,10 +649,6 @@ const ymd = ms => toStr(ms).slice(0, 10);
 const toInput = ms => (isNaN(ms) ? '' : toStr(ms).slice(0, 16).replace(' ', 'T'));
 function dayStart(ms) { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); }
 function addDays(ms, n) { const d = new Date(ms); d.setDate(d.getDate() + n); return d.getTime(); }
-const fmtHM = ms => toStr(ms).slice(11, 16);
-const fmtDT = ms => new Date(ms).toLocaleString(LOC, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-const fmtDM = ms => new Date(ms).toLocaleString(LOC, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-const fmtD = ms => new Date(ms).toLocaleDateString(LOC, { day: '2-digit', month: '2-digit', year: 'numeric' });
 function fmtDur(ms) { const m = Math.floor(ms / 60000); return Math.floor(m / 60) + ':' + pad(m % 60); }
 function fmtDurL(ms) { const m = Math.round(ms / 60000); return m < 60 ? t('dur.m', { m }) : t('dur.hm', { h: Math.floor(m / 60), m: pad(m % 60) }); }
 function fmtSpan(ms) { if (ms < 86400000) return fmtDurL(ms); const h = Math.floor(ms / 3600000); return t('dur.dh', { d: Math.floor(h / 24), h: h % 24 }); }
@@ -635,6 +658,212 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ESC[c]);
+
+/* Formaty daty i czasu (ustawienia, localStorage worklog.datefmt / worklog.timefmt) */
+const DATE_FMTS = ['DD.MM.YYYY', 'DD/MM/YYYY', 'DD-MM-YYYY', 'YYYY-MM-DD', 'MM/DD/YYYY'];
+function savedDateFmt() { try { const v = localStorage.getItem('worklog.datefmt'); return DATE_FMTS.includes(v) ? v : DATE_FMTS[0]; } catch (e) { return DATE_FMTS[0]; } }
+function savedTimeFmt() { try { return localStorage.getItem('worklog.timefmt') === '12' ? '12' : '24'; } catch (e) { return '24'; } }
+const DTF = { d: savedDateFmt(), t: savedTimeFmt() };
+document.documentElement.dataset.tf = DTF.t;
+function setDtFormat(d, tf) {
+  DTF.d = DATE_FMTS.includes(d) ? d : DATE_FMTS[0]; DTF.t = tf === '12' ? '12' : '24';
+  document.documentElement.dataset.tf = DTF.t;
+  $$('wl-dt').forEach(el => el.refresh && el.refresh());
+}
+function fmtDateF(ms, noYear) {
+  const d = new Date(ms), D = pad(d.getDate()), M = pad(d.getMonth() + 1), Y = d.getFullYear();
+  if (DTF.d === 'YYYY-MM-DD') return noYear ? M + '-' + D : Y + '-' + M + '-' + D;
+  if (DTF.d === 'MM/DD/YYYY') return M + '/' + D + (noYear ? '' : '/' + Y);
+  const s = DTF.d[2];
+  return D + s + M + (noYear ? '' : s + Y);
+}
+function fmtTimeF(ms, sec) {
+  const d = new Date(ms), mi = pad(d.getMinutes()) + (sec ? ':' + pad(d.getSeconds()) : ''), h = d.getHours();
+  return DTF.t === '12' ? ((h % 12) || 12) + ':' + mi + ' ' + (h < 12 ? 'AM' : 'PM') : pad(h) + ':' + mi;
+}
+const fmtHM = ms => fmtTimeF(ms);
+const fmtDT = ms => fmtDateF(ms) + ' ' + fmtTimeF(ms);
+const fmtDM = ms => fmtDateF(ms, true) + ' ' + fmtTimeF(ms);
+const fmtD = ms => fmtDateF(ms);
+function dtPattern(kind, sec) {
+  const tp = DTF.t === '12' ? 'h:mm' + (sec ? ':ss' : '') + ' AM' : 'HH:mm' + (sec ? ':ss' : '');
+  return DTF.d + (kind === 'date' ? '' : ' ' + tp);
+}
+// tekst wpisany przez użytkownika -> ms; '' -> null; błąd -> NaN
+function parseDtText(s, kind) {
+  s = String(s || '').trim();
+  if (!s) return null;
+  const pm = /p\.?\s*m\.?$/i.test(s), am = /a\.?\s*m\.?$/i.test(s);
+  let n = s.match(/\d+/g) || [];
+  if (n[0] && n[0].length === 8) n = (DTF.d[0] === 'Y' ? [n[0].slice(0, 4), n[0].slice(4, 6), n[0].slice(6)] : [n[0].slice(0, 2), n[0].slice(2, 4), n[0].slice(4)]).concat(n.slice(1));
+  if (n.length < 3) return NaN;
+  let y, m, d;
+  if (n[0].length === 4 || DTF.d[0] === 'Y') [y, m, d] = n;
+  else if (DTF.d[0] === 'M') [m, d, y] = n;
+  else [d, m, y] = n;
+  y = +y; m = +m; d = +d;
+  if (y < 100) y += 2000;
+  let h = 0, mi = 0, sc = 0;
+  if (kind !== 'date') {
+    h = +(n[3] || 0); mi = +(n[4] || 0); sc = +(n[5] || 0);
+    if (am || pm) { if (h < 1 || h > 12) return NaN; h %= 12; if (pm) h += 12; }
+    if (h > 23 || mi > 59 || sc > 59) return NaN;
+  }
+  const r = new Date(y, m - 1, d, h, mi, sc);
+  return r.getFullYear() === y && r.getMonth() === m - 1 && r.getDate() === d ? r.getTime() : NaN;
+}
+
+/* Pole daty/czasu <wl-dt type="date|datetime" [seconds] [required] [disabled] value="YYYY-MM-DD[THH:mm[:ss]]">
+   – zamiast natywnych input[type=date|datetime-local], których format zależy od przeglądarki.
+   .value ma ten sam format co natywne pole; zdarzenie 'change' (bąbelkujące) po zatwierdzeniu zmiany. */
+const CAL_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>';
+class WlDt extends HTMLElement {
+  connectedCallback() {
+    if (this._in) return;
+    let v0 = this.getAttribute('value') || '';
+    if (Object.prototype.hasOwnProperty.call(this, 'value')) { v0 = this.value; delete this.value; }
+    let dis = this.hasAttribute('disabled');
+    if (Object.prototype.hasOwnProperty.call(this, 'disabled')) { dis = this.disabled; delete this.disabled; }
+    this._kind = this.getAttribute('type') === 'date' ? 'date' : 'datetime';
+    this._sec = this.hasAttribute('seconds');
+    this.innerHTML = '<input type="text" class="dt-in" autocomplete="off" spellcheck="false"><button type="button" class="dt-btn" tabindex="-1">' + CAL_ICON + '</button>';
+    this._in = this.firstElementChild; this._btn = this.lastElementChild;
+    this._v = ''; this.value = v0; this.disabled = dis;
+    this._in.addEventListener('change', e => { e.stopPropagation(); this._commitText(); });
+    this._in.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.ctrlKey) { e.preventDefault(); this._commitText(); }
+      else if (e.key === 'ArrowDown' && e.altKey) { e.preventDefault(); this.open(); }
+    });
+    this.addEventListener('keydown', e => { if (e.key === 'Escape' && this._pop) { e.preventDefault(); e.stopPropagation(); this.close(); this._in.focus(); } });
+    this._btn.addEventListener('click', () => (this._pop ? this.close() : this.open()));
+  }
+  disconnectedCallback() { this.close(); }
+  get value() { return this._v || ''; }
+  set value(v) {
+    const ms = typeof v === 'number' ? v : pt(String(v || ''));
+    this._v = isNaN(ms) ? '' : (this._kind === 'date' ? ymd(ms) : toStr(ms).slice(0, this._sec ? 19 : 16).replace(' ', 'T'));
+    this.refresh();
+  }
+  get disabled() { return this.hasAttribute('disabled'); }
+  set disabled(b) {
+    this.toggleAttribute('disabled', !!b);
+    if (this._in) { this._in.disabled = !!b; this._btn.disabled = !!b; if (b) this.close(); }
+  }
+  focus() { if (this._in) { this._in.focus(); this._in.select(); } }
+  refresh() {
+    if (!this._in) return;
+    const ms = pt(this._v);
+    this._in.value = isNaN(ms) ? '' : (this._kind === 'date' ? fmtDateF(ms) : fmtDateF(ms) + ' ' + fmtTimeF(ms, this._sec));
+    this._in.placeholder = dtPattern(this._kind, this._sec);
+    this._in.title = this._in.placeholder;
+    this._in.size = Math.max(this._in.placeholder.length, 10) + 1;
+    this._in.classList.remove('bad');
+  }
+  _set(ms) {
+    const old = this._v;
+    this.value = ms == null ? '' : ms;
+    if (this._v !== old) this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  _commitText() {
+    const r = parseDtText(this._in.value, this._kind);
+    if (r === null && !this.hasAttribute('required')) return this._set(null);
+    if (r === null || isNaN(r)) {
+      const txt = this._in.value;
+      this.refresh();
+      if (txt.trim()) { this._in.classList.add('bad'); setTimeout(() => this._in && this._in.classList.remove('bad'), 1500); toast(t('dt.bad', { f: dtPattern(this._kind, this._sec) }), true); }
+      return;
+    }
+    this._set(r);
+  }
+  open() {
+    if (this._pop || this.disabled) return;
+    if (WlDt.cur && WlDt.cur !== this) WlDt.cur.close();
+    WlDt.cur = this;
+    const cur = pt(this._v), base = isNaN(cur) ? Date.now() : cur, bd = new Date(base);
+    const st = { y: bd.getFullYear(), m: bd.getMonth(), sel: isNaN(cur) ? null : dayStart(cur) };
+    const isDT = this._kind !== 'date', h12 = DTF.t === '12', H = bd.getHours();
+    const num = (cls, val, max) => '<input type="number" class="' + cls + '" min="0" max="' + max + '" value="' + pad(val) + '">';
+    const pop = document.createElement('div');
+    pop.className = 'dtpop';
+    pop.innerHTML = '<div class="dp-h"><button type="button" class="btn sm" data-dp="-1">‹</button><b></b><button type="button" class="btn sm" data-dp="1">›</button></div><div class="dp-g"></div>' +
+      (isDT ? '<div class="dp-t">' + t('dt.time') + ' ' + (h12 ? '<input type="number" class="dp-hh" min="1" max="12" value="' + ((H % 12) || 12) + '">' : num('dp-hh', H, 23)) + ':' + num('dp-mi', bd.getMinutes(), 59) +
+        (this._sec ? ':' + num('dp-ss', bd.getSeconds(), 59) : '') + (h12 ? '<select class="dp-ap"><option' + (H < 12 ? ' selected' : '') + '>AM</option><option' + (H >= 12 ? ' selected' : '') + '>PM</option></select>' : '') + '</div>' : '') +
+      '<div class="dp-f"><button type="button" class="btn sm" data-dpa="now">' + t(isDT ? 'dt.now' : 'dt.today') + '</button>' +
+      (this.hasAttribute('required') ? '' : '<button type="button" class="btn sm" data-dpa="clear">' + t('dt.clear') + '</button>') +
+      '<span class="spacer"></span>' + (isDT ? '<button type="button" class="btn sm primary" data-dpa="ok">' + t('dt.ok') + '</button>' : '') + '</div>';
+    const sun = DTF.d === 'MM/DD/YYYY';
+    const wd = [...Array(7)].map((_, i) => new Date(2024, 0, (sun ? 7 : 1) + i).toLocaleDateString(LOC, { weekday: 'short' }).replace(/\.$/, '').slice(0, 2));
+    const today = dayStart(Date.now());
+    const grid = () => {
+      $('.dp-h b', pop).textContent = new Date(st.y, st.m, 1).toLocaleDateString(LOC, { month: 'long', year: 'numeric' });
+      const first = new Date(st.y, st.m, 1), off = (first.getDay() - (sun ? 0 : 1) + 7) % 7;
+      let h = wd.map(w => '<span>' + esc(w) + '</span>').join('');
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(st.y, st.m, 1 - off + i), ms = d.getTime();
+        h += '<button type="button" data-dd="' + ms + '" class="' + (d.getMonth() !== st.m ? 'o ' : '') + (ms === today ? 'td ' : '') + (ms === st.sel ? 'on' : '') + '">' + d.getDate() + '</button>';
+      }
+      $('.dp-g', pop).innerHTML = h;
+    };
+    const withTime = day => {
+      const g = c => { const el = $('.' + c, pop); return el ? Math.max(0, parseInt(el.value, 10) || 0) : 0; };
+      let hh = g('dp-hh');
+      if (h12) { hh = Math.min(12, Math.max(1, hh)) % 12; if ($('.dp-ap', pop).value === 'PM') hh += 12; } else hh = Math.min(23, hh);
+      const d = new Date(day);
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, Math.min(59, g('dp-mi')), Math.min(59, g('dp-ss'))).getTime();
+    };
+    const commit = () => {
+      const day = st.sel != null ? st.sel : today;
+      this._set(isDT ? withTime(day) : day); this.close(); this._in.focus();
+    };
+    pop.addEventListener('mousedown', e => { if (e.target.tagName === 'BUTTON') e.preventDefault(); });
+    pop.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.dp) { st.m += +b.dataset.dp; if (st.m < 0) { st.m = 11; st.y--; } if (st.m > 11) { st.m = 0; st.y++; } grid(); return; }
+      if (b.dataset.dd) {
+        st.sel = +b.dataset.dd;
+        const d = new Date(st.sel);
+        if (d.getMonth() !== st.m) { st.m = d.getMonth(); st.y = d.getFullYear(); }
+        if (!isDT) return commit();
+        grid(); return;
+      }
+      const a = b.dataset.dpa;
+      if (a === 'clear') { this._set(null); this.close(); this._in.focus(); }
+      else if (a === 'now') { if (isDT) { this._set(Math.floor(Date.now() / 60000) * 60000); this.close(); this._in.focus(); } else { st.sel = today; commit(); } }
+      else if (a === 'ok') commit();
+    });
+    pop.addEventListener('dblclick', e => { if (e.target.closest('[data-dd]')) commit(); });
+    pop.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.close(); this._in.focus(); }
+      else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); e.stopPropagation(); commit(); }
+    });
+    grid();
+    (this.closest('#modal') || document.body).appendChild(pop);
+    this._pop = pop;
+    const place = () => {
+      const r = this.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+      let top = r.bottom + 4; if (top + ph > innerHeight - 4 && r.top - ph - 4 > 0) top = r.top - ph - 4;
+      pop.style.left = Math.max(4, Math.min(r.left, innerWidth - pw - 4)) + 'px';
+      pop.style.top = Math.max(4, top) + 'px';
+    };
+    place();
+    const fd = $('.dp-g .on', pop) || $('.dp-g .td', pop); if (fd) fd.focus({ preventScroll: true });
+    this._out = e => { if (!pop.contains(e.target) && !this.contains(e.target)) this.close(); };
+    this._scr = e => { if (!pop.contains(e.target)) this.close(); };
+    document.addEventListener('mousedown', this._out, true);
+    document.addEventListener('scroll', this._scr, true);
+    this._rsz = place;
+    addEventListener('resize', this._rsz);
+  }
+  close() {
+    if (!this._pop) return;
+    this._pop.remove(); this._pop = null;
+    if (WlDt.cur === this) WlDt.cur = null;
+    document.removeEventListener('mousedown', this._out, true);
+    document.removeEventListener('scroll', this._scr, true);
+    removeEventListener('resize', this._rsz);
+  }
+}
+if (!customElements.get('wl-dt')) customElements.define('wl-dt', WlDt);
 
 // normalizacja znak-po-znaku (bez znaków diakrytycznych, małe litery) – zachowuje długość tekstu
 const MARKS = /[\u0300-\u036f]/g, SPECIAL = { 'ł': 'l', 'Ł': 'l', 'ß': 's', 'đ': 'd', 'Đ': 'd', 'ø': 'o', 'Ø': 'o' };
@@ -1320,7 +1549,7 @@ function renderDetail() {
     '<div class="fields">' +
       '<label>' + t('f.ticket') + '<input id="fTicket" value="' + esc(x.ticket) + '"></label>' +
       '<label>' + t('f.tags') + '<input id="fTags" value="' + esc(x.tags.join(', ')) + '" placeholder="' + esc(t('f.tags.ph')) + '"></label>' +
-      '<label>' + t('f.changeDate') + '<input id="fChange" type="datetime-local" value="' + esc(x.changeDate ? x.changeDate.replace(' ', 'T').slice(0, 16) : '') + '"></label>' +
+      '<label>' + t('f.changeDate') + '<wl-dt id="fChange" type="datetime" value="' + esc(x.changeDate ? x.changeDate.replace(' ', 'T').slice(0, 16) : '') + '"></wl-dt></label>' +
       mdField('fDesc', t('f.desc'), x.description, t('f.desc.ph'), 'full') +
     '</div>' +
     '<h3 class="sec">' + t('sec.links') + '</h3><div class="rels">' + rels + '</div>' + chain +
@@ -1458,7 +1687,7 @@ function newTaskModal(linkTo, linkType, cardId) {
     '<h2>' + t('nt.title') + '</h2>' +
     '<label class="f">' + t('nt.titleF') + '<input id="nTitle" autocomplete="off"></label>' +
     '<div class="row2"><label class="f">' + t('f.ticket') + '<input id="nTicket"></label><label class="f">' + t('f.tags') + '<input id="nTags"></label></div>' +
-    '<div class="row2"><label class="f">' + t('f.changeDate') + '<input id="nChange" type="datetime-local"></label><label class="f">' + t('nt.card') + '<select id="nCard">' + cardOpts + '</select></label></div>' +
+    '<div class="row2"><label class="f">' + t('f.changeDate') + '<wl-dt id="nChange" type="datetime"></wl-dt></label><label class="f">' + t('nt.card') + '<select id="nCard">' + cardOpts + '</select></label></div>' +
     '<div class="mdlbl">' + t('f.desc') + '</div>' + mdBar('nDesc') + '<textarea id="nDesc" rows="3" style="width:100%;margin-bottom:10px"></textarea>' +
     '<fieldset><legend>' + t('nt.linkLegend') + '</legend>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select id="nLinkType">' + opts + '</select> <b id="nLinkLbl" class="muted">' + t('nt.notChosen') + '</b> <button class="btn sm" id="nPick">' + t('nt.pick') + '</button> <button class="btn sm" id="nUnlink" title="' + esc(t('link.remove')) + '">×</button></div>' +
@@ -1542,7 +1771,7 @@ function editEventModal(x, ev) {
   let imgs = ev.images.slice();
   const removed = [];
   const { box, close } = modal(
-    '<h2>' + t('ee.title') + '</h2><div class="row2"><label class="f">' + t('ee.time') + '<input type="datetime-local" step="1" id="eTime" value="' + esc(toStr(pt(ev.time)).replace(' ', 'T')) + '"></label>' +
+    '<h2>' + t('ee.title') + '</h2><div class="row2"><label class="f">' + t('ee.time') + '<wl-dt type="datetime" seconds required id="eTime" value="' + esc(toStr(pt(ev.time)).replace(' ', 'T')) + '"></wl-dt></label>' +
     '<label class="f">' + t('ee.type') + '<select id="eType">' + EV_TYPES.map(k => '<option value="' + k + '"' + (k === ev.type ? ' selected' : '') + '>' + EV(k) + '</option>').join('') + '</select></label></div>' +
     '<div class="f mdlbl">' + t('ee.text') + '</div>' + mdBar('eText') + '<textarea id="eText" rows="7" style="width:100%">' + esc(ev.text) + '</textarea><div class="hint" style="margin-bottom:10px">' + t('md.hint') + '</div>' +
     '<div id="eImgs"></div>' +
@@ -1582,7 +1811,7 @@ function staleModal(x) {
     if (def > Date.now()) def = Date.now();
     const { box, close } = modal(
       '<h2>' + t('stale.title') + '</h2><p>' + t('stale.text', { title: '<b>' + esc(x.title) + '</b>', since: '<b>' + fmtDT(run) + '</b>' }) + '</p>' +
-      '<label class="f">' + t('stale.when') + '<input type="datetime-local" id="sTime" value="' + toInput(def) + '"></label>' +
+      '<label class="f">' + t('stale.when') + '<wl-dt type="datetime" required id="sTime" value="' + toInput(def) + '"></wl-dt></label>' +
       '<div class="mbtns"><button class="btn" data-v="keep">' + t('stale.keep') + '</button><button class="btn ok" data-v="done">' + t('stale.done') + '</button><button class="btn primary" data-v="pause">' + t('stale.pause') + '</button></div>',
       { onCancel: () => { close(); res(); } });
     box.addEventListener('click', async e => {
@@ -1950,6 +2179,8 @@ function settingsModal(first) {
       '<div id="sFolder" class="sfolder"><span>' + t('settings.folder') + '</span> <b id="sFolderName"></b> <button class="btn sm" id="sPick">' + t('settings.pickFolder') + '</button><div class="hint">' + t('settings.folderHint') + '</div></div>' +
       '<h3 class="sec">' + t('settings.theme') + '</h3>' + themePicker(savedTheme()) +
       '<h3 class="sec">' + t('settings.language') + '</h3><select id="sLang"><option value="">' + t('lang.auto') + '</option>' + LANG_CODES.map(c => '<option value="' + c + '"' + (savedLang() === c ? ' selected' : '') + '>' + esc(LANGS[c]._name || c) + '</option>').join('') + '</select>' +
+      '<h3 class="sec">' + t('settings.datetime') + '</h3><div class="dtfrow"><label>' + t('settings.dateFmt') + ' <select id="sDateFmt">' + DATE_FMTS.map(f => '<option value="' + f + '"' + (DTF.d === f ? ' selected' : '') + '>' + f + ' (' + dtSample(f, DTF.t).split(' ')[0] + ')</option>').join('') + '</select></label>' +
+      '<label>' + t('settings.timeFmt') + ' <select id="sTimeFmt">' + ['24', '12'].map(f => '<option value="' + f + '"' + (DTF.t === f ? ' selected' : '') + '>' + t('settings.time' + f) + ' (' + dtSample(DTF.d, f).split(' ').slice(1).join(' ') + ')</option>').join('') + '</select></label></div>' +
       '<h3 class="sec">' + t('settings.work') + '</h3><label class="chk"><input type="checkbox" id="sAuto"' + (S.autoPause ? ' checked' : '') + '> ' + t('menu.autoPause') + '</label>' +
       '<div class="mbtns">' + (first ? '' : '<button class="btn" id="sCancel">' + t('common.cancel') + '</button>') + '<button class="btn primary" id="sOk">' + t(first ? 'setup.start' : 'common.save') + '</button></div>',
       { onCancel: () => { if (!first) { applyTheme(themeBefore); close(); res(false); } } });
@@ -1975,6 +2206,9 @@ function settingsModal(first) {
         S.mode = mode; await meta('mode', mode);
         S.autoPause = $('#sAuto', box).checked; await meta('autoPause', S.autoPause); $('#optAutoPause').checked = S.autoPause;
         try { localStorage.setItem('worklog.lang', langAfter); } catch (er) { }
+        const dfA = $('#sDateFmt', box).value, tfA = $('#sTimeFmt', box).value;
+        try { localStorage.setItem('worklog.datefmt', dfA); localStorage.setItem('worklog.timefmt', tfA); } catch (er) { }
+        setDtFormat(dfA, tfA);
         const th = (box.querySelector('input[name=stheme]:checked') || {}).value || 'auto';
         try { localStorage.setItem('worklog.theme', th); } catch (er) { }
         applyTheme(th);
@@ -1986,6 +2220,14 @@ function settingsModal(first) {
       }
     });
   });
+}
+// przykładowa data w danym formacie (podpowiedź w ustawieniach)
+function dtSample(d, tf) {
+  const keep = { d: DTF.d, t: DTF.t };
+  DTF.d = d; DTF.t = tf;
+  const r = fmtDT(new Date(2026, 11, 31, 14, 30).getTime());
+  DTF.d = keep.d; DTF.t = keep.t;
+  return r;
 }
 function detectLangAuto() {
   for (const l of (navigator.languages || [navigator.language || ''])) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS[c]) return c; }
@@ -2129,10 +2371,10 @@ function taskPreview(x) {
 function blockerHtml(b) {
   const open = !b.resolved, o = pt(b.opened), r = pt(b.resolved), id = esc(b.id);
   return '<div class="blk ' + (open ? 'open' : 'res') + '"><div class="blk-h"><span class="blk-ic">' + (open ? '⚠' : '✓') + '</span><div class="blk-t md">' + mdInline(b.text) + '</div><button class="x" data-brm="' + id + '" title="' + esc(t('common.remove')) + '">×</button></div>' +
-    '<div class="blk-m"><label>' + t('k.blk.opened') + ' <input type="datetime-local" data-bo="' + id + '" value="' + toInput(o) + '"></label>' +
+    '<div class="blk-m"><label>' + t('k.blk.opened') + ' <wl-dt type="datetime" required data-bo="' + id + '" value="' + toInput(o) + '"></wl-dt></label>' +
     (b.where ? '<span>' + esc(t('k.blk.at', { where: b.where })) + '</span>' : '') +
     (open ? '<span class="blk-dur">' + esc(t('k.blk.lasting', { d: fmtSpan(Date.now() - o) })) + '</span>'
-          : '<label>' + t('k.blk.resolved') + ' <input type="datetime-local" data-br="' + id + '" value="' + toInput(r) + '"></label><span class="blk-dur">' + esc(t('k.blk.lasted', { d: fmtSpan(Math.max(0, r - o)) })) + '</span>') + '</div>' +
+          : '<label>' + t('k.blk.resolved') + ' <wl-dt type="datetime" required data-br="' + id + '" value="' + toInput(r) + '"></wl-dt></label><span class="blk-dur">' + esc(t('k.blk.lasted', { d: fmtSpan(Math.max(0, r - o)) })) + '</span>') + '</div>' +
     (open ? '<div class="blk-a"><input data-bhow="' + id + '" placeholder="' + esc(t('k.blk.how.ph')) + '"><button class="btn sm ok" data-bres="' + id + '">' + t('k.blk.resolve') + '</button></div>'
           : (b.resolution ? '<div class="blk-res md"><b>' + t('k.blk.how') + ':</b> ' + mdInline(b.resolution) + '</div>' : '') + '<div class="blk-a"><button class="btn sm" data-breopen="' + id + '">' + t('k.blk.reopen') + '</button></div>') +
     '</div>';
@@ -2193,7 +2435,7 @@ function cardModal(c) {
         '<div class="row3" style="margin-top:10px">' +
           '<label class="f">' + t('k.f.state') + '<select id="kCol">' + S.board.cols.map((y, i) => '<option value="' + i + '"' + (i === c.col ? ' selected' : '') + '>' + esc(y.name) + '</option>').join('') + '</select></label>' +
           '<label class="f">' + t('k.f.stage') + '<select id="kStage"><option value="">—</option>' + stOpts.map(y => '<option' + (y === c.stage ? ' selected' : '') + '>' + esc(y) + '</option>').join('') + '</select></label>' +
-          '<label class="f">' + t('k.f.due') + '<input type="date" id="kDue" value="' + esc(c.due) + '"></label>' +
+          '<label class="f">' + t('k.f.due') + '<wl-dt type="date" id="kDue" value="' + esc(c.due) + '"></wl-dt></label>' +
         '</div>' +
         mdField('kDesc', t('f.desc'), c.description, t('k.desc.ph'), '') + '<div style="height:10px"></div>' +
         '<h3 class="sec">' + t('k.sec.links') + '</h3><div class="klinks">' + links + '</div>' +
@@ -2606,7 +2848,7 @@ document.addEventListener('keydown', e => {
   }
   if (e.ctrlKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); if (S.mode === 'browser') exportFile(); else onSaveBtn(); return; }
   if (e.altKey && (e.key === 'n' || e.key === 'N')) { e.preventDefault(); newTaskModal(); return; }
-  if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); if (document.activeElement && /^f[A-Z]/.test(document.activeElement.id || '')) document.activeElement.blur(); doAction(curTask(), 'note'); return; }
+  if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); const ae = document.activeElement, fe = ae && ae.closest ? (ae.closest('wl-dt') || ae) : ae; if (fe && /^f[A-Z]/.test(fe.id || '')) ae.blur(); doAction(curTask(), 'note'); return; }
   const inField = /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
   if (e.key === '/' && !inField) { e.preventDefault(); if (S.view === 'kanban') { $('#kq').focus(); $('#kq').select(); } else { setView('tasks'); $('#q').focus(); $('#q').select(); } }
   if (e.key === 'Escape' && document.activeElement === $('#q')) { $('#q').value = ''; S.q = ''; renderList(); renderDetail(); }

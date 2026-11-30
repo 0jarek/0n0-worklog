@@ -5,6 +5,13 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.7.0 – 2026-11-30
+- **Date and time format** in Settings: date `DD.MM.YYYY` (default), `DD/MM/YYYY`, `DD-MM-YYYY`,
+  `YYYY-MM-DD`, `MM/DD/YYYY`; time 24-hour (default) or 12-hour (AM/PM). Applies to the whole interface.
+- Own date/time field with a calendar instead of the browser's native one (whose format depended on
+  the browser's language, e.g. MM/DD/YYYY with AM/PM): type the date in the chosen format or pick it
+  from the calendar (Alt+↓); buttons Now/Today, Clear, OK.
+
 ## 0.6.2 – 2026-11-29
 - Prepared for GitHub: README (EN/PL) with screenshots, MIT license, demo data
   `demo/demo-en.json` and `demo/demo-pl.json`, `index.html` for GitHub Pages.

@@ -3,6 +3,13 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.7.0 – 2026-11-30
+- **Format daty i godziny** w Ustawieniach: data `DD.MM.YYYY` (domyślnie), `DD/MM/YYYY`, `DD-MM-YYYY`,
+  `YYYY-MM-DD`, `MM/DD/YYYY`; godzina 24-godzinna (domyślnie) lub 12-godzinna (AM/PM). Dotyczy całego interfejsu.
+- Własne pole daty i godziny z kalendarzem zamiast natywnego pola przeglądarki (którego format zależał
+  od języka przeglądarki, np. MM/DD/YYYY z AM/PM): datę wpisuje się w wybranym formacie albo wybiera
+  z kalendarza (Alt+↓); przyciski Teraz/Dziś, Wyczyść, OK.
+
 ## 0.6.2 – 2026-11-29
 - Przygotowanie do publikacji na GitHubie: README (EN/PL) ze zrzutami ekranu, licencja MIT,
   przykładowe dane `demo/demo-en.json` i `demo/demo-pl.json`, `index.html` dla GitHub Pages.
