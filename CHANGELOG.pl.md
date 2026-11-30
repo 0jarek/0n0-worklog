@@ -3,7 +3,13 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
-## 0.9.9 – w przygotowaniu (nightly)
+## 0.10.0 – 2026-11-30
+Instalacja jako aplikacja, nowa ikona i runda wzmocnienia bezpieczeństwa (po zewnętrznym przeglądzie kodu).
+Najważniejsze: **instalacja jako aplikacja** z uruchamianiem bez internetu · **nowa ikona** · **Content-Security-Policy**
+(brak połączeń na zewnątrz) · **kopia przed importem** · **bezpieczne linki do plików / udziałów sieciowych**
+(kopiowane, nie otwierane) · **bezpieczne otwieranie załączników** · sprawdzanie importowanych danych.
+Szczegóły według wersji testowych poniżej.
+
 ### 0.9.9-nightly.3 – 2026-11-30 · wzmocnienie bezpieczeństwa, część 2 + instalacja jako aplikacja
 - **Instalacja jako aplikacja** (⋯ → *Zainstaluj jako aplikację…*): ze strony https://worklog.0n0.pl w Chrome / Edge
   WorkLog dostaje własne okno, ikonę na pasku zadań i uruchamia się bez internetu (`manifest.webmanifest` + `sw.js`,

@@ -5,7 +5,12 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
-## 0.9.9 – unreleased (nightly)
+## 0.10.0 – 2026-11-30
+Install as an app, new icon and a security hardening round (prompted by an external code review).
+Highlights: **install as an app** with offline start · **new icon** · **Content-Security-Policy** (no connections
+to the outside) · **backup before import** · **safe links to files / network shares** (copied, not opened) ·
+**safe attachment opening** · validation of imported data. Details per test build below.
+
 ### 0.9.9-nightly.3 – 2026-11-30 · security hardening, part 2 + app install
 - **Install as an app** (⋯ → *Install as an app…*): from https://worklog.0n0.pl in Chrome / Edge WorkLog gets its own
   window, a taskbar icon and starts offline (`manifest.webmanifest` + `sw.js`, which caches only the app files;
