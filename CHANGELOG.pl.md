@@ -3,7 +3,9 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
-## 0.10.4 – w przygotowaniu (nightly)
+## 0.10.4 – 2026-12-01
+Poprawka: szkic pola notatki i „inna godzina zdarzenia” są osobne dla każdego zadania.
+
 ### 0.10.4-nightly.1 – 2026-12-01
 - **Poprawka: pole notatki pod osią czasu jest teraz osobne dla każdego zadania.** Wpisany tekst, wklejone zrzuty
   i opcja „inna godzina zdarzenia” zostawały po przełączeniu na inne zadanie – przez co notatka albo Start/Pauza mogły

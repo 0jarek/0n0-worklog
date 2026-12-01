@@ -5,7 +5,9 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
-## 0.10.4 – unreleased (nightly)
+## 0.10.4 – 2026-12-01
+Fix: the note box draft and "different event time" are kept per task.
+
 ### 0.10.4-nightly.1 – 2026-12-01
 - **Fix: the note box under the timeline is now separate for every task.** Its text, pasted screenshots and the
   "different event time" option used to stay when switching to another task – so a note or a Start/Pause could be
