@@ -141,7 +141,9 @@ window.WORKLOG_LANG.de = {
   'composer.shot': 'Screenshot',
   'composer.shot.tip': 'Bildschirm oder Fenster aufnehmen (der Browser fragt, was geteilt wird)',
   'composer.otherTime': 'andere Ereigniszeit',
-  'composer.otherTime.tip': 'Start/Pause nicht rechtzeitig geklickt? Tatsächliche Zeit einstellen',
+  'composer.otherTime.tip': "Vergessen, rechtzeitig zu klicken? Anhaken und die richtige Uhrzeit setzen – die nächste Aktion (Notiz hinzufügen, Start/Fortsetzen, Pause, Abschließen, Abbrechen) wird mit dieser Zeit statt jetzt gespeichert.",
+  'composer.otherTime.hint': "⏱ Die nächste Aktion (Notiz, Start/Fortsetzen, Pause, Abschließen) wird mit {time} gespeichert, nicht jetzt.",
+  'composer.otherTime.pick': "⏱ Lege die Uhrzeit fest, mit der die nächste Aktion gespeichert wird.",
 
   'act.selectTask': 'Wähle eine Aufgabe.',
   'act.alreadyRunning': 'Die Aufgabe läuft bereits.',

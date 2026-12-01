@@ -156,6 +156,8 @@ header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(
 #btnPad .pcount{display:inline-block;min-width:16px;padding:0 4px;border-radius:8px;background:var(--acc);color:var(--onacc);font-size:11px;line-height:16px;text-align:center}
 .drn .drprev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46ch}
 .drn{align-items:center}
+#composer.timed #cText{border-color:var(--pause);box-shadow:0 0 0 2px var(--pausebg)}
+.ctimehint{margin-top:6px;padding:5px 10px;border-radius:6px;background:var(--pausebg);color:var(--pause);font-size:13px;font-weight:600}
 /* Cofnij + kosz */
 #undo{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);display:flex;align-items:center;gap:10px;background:var(--toast);color:#fff;padding:7px 8px 7px 16px;border-radius:9px;font-size:13px;z-index:72;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #undo.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
@@ -681,6 +683,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
         <label class="chk hint" data-i18n-title="composer.otherTime.tip"><input type="checkbox" id="cTimeOn"> <span data-i18n="composer.otherTime"></span></label>
         <wl-dt type="datetime" id="cTime" required disabled></wl-dt>
       </div>
+      <div class="ctimehint" id="cTimeHint" hidden></div>
     </div>
   </main>
 </section>
@@ -746,7 +749,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.3';
+const APP_VERSION = '0.10.4-nightly.1';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1329,7 +1332,7 @@ const S = {
   cur: null, view: 'tasks', q: '', flt: 'open', kq: '', kArch: false, kBlk: false,
   pending: [], dirty: false, changeNo: 0, dir: null, autoPause: true, deleted: [],
   mode: 'hybrid', lastSync: '', lastSaveAt: 0, needConnect: false, conflict: false, saving: false, lastExport: 0,
-  dayMs: dayStart(Date.now()), modal: null, recurring: [], absences: [], notes: [], trash: [], templates: [], calMode: (() => { try { return localStorage.getItem('worklog.calmode') === 'month' ? 'month' : 'week'; } catch (e) { return 'week'; } })(), calMs: Date.now(), holidays: null, autosave: { folder: 300, hybrid: 600 }, dirtySince: 0,
+  dayMs: dayStart(Date.now()), modal: null, recurring: [], absences: [], notes: [], trash: [], drafts: {}, templates: [], calMode: (() => { try { return localStorage.getItem('worklog.calmode') === 'month' ? 'month' : 'week'; } catch (e) { return 'week'; } })(), calMs: Date.now(), holidays: null, autosave: { folder: 300, hybrid: 600 }, dirtySince: 0,
   ready: false, inactive: false, lockedBy: null
 };
 const rev = new Map(), infoCache = new Map(), hayCache = new Map(), urlCache = new Map();
@@ -1548,10 +1551,40 @@ function renderPending() {
     (p.url ? '<img src="' + p.url + '" alt="">' : '<span class="fchip"><span class="fext">' + esc(extLabel(p.name)) + '</span><span class="fname">' + esc(p.name) + '</span><small>' + fmtSize(p.blob.size) + '</small></span>') +
     '<button data-rmp="' + i + '" title="' + esc(t('common.remove')) + '">×</button></div>').join('');
 }
-let draftTimer = 0;
+/* Szkic pola notatki – osobno dla każdego zadania (tekst, załączniki, „inna godzina zdarzenia”), meta 'drafts'.
+   composerSync() przy pokazaniu innego zadania odkłada szkic bieżącego i wczytuje szkic nowego. */
+let draftTimer = 0, draftFor = null;
+function draftFromComposer() {
+  const d = { text: $('#cText').value, imgs: S.pending.map(p => ({ blob: p.blob, name: p.name })), timeOn: $('#cTimeOn').checked, time: $('#cTime').value || '' };
+  return d.text.trim() || d.imgs.length || d.timeOn ? d : null;
+}
+function persistDrafts() { clearTimeout(draftTimer); draftTimer = setTimeout(() => meta('drafts', S.drafts), 400); }
 function saveDraft() {
-  clearTimeout(draftTimer);
-  draftTimer = setTimeout(() => meta('draft', { text: $('#cText').value, imgs: S.pending.map(p => ({ blob: p.blob, name: p.name })) }), 400);
+  if (!draftFor) return;
+  const d = draftFromComposer();
+  if (d) S.drafts[draftFor] = d; else delete S.drafts[draftFor];
+  persistDrafts();
+}
+function composerSync(id) {
+  if (draftFor === id) return;
+  if (draftFor) { const d = draftFromComposer(); if (d) S.drafts[draftFor] = d; else delete S.drafts[draftFor]; }
+  S.pending.forEach(p => p.url && URL.revokeObjectURL(p.url)); S.pending = [];
+  draftFor = id;
+  const d = (id && S.drafts[id]) || null;
+  $('#cText').value = d ? d.text || '' : '';
+  if (d) for (const im of (d.imgs || [])) if (im.blob) S.pending.push({ blob: im.blob, name: im.name, url: /^image\//.test(im.blob.type || '') ? URL.createObjectURL(im.blob) : '' });
+  $('#cTimeOn').checked = !!(d && d.timeOn);
+  $('#cTime').disabled = !$('#cTimeOn').checked;
+  if ($('#cTimeOn').checked) $('#cTime').value = d.time || toInput(Date.now());
+  renderPending(); timeHint();
+  persistDrafts();
+}
+// wyraźna informacja, że następna akcja zapisze się z inną godziną
+function timeHint() {
+  const on = $('#cTimeOn').checked, ms = on && $('#cTime').value ? pt($('#cTime').value) : NaN, el = $('#cTimeHint');
+  $('#composer').classList.toggle('timed', on);
+  el.hidden = !on;
+  if (on) el.textContent = isNaN(ms) ? t('composer.otherTime.pick') : t('composer.otherTime.hint', { time: (dayStart(ms) === dayStart(Date.now()) ? '' : fmtD(ms) + ' ') + fmtTimeF(ms) });
 }
 async function captureScreen() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) return toast(t('shot.unsupported'), true);
@@ -1581,8 +1614,8 @@ function clearComposer() {
   $('#cText').value = '';
   S.pending.forEach(p => p.url && URL.revokeObjectURL(p.url)); S.pending = [];
   renderPending();
-  $('#cTimeOn').checked = false; $('#cTime').disabled = true;
-  idb.del('meta', 'draft').catch(() => {});
+  $('#cTimeOn').checked = false; $('#cTime').disabled = true; timeHint();
+  if (draftFor) { delete S.drafts[draftFor]; persistDrafts(); }
 }
 async function pauseOthers(x, ms) {
   for (const o of S.tasks.values()) {
@@ -1712,11 +1745,11 @@ function statsHtml(x) {
 function renderDetail() {
   const x = curTask(), dc = $('#dcontent');
   if (!x) {
-    $('#composer').hidden = true;
+    $('#composer').hidden = true; composerSync(null);
     dc.innerHTML = '<div class="empty" style="padding-top:60px"><h2 style="color:var(--fg)">' + APP_NAME + '</h2>' + t('detail.emptyHtml') + '</div>';
     return;
   }
-  $('#composer').hidden = false;
+  $('#composer').hidden = false; composerSync(x.id);
   const i = info(x), terms = parseQuery(S.q).hl;
   const A = (act, label, cls, tip) => '<button class="btn ' + (cls || '') + '" data-act="' + act + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + label + '</button>';
   let acts = '';
@@ -3949,7 +3982,8 @@ $('#cFile').addEventListener('click', () => $('#fileImg').click());
 $('#fileImg').addEventListener('change', e => { for (const f of e.target.files) addPending(f, f.name); e.target.value = ''; });
 $('#cShot').addEventListener('click', captureScreen);
 $('#cText').addEventListener('input', saveDraft);
-$('#cTimeOn').addEventListener('change', e => { $('#cTime').disabled = !e.target.checked; if (e.target.checked) { $('#cTime').value = toInput(Date.now()); $('#cTime').focus(); } });
+$('#cTimeOn').addEventListener('change', e => { $('#cTime').disabled = !e.target.checked; if (e.target.checked) { $('#cTime').value = toInput(Date.now()); $('#cTime').focus(); } timeHint(); saveDraft(); });
+$('#cTime').addEventListener('change', () => { timeHint(); saveDraft(); });
 $('#pending').addEventListener('click', e => {
   const b = e.target.closest('[data-rmp]');
   if (b) { const [p] = S.pending.splice(+b.dataset.rmp, 1); if (p.url) URL.revokeObjectURL(p.url); renderPending(); saveDraft(); return; }
@@ -4808,8 +4842,12 @@ async function init() {
   $('#optAutoPause').checked = S.autoPause;
   const cur = await idb.get('meta', 'cur');
   S.cur = S.tasks.has(cur) ? cur : (([...S.tasks.values()].find(x => info(x).st === 'running') || {}).id || null);
-  const draft = await idb.get('meta', 'draft');
-  if (draft) { $('#cText').value = draft.text || ''; for (const im of (draft.imgs || [])) if (im.blob) S.pending.push({ blob: im.blob, name: im.name, url: /^image\//.test(im.blob.type || '') ? URL.createObjectURL(im.blob) : '' }); renderPending(); }
+  const dr = await idb.get('meta', 'drafts');
+  S.drafts = dr && typeof dr === 'object' && !Array.isArray(dr) ? dr : {};
+  const old = await idb.get('meta', 'draft'); // do 0.10.3: jeden wspólny szkic – trafia do bieżącego zadania
+  if (old) { if (S.cur && !S.drafts[S.cur] && ((old.text || '').trim() || (old.imgs || []).length)) S.drafts[S.cur] = { text: old.text || '', imgs: old.imgs || [], timeOn: false, time: '' }; await idb.del('meta', 'draft'); await meta('drafts', S.drafts); }
+  for (const id of Object.keys(S.drafts)) if (!S.tasks.has(id)) delete S.drafts[id];
+  draftFor = null; // szkic zostanie wczytany przy pierwszym renderDetail
   if (S.mode === 'folder' && S.dir && (await permState(S.dir)) !== 'granted') S.needConnect = true;
   if (S.mode === 'hybrid' && S.dir) { if ((await permState(S.dir)) === 'granted') S.hybridAuto = true; else S.needConnect = true; }
   renderAll(); padRender();

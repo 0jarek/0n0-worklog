@@ -3,6 +3,16 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.10.4 – w przygotowaniu (nightly)
+### 0.10.4-nightly.1 – 2026-12-01
+- **Poprawka: pole notatki pod osią czasu jest teraz osobne dla każdego zadania.** Wpisany tekst, wklejone zrzuty
+  i opcja „inna godzina zdarzenia” zostawały po przełączeniu na inne zadanie – przez co notatka albo Start/Pauza mogły
+  trafić do złego zadania lub z nieaktualną godziną. Każde zadanie ma teraz własny szkic (także po przeładowaniu);
+  po powrocie do zadania szkic wraca. Szkic ze starszych wersji trafia do zadania, które było wybrane.
+- „Inna godzina zdarzenia” jest teraz wyjaśniona: po zaznaczeniu pole notatki dostaje bursztynową ramkę, a pod nim
+  pojawia się „Następna akcja (notatka, Start/Wznów, Pauza, Zakończ) zostanie zapisana z godziną 09:05, a nie teraz”.
+  Po wykonaniu akcji opcja sama się wyłącza, jak dotąd.
+
 ## 0.10.3 – 2026-12-01
 Kosz z cofaniem, powiadomienia, kalendarz tygodniowy i miesięczny, paleta poleceń, szablony zadań i automatyczne kopie w folderze.
 

@@ -143,7 +143,9 @@ window.WORKLOG_LANG.en = {
   'composer.shot': 'Screenshot',
   'composer.shot.tip': 'Capture a screen or window (the browser asks what to share)',
   'composer.otherTime': 'different event time',
-  'composer.otherTime.tip': 'Forgot to click Start/Pause on time? Set the actual time',
+  'composer.otherTime.tip': "Forgot to click in time? Tick this and set the right time – the next action (Add note, Start/Resume, Pause, Finish, Cancel) is recorded with that time instead of now.",
+  'composer.otherTime.hint': "⏱ The next action (note, Start/Resume, Pause, Finish) will be recorded at {time}, not now.",
+  'composer.otherTime.pick': "⏱ Set the time the next action should be recorded with.",
 
   'act.selectTask': 'Select a task.',
   'act.alreadyRunning': 'The task is already running.',

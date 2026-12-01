@@ -5,6 +5,16 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.10.4 – unreleased (nightly)
+### 0.10.4-nightly.1 – 2026-12-01
+- **Fix: the note box under the timeline is now separate for every task.** Its text, pasted screenshots and the
+  "different event time" option used to stay when switching to another task – so a note or a Start/Pause could be
+  recorded in the wrong task or with an old time. Each task now keeps its own draft (also across reloads); switching
+  back brings it back. A draft from older versions goes to the task that was selected.
+- "Different event time" is now explained: when ticked, the note box gets an amber frame and a line says
+  "The next action (note, Start/Resume, Pause, Finish) will be recorded at 09:05, not now". After the action the option
+  switches itself off, as before.
+
 ## 0.10.3 – 2026-12-01
 Trash with undo, notifications, week/month calendar, command palette, task templates and automatic folder backups.
 

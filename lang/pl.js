@@ -143,7 +143,9 @@ window.WORKLOG_LANG.pl = {
   'composer.shot': 'Zrzut ekranu',
   'composer.shot.tip': 'Przechwyć ekran lub okno (przeglądarka zapyta, co udostępnić)',
   'composer.otherTime': 'inna godzina zdarzenia',
-  'composer.otherTime.tip': 'Gdy zapomnisz kliknąć Start/Pauzę na czas – ustaw właściwą godzinę',
+  'composer.otherTime.tip': "Gdy zapomnisz kliknąć na czas: zaznacz i ustaw właściwą godzinę – następna akcja (Dodaj notatkę, Start/Wznów, Pauza, Zakończ, Anuluj) zapisze się z tą godziną zamiast z bieżącą.",
+  'composer.otherTime.hint': "⏱ Następna akcja (notatka, Start/Wznów, Pauza, Zakończ) zostanie zapisana z godziną {time}, a nie teraz.",
+  'composer.otherTime.pick': "⏱ Ustaw godzinę, z którą ma się zapisać następna akcja.",
 
   'act.selectTask': 'Wybierz zadanie.',
   'act.alreadyRunning': 'Zadanie już jest w toku.',
