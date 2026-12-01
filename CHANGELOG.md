@@ -5,7 +5,9 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
-## 0.10.3 – unreleased (nightly)
+## 0.10.3 – 2026-12-01
+Trash with undo, notifications, week/month calendar, command palette, task templates and automatic folder backups.
+
 ### 0.10.3-nightly.1 – 2026-11-30 · trash, notifications, calendar, command palette, templates, automatic backups
 - **Trash with undo**: deleting a task, a Kanban card or a drawer note no longer asks for confirmation – it moves the item
   to ⋯ → **Trash** for 30 days and shows an **Undo** bar (also **Ctrl+Z** outside text fields). Restoring a card links it

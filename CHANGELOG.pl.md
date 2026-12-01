@@ -3,7 +3,9 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
-## 0.10.3 – w przygotowaniu (nightly)
+## 0.10.3 – 2026-12-01
+Kosz z cofaniem, powiadomienia, kalendarz tygodniowy i miesięczny, paleta poleceń, szablony zadań i automatyczne kopie w folderze.
+
 ### 0.10.3-nightly.1 – 2026-11-30 · kosz, powiadomienia, kalendarz, paleta poleceń, szablony, automatyczne kopie
 - **Kosz z cofaniem**: usunięcie zadania, karty Kanban albo notatki z szuflady nie pyta już o potwierdzenie – element
   trafia na 30 dni do ⋯ → **Kosz**, a na dole pojawia się pasek **Cofnij** (także **Ctrl+Z** poza polami tekstowymi).
