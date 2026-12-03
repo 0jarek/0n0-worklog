@@ -5,6 +5,22 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.10.5-nightly.5 – 2026-12-03
+- **📚 Knowledge base** – a new tab: articles in a **folder tree** (subfolders, drag & drop of folders and articles,
+  renaming, deleting a folder moves its content one level up), tags, Markdown content (clickable ☐ too), attachments
+  (button, drag & drop, Ctrl+V), fast accent-insensitive search, trash with undo.
+- **Straight from your work**: the "📚 To knowledge base" button on a task (description + notes + attachments), on a Kanban
+  card (description, resolved blockers, notes) and on a resolved blocker (problem + solution), and 📚 on a timeline note.
+  The article remembers its source (a link to the task / card), and the task and card show "In the knowledge base: …".
+- **"Maybe this happened before"** – when you create a new task, similar knowledge base articles are suggested.
+- **Import / export** in the format shared with the upcoming standalone **Recall** app: a JSON package (with attachments)
+  or Markdown in a ZIP (plain .md files in folders), the whole base or the current folder only. Import adds articles –
+  new ones are added, existing ones only updated by a newer version. Format: `kb/FORMAT.md`, shared code: `kb/kb-core.js`.
+- The knowledge base is in the command palette (Ctrl+P) and is saved with the journal (`data.json`, key `kb`).
+- A file saved by an older version (without the knowledge base and "Waiting for") no longer wipes that data on load –
+  important because worklog.0n0.pl and worklog.0n0.pl/night share the same data.
+- In a narrower window the header becomes compact (narrower tabs, notepad icon only) instead of wrapping to two lines.
+
 ## 0.10.5-nightly.4 – 2026-12-03
 - **⏳ Waiting for…** – things you are waiting for (e.g. "Smith – approval of the migration window") on a task and on
   a Kanban card: from whom, what, an optional due date. Each row shows how long you have been waiting and how long until

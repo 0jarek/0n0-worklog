@@ -117,6 +117,11 @@ header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(
 .tabs{display:flex;gap:2px;background:var(--bg);border-radius:8px;padding:2px}
 .tabs button{border:0;background:none;padding:4px 12px;border-radius:6px;cursor:pointer}
 .tabs button.on{background:var(--panel);box-shadow:var(--shadow);font-weight:600}
+header.compact .tabs button{padding:4px 7px}
+header.compact #btnPad .bl{display:none}
+header.compact #running{min-width:60px}
+header.compact2 .brand .ver{display:none}
+header.compact2 .btn{padding-left:9px;padding-right:9px}
 #running{display:flex;gap:6px;flex-wrap:wrap;min-width:110px;flex:4 1 0}
 .runchip{display:inline-flex;align-items:center;gap:6px;background:var(--runbg);color:var(--run);border-radius:999px;padding:2px 10px;cursor:pointer;font-size:13px;max-width:min(360px,100%);min-width:0;box-sizing:border-box}
 .runchip b{font-variant-numeric:tabular-nums}
@@ -289,7 +294,7 @@ details.chain li{padding:2px 0}
 details.chain li.me{font-weight:600}
 details.chain .dot{display:inline-block;margin:0 6px 0 0;width:8px;height:8px;vertical-align:middle}
 .tld{font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--line)}
-.ev{display:grid;grid-template-columns:48px 118px minmax(0,1fr) 26px;gap:8px;padding:5px 4px;border-radius:6px;align-items:start}
+.ev{display:grid;grid-template-columns:48px 118px minmax(0,1fr) auto;gap:8px;padding:5px 4px;border-radius:6px;align-items:start}
 .ev:hover{background:var(--hover)}
 .et{font-variant-numeric:tabular-nums;color:var(--muted);padding-top:1px}
 .eb{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;justify-self:start;background:var(--todobg);color:var(--todo)}
@@ -301,6 +306,49 @@ details.chain .dot{display:inline-block;margin:0 6px 0 0;width:8px;height:8px;ve
 .etx{white-space:pre-wrap;overflow-wrap:anywhere}
 .eedit{border:0;background:none;cursor:pointer;color:var(--muted);opacity:0;padding:0}
 .ev:hover .eedit{opacity:1}
+.ebtns{display:flex;gap:6px}
+#vKB{display:grid;grid-template-columns:minmax(220px,280px) minmax(240px,340px) minmax(0,1fr)}
+.kbtree{flex:1;overflow:auto;padding:6px 0 16px}
+.kbf{display:flex;align-items:center;gap:4px;padding:4px 8px 4px calc(6px + var(--d,0) * 16px);cursor:pointer;border-left:3px solid transparent;user-select:none;font-size:14px}
+.kbf:hover{background:var(--hover)}
+.kbf.sel{background:var(--accbg);border-left-color:var(--acc)}
+.kbf .tw{width:16px;text-align:center;color:var(--muted);flex:none}
+.kbf .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kbf .n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kbf .fa{display:none;gap:1px}
+.kbf:hover .fa{display:flex}
+.kbf .fa button{border:0;background:none;cursor:pointer;padding:0 3px;color:var(--muted);font-size:13px}
+.kbf .fa button:hover{color:var(--acc)}
+.kbf.drop{outline:2px dashed var(--acc);outline-offset:-2px}
+.kbf.special .nm{font-weight:600}
+.kbfoot{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}
+.kblist{border-right:1px solid var(--line);overflow:auto;min-height:0}
+.kblh{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+.kblh .crumb{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kbi{padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer;border-left:3px solid transparent}
+.kbi:hover{background:var(--hover)}
+.kbi.sel{background:var(--accbg);border-left-color:var(--acc)}
+.kbi small{color:var(--muted);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kbart{overflow:auto;min-height:0;padding:16px 22px 30px;min-width:0}
+.kbcrumb{font-size:12px;color:var(--muted);margin-bottom:4px}
+.kbcrumb a{color:var(--muted)}
+.kbtitle{margin:0;font-size:21px;flex:1;min-width:0;overflow-wrap:anywhere}
+.kbtags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 4px}
+.kbtag{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accbg);color:var(--acc);cursor:pointer}
+.kbmeta{font-size:12px;color:var(--muted);margin:6px 0 12px}
+.kbbody{font-size:14.5px;line-height:1.55}
+.kbedit .f{display:block;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.kbedit .f input,.kbedit .f select{width:100%;display:block;margin-top:3px;color:var(--fg)}
+.kbrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kbedit textarea{width:100%;min-height:300px}
+.kbrefs{font-size:13px}
+.kbrefs a{margin-right:10px}
+.kbsim{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:6px 10px;margin:-2px 0 10px;font-size:13px;background:var(--panel)}
+.kbsim>b{display:block;color:var(--muted);font-weight:600;margin-bottom:4px}
+.kbsim details{margin:2px 0}
+.kbsim summary{cursor:pointer}
+.kbsim .md{max-height:180px;overflow:auto;padding:4px 0 4px 14px;color:var(--fg)}
+.kbio{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .shots{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .shots img{height:86px;max-width:220px;object-fit:cover;border-radius:5px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
 .shots img.missing{width:120px;background:var(--hover)}
@@ -647,11 +695,12 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 <script src="lang/it.js"></script>
 <script src="lang/es.js"></script>
 <script src="lang/fr.js"></script>
+<script src="kb/kb-core.js"></script>
 </head>
 <body>
 <header>
   <div class="brand" id="brand"><span class="logo"><span class="org">0n0</span>/worklog<span class="cur">_</span></span><small data-i18n="app.tagline"></small><span class="ver" id="ver"></span></div>
-  <nav class="tabs"><button data-view="tasks" class="on" data-i18n="tab.tasks"></button><button data-view="kanban" data-i18n="tab.kanban"></button><button data-view="cal" data-i18n="tab.cal"></button><button data-view="day" data-i18n="tab.day"></button></nav>
+  <nav class="tabs"><button data-view="tasks" class="on" data-i18n="tab.tasks"></button><button data-view="kanban" data-i18n="tab.kanban"></button><button data-view="cal" data-i18n="tab.cal"></button><button data-view="day" data-i18n="tab.day"></button><button data-view="kb" data-i18n="tab.kb"></button></nav>
   <div id="running"></div>
   <div class="spacer"></div>
   <button class="btn primary" id="btnNew" data-i18n="btn.newTask" data-i18n-title="btn.newTask.tip"></button>
@@ -750,6 +799,17 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
   </div>
 </section>
 
+<section id="vKB" class="view" hidden>
+  <aside class="side kbside">
+    <div class="sidehead"><input id="kbQ" type="search" data-i18n-ph="kb.search" autocomplete="off"></div>
+    <div class="kbtree" id="kbTree"></div>
+    <div class="kbfoot"><button class="btn sm" id="kbNewF" data-i18n="kb.newFolder"></button><span class="spacer"></span><button class="btn sm" id="kbIO" data-i18n="kb.io"></button></div>
+  </aside>
+  <div class="kblist" id="kbList"></div>
+  <main class="kbart" id="kbArt"></main>
+  <input type="file" id="kbFileIn" multiple hidden>
+  <input type="file" id="kbImpIn" multiple accept=".json,.md,.markdown,.txt,.zip,application/json,text/markdown,application/zip" hidden>
+</section>
 <section id="vCal" class="view" hidden>
   <div class="calbar">
     <button class="btn" id="cPrev" data-i18n-title="cal.prev">‹</button>
@@ -779,7 +839,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.5-nightly.4';
+const APP_VERSION = '0.10.5-nightly.5';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1807,6 +1867,7 @@ function renderDetail() {
   acts += '<div class="dd"><button class="btn" data-dd>' + t('btn.newLinked') + '</button><div class="ddm" hidden>' +
     LINK_KEYS.map(k => '<button data-newlink="' + k + '">' + LK(k, 'short') + '</button>').join('') + '</div></div>';
   acts += A('recur', '🔁 ' + t('rr.fromTask'), '', t('rr.fromTask.tip'));
+  acts += A('kb', t('kb.toKb'), '', t('kb.fromTask.tip'));
   acts += '<span class="spacer"></span>' + A('delete', t('btn.delete'), 'danger', t('btn.delete.tip'));
   const rtp = x.recur && S.recurring.find(r => r.id === x.recur.id);
   const recurInfo = x.recur ? '<div class="recinfo">🔁 ' + t('rr.instanceOf', { d: fmtD(pt(x.recur.date)) }) + ' ' + (rtp ? '<a href="#" data-act="recuredit">' + esc(rtp.title) + '</a> <span class="muted">(' + esc(rrDesc(rtp)) + ')</span>' : '<i>' + t('rr.templateDeleted') + '</i>') + '</div>' : '';
@@ -1837,7 +1898,7 @@ function renderDetail() {
       const ms = pt(e.time), d = ymd(ms);
       if (d !== lastDay) { tl += '<div class="tld">' + esc(fmtDay(ms)) + '</div>'; lastDay = d; }
       tl += '<div class="ev e-' + esc(e.type) + '" data-ev="' + esc(e.id) + '"><div class="et">' + fmtHM(ms) + '</div><div class="eb">' + esc(EV(e.type)) + '</div><div class="ex">' +
-        (evText(e) ? '<div class="etx md' + (e.sys ? ' sys' : '') + '"' + (e.sys ? '' : ' data-mdtask="' + esc(x.id) + '" data-mdev="' + esc(e.id) + '"') + '>' + md(evText(e)) + '</div>' : '') + shotsHtml(e.images) + '</div><button class="eedit" data-edit="' + esc(e.id) + '" title="' + esc(t('tl.edit')) + '">✎</button></div>';
+        (evText(e) ? '<div class="etx md' + (e.sys ? ' sys' : '') + '"' + (e.sys ? '' : ' data-mdtask="' + esc(x.id) + '" data-mdev="' + esc(e.id) + '"') + '>' + md(evText(e)) + '</div>' : '') + shotsHtml(e.images) + '</div><span class="ebtns">' + (!e.sys && (evText(e) || e.images.length) ? '<button class="eedit" data-kbev="' + esc(e.id) + '" title="' + esc(t('kb.fromEv.tip')) + '">📚</button>' : '') + '<button class="eedit" data-edit="' + esc(e.id) + '" title="' + esc(t('tl.edit')) + '">✎</button></span></div>';
     }
   }
 
@@ -1852,7 +1913,7 @@ function renderDetail() {
       mdField('fDesc', t('f.desc'), x.description, t('f.desc.ph'), 'full') +
     '</div>' +
     '<h3 class="sec">' + t('sec.links') + '</h3><div class="rels">' + rels + '</div>' + chain +
-    taskCardsHtml(x) + waitsHtml(x) +
+    taskCardsHtml(x) + kbRefsHtml(x.id) + waitsHtml(x) +
     '<h3 class="sec">' + t('sec.timeline') + '</h3><div id="timeline">' + tl + '</div>';
   hydrate(dc);
   if (terms.length) $$('.md', dc).forEach(el => hlDom(el, terms));
@@ -1869,6 +1930,7 @@ function renderAll() {
   if (S.view === 'day') renderDay();
   if (S.view === 'kanban') renderBoard();
   if (S.view === 'cal') renderCal();
+  if (S.view === 'kb') renderKB();
 }
 
 /* =========================================================================
@@ -1991,7 +2053,7 @@ function newTaskModal(linkTo, linkType, cardId, pre) {
   const { box, close } = modal(
     '<h2>' + t('nt.title') + '</h2>' +
     (S.templates.length ? '<label class="f">' + t('tpl.pick') + '<select id="nTpl">' + tplOptions(pre && pre.tpl) + '</select></label>' : '') +
-    '<label class="f">' + t('nt.titleF') + '<input id="nTitle" autocomplete="off"></label>' +
+    '<label class="f">' + t('nt.titleF') + '<input id="nTitle" autocomplete="off"></label><div id="nSim" class="kbsim" hidden></div>' +
     '<div class="row2"><label class="f">' + t('f.ticket') + '<input id="nTicket"></label><label class="f">' + t('f.tags') + '<input id="nTags"></label></div>' +
     '<div class="row2"><label class="f">' + t('f.changeDate') + '<wl-dt id="nChange" type="datetime"></wl-dt></label><label class="f">' + t('nt.card') + '<select id="nCard">' + cardOpts + '</select></label></div>' +
     '<div class="mdlbl">' + t('f.desc') + '</div>' + mdBar('nDesc') + '<textarea id="nDesc" rows="3" style="width:100%;margin-bottom:10px"></textarea>' +
@@ -2289,6 +2351,7 @@ function buildData() {
     recurring: S.recurring,
     absences: S.absences,
     notes: S.notes,
+    kb: S.kb,
     templates: S.templates,
     trash: S.trash,
     settings: { holidays: S.holidays, autosave: S.autosave },
@@ -2574,6 +2637,7 @@ function diffSummary(remote) {
   cmp(S.tasks, rt, x => x.title || '—');
   cmp(S.cards, rc, c => '▦ ' + (c.title || '—'));
   cmp(new Map(S.notes.map(n => [n.id, n])), new Map(normalizeNotes(remote.notes).map(n => [n.id, n])), n => '🗄 ' + (n.title || n.text.slice(0, 40) || '—'));
+  cmp(new Map(S.kb.articles.map(a => [a.id, a])), new Map(WLKB.normalize(remote.kb).articles.map(a => [a.id, a])), a => '📚 ' + a.title);
   return { there, here };
 }
 async function backupConflict(dir, data, who) {
@@ -2598,15 +2662,18 @@ async function conflictChoice(dir, remote) {
 async function replaceAll(data, getBlob) {
   if (!data || !DATA_FORMATS.includes(data.format) || !Array.isArray(data.tasks)) throw new Error(t('fs.notJournal'));
   busy(t('fs.loading'));
+  // plik zapisany przez starszą wersję (bez „Czekam na” / bazy wiedzy) nie kasuje tych danych z bieżącej przeglądarki
+  const keepWaits = new Map([...S.tasks.values()].filter(x => x.waits && x.waits.length).map(x => [x.id, x.waits]));
   await idb.clear('tasks'); await idb.clear('images'); await idb.clear('blobs'); await idb.clear('cards');
   for (const u of urlCache.values()) URL.revokeObjectURL(u);
   urlCache.clear(); rev.clear(); infoCache.clear(); hayCache.clear(); S.tasks.clear(); S.images.clear(); S.cards.clear();
-  for (const x of data.tasks) { normalizeTask(x); S.tasks.set(x.id, x); await idb.put('tasks', x); }
+  for (const x of data.tasks) { const had = x && 'waits' in x; normalizeTask(x); if (!had && keepWaits.has(x.id)) x.waits = keepWaits.get(x.id); S.tasks.set(x.id, x); await idb.put('tasks', x); }
   for (const c of (data.cards || [])) { normalizeCard(c); S.cards.set(c.id, c); await idb.put('cards', c); }
   S.board = normalizeBoard(data.board); await meta('board', S.board);
   S.recurring = (Array.isArray(data.recurring) ? data.recurring : []).map(normalizeRecur); await meta('recurring', S.recurring);
   S.absences = normalizeAbsences(data.absences); await meta('absences', S.absences);
   S.notes = normalizeNotes(data.notes); await meta('notes', S.notes); padSync();
+  if (data.kb !== undefined || !S.kb) { S.kb = WLKB.normalize(data.kb); await meta('kb', S.kb); } S.kbArt = null; S.kbEdit = null;
   S.templates = normalizeTemplates(data.templates); await meta('templates', S.templates);
   S.trash = normalizeTrash(data.trash); await meta('trash', S.trash);
   if (data.settings && 'holidays' in data.settings) { S.holidays = data.settings.holidays; await meta('holidays', S.holidays); }
@@ -3631,7 +3698,7 @@ function blockerHtml(b) {
     (open ? '<span class="blk-dur">' + esc(t('k.blk.lasting', { d: fmtSpan(Date.now() - o) })) + '</span>'
           : '<label>' + t('k.blk.resolved') + ' <wl-dt type="datetime" required data-br="' + id + '" value="' + toInput(r) + '"></wl-dt></label><span class="blk-dur">' + esc(t('k.blk.lasted', { d: fmtSpan(Math.max(0, r - o)) })) + '</span>') + '</div>' +
     (open ? '<div class="blk-a"><input data-bhow="' + id + '" placeholder="' + esc(t('k.blk.how.ph')) + '"><button class="btn sm ok" data-bres="' + id + '">' + t('k.blk.resolve') + '</button></div>'
-          : (b.resolution ? '<div class="blk-res md"><b>' + t('k.blk.how') + ':</b> ' + mdInline(b.resolution) + '</div>' : '') + '<div class="blk-a"><button class="btn sm" data-breopen="' + id + '">' + t('k.blk.reopen') + '</button></div>') +
+          : (b.resolution ? '<div class="blk-res md"><b>' + t('k.blk.how') + ':</b> ' + mdInline(b.resolution) + '</div>' : '') + '<div class="blk-a"><button class="btn sm" data-breopen="' + id + '">' + t('k.blk.reopen') + '</button><button class="btn sm" data-bkb="' + id + '" title="' + esc(t('kb.fromBlk.tip')) + '">' + t('kb.toKb') + '</button></div>') +
     '</div>';
 }
 function cardModal(c) {
@@ -3705,12 +3772,12 @@ function cardModal(c) {
         '<h3 class="sec">' + t('k.sec.chk') + (c.checklist.length ? ' <span class="cnt">' + done + '/' + c.checklist.length + '</span>' : '') + '</h3>' +
         (c.checklist.length ? '<div class="pbar"><i style="width:' + pct + '%"></i></div><div class="cl">' + c.checklist.map(i => '<label class="ci' + (i.done ? ' done' : '') + '"><input type="checkbox" data-cdone="' + esc(i.id) + '"' + (i.done ? ' checked' : '') + '><span class="md">' + mdInline(i.text) + '</span>' + (i.done && i.doneAt ? '<small>' + fmtDM(pt(i.doneAt)) + '</small>' : '') + '<button class="x" data-crm="' + esc(i.id) + '" title="' + esc(t('common.remove')) + '">×</button></label>').join('') + '</div>' : '<div class="muted" style="font-size:13px">' + t('k.chk.none') + '</div>') +
         '<div class="kladd"><input id="kChk" placeholder="' + esc(t('k.chk.add.ph')) + '"><button class="btn sm" id="kAddChk">' + t('k.chk.add') + '</button></div>' +
-        waitsHtml(c) +
+        waitsHtml(c) + kbRefsHtml(c.id) +
         '<h3 class="sec">' + t('k.sec.tasks', { n: ts.length }) + (tot ? ' <span class="cnt">· ' + fmtDurL(tot) + '</span>' : '') + '</h3>' +
         '<div class="cbar" style="margin:0 0 10px"><button class="btn sm primary" id="kNewTask">' + t('k.newTask') + '</button><button class="btn sm" id="kLinkTask">' + t('k.linkTask') + '</button></div>' +
         (ts.length ? ts.map(taskPreview).join('') : '<p class="muted">' + t('k.noTasks') + '</p>') +
       '</div></div>' +
-      '<div class="mbtns"><button class="btn danger" id="kDel">' + t('k.delete') + '</button><button class="btn" id="kArchBtn">' + t(c.archived ? 'k.unarchive' : 'k.archive') + '</button><span class="spacer"></span><span class="hint">' + t('k.created', { d: fmtDT(pt(c.created)) }) + '</span><button class="btn primary" id="kClose">' + t('common.close') + '</button></div>' +
+      '<div class="mbtns"><button class="btn danger" id="kDel">' + t('k.delete') + '</button><button class="btn" id="kArchBtn">' + t(c.archived ? 'k.unarchive' : 'k.archive') + '</button><button class="btn" id="kbFromCard" title="' + esc(t('kb.fromCard.tip')) + '">' + t('kb.toKb') + '</button><span class="spacer"></span><span class="hint">' + t('k.created', { d: fmtDT(pt(c.created)) }) + '</span><button class="btn primary" id="kClose">' + t('common.close') + '</button></div>' +
       '<input type="file" id="kFileIn" multiple hidden>';
     $('#kNote', box).value = keep;
     hydrate(box);
@@ -3720,6 +3787,11 @@ function cardModal(c) {
   box.addEventListener('wl-redraw', () => draw());
   box.addEventListener('click', async e => {
     if (await waitAction(e, c, 'card')) { draw(); refresh(); return; }
+    const bkb = e.target.closest('[data-bkb]');
+    if (bkb) { const b = findB(bkb.dataset.bkb); if (b) { close(); kbFromBlocker(c, b); } return; }
+    if (e.target.id === 'kbFromCard') { close(); return kbFromCard(c); }
+    const kbo = e.target.closest('[data-kbopen]');
+    if (kbo) { e.preventDefault(); close(); return kbOpen(kbo.dataset.kbopen); }
     const id = e.target.id;
     if (id === 'kClose') { close(); refresh(); return; }
     if (id === 'kAddNote') return addNote();
@@ -3868,7 +3940,8 @@ async function linkCardToTask(x) {
 function setView(v) {
   S.view = v;
   $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-  $('#vTasks').hidden = v !== 'tasks'; $('#vDay').hidden = v !== 'day'; $('#vKanban').hidden = v !== 'kanban'; $('#vCal').hidden = v !== 'cal';
+  $('#vTasks').hidden = v !== 'tasks'; $('#vDay').hidden = v !== 'day'; $('#vKanban').hidden = v !== 'kanban'; $('#vCal').hidden = v !== 'cal'; $('#vKB').hidden = v !== 'kb';
+  if (v === 'kb') renderKB();
   if (v === 'day') renderDay();
   if (v === 'cal') renderCal();
   if (v === 'kanban') renderBoard();
@@ -3984,8 +4057,12 @@ async function chkLog(fieldId, src, ln, cb) {
 }
 // klik w ☐/☑ w sformatowanym tekście: zmiana w źródle i zapis, bez przebudowy widoku
 async function mdCheck(cb) {
-  const ln = +cb.dataset.ln, v = cb.closest('.mdview'), ev = cb.closest('[data-mdev]'), kn = cb.closest('[data-mdnote]');
-  if (v) {
+  const ln = +cb.dataset.ln, v = cb.closest('.mdview'), ev = cb.closest('[data-mdev]'), kn = cb.closest('[data-mdnote]'), ka = cb.closest('[data-mdkb]');
+  if (ka) {
+    const a = S.kb.articles.find(z => z.id === ka.dataset.mdkb); if (!a) return;
+    const nv = mdToggle(a.body, ln); if (nv == null) return;
+    a.body = nv; a.modified = WLKB.now(); await kbSave(); mdCbFlip(cb);
+  } else if (v) {
     const ta = document.getElementById(v.dataset.mdview); if (!ta) return;
     const nv = mdToggle(ta.value, ln); if (nv == null) return;
     ta.value = nv; ta.dataset.orig = nv; ta.dispatchEvent(new Event('change', { bubbles: true }));
@@ -4039,6 +4116,7 @@ $('#dcontent').addEventListener('click', async e => {
     if (act === 'delete') return deleteTask(x);
     if (act === 'cardlink') return linkCardToTask(x);
     if (act === 'recur') return recurEditModal(null, x);
+    if (act === 'kb') return kbFromTask(x);
     if (act === 'recuredit') { e.preventDefault(); const r = x.recur && S.recurring.find(y => y.id === x.recur.id); return r && recurEditModal(r); }
     if (act === 'addlink') {
       const type = $('#lType').value;
@@ -4062,6 +4140,10 @@ $('#dcontent').addEventListener('click', async e => {
   }
   const ed = e.target.closest('[data-edit]');
   if (ed) { const ev = x.events.find(y => y.id === ed.dataset.edit); if (ev) editEventModal(x, ev); return; }
+  const kbe = e.target.closest('[data-kbev]');
+  if (kbe) { const ev = x.events.find(y => y.id === kbe.dataset.kbev); if (ev) kbFromEvent(x, ev); return; }
+  const kbo = e.target.closest('[data-kbopen]');
+  if (kbo) { e.preventDefault(); return kbOpen(kbo.dataset.kbopen); }
   const img = e.target.closest('img[data-img]');
   if (img) { const ids = img.closest('.shots').dataset.imgs.split(','); openLb(ids, +img.dataset.k, x.title); }
 });
@@ -4138,6 +4220,7 @@ document.addEventListener('paste', e => {
   if (tg && tg.closest && tg.closest('.pad')) { if (!items.some(i => i.kind === 'string' && i.type === 'text/plain')) { e.preventDefault(); toast(t('pad.noFiles'), true); } return; }
   if (inText && items.some(i => i.kind === 'string' && i.type === 'text/plain')) return; // np. kopiowanie z Excela – wklej tekst
   e.preventDefault();
+  if (S.view === 'kb') { if (S.kbEdit) kbAddFiles(files); else toast(t('kb.pasteEdit'), true); return; }
   if (S.view !== 'tasks' || !curTask()) return toast(t('paste.noTask'), true);
   files.forEach(f => addPending(f, clipName(f)));
   toast(t('paste.added'));
@@ -4235,9 +4318,11 @@ document.addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && (e.key === 'm' || e.key === 'M')) { e.preventDefault(); padToggle(); return; }
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z') && undoFn && !/INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); undoRun(); return; }
   if (e.target.closest && e.target.closest('.pad')) return; // w notatniku pozostałe skróty nie działają
+  if (e.ctrlKey && e.key === 'Enter' && S.view === 'kb') { e.preventDefault(); if (S.kbEdit) kbCommit(); return; }
   if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); const ae = document.activeElement, fe = ae && ae.closest ? (ae.closest('wl-dt') || ae) : ae; if (fe && /^f[A-Z]/.test(fe.id || '')) ae.blur(); const x = curTask(); doAction(x, e.shiftKey ? noteAction2(x) : 'note'); return; }
   const inField = /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
-  if (e.key === '/' && !inField) { e.preventDefault(); if (S.view === 'kanban') { $('#kq').focus(); $('#kq').select(); } else { setView('tasks'); $('#q').focus(); $('#q').select(); } }
+  if (e.key === '/' && !inField) { e.preventDefault(); if (S.view === 'kanban') { $('#kq').focus(); $('#kq').select(); } else if (S.view === 'kb') { $('#kbQ').focus(); $('#kbQ').select(); } else { setView('tasks'); $('#q').focus(); $('#q').select(); } }
+  if (e.key === 'Escape' && document.activeElement === $('#kbQ')) { $('#kbQ').value = ''; renderKB(); }
   if (e.key === 'Escape' && document.activeElement === $('#q')) { $('#q').value = ''; S.q = ''; renderList(); renderDetail(); }
 });
 
@@ -4495,7 +4580,7 @@ function padRender() {
   } else if (pe) pe.remove();
   // przycisk w nagłówku
   const b = $('#btnPad');
-  if (b) { const n = PAD.notes.length; b.classList.toggle('on', show); b.innerHTML = t('pad.btn') + (n && !show ? ' <span class="pcount">' + n + '</span>' : ''); }
+  if (b) { const n = PAD.notes.length; b.classList.toggle('on', show); const m = /^(\S+)\s+(.*)$/.exec(t('pad.btn')); b.innerHTML = (m ? '<span class="bi">' + esc(m[1]) + '</span><span class="bl"> ' + esc(m[2]) + '</span>' : esc(t('pad.btn'))) + (n && !show ? ' <span class="pcount">' + n + '</span>' : ''); b.title = t('pad.btn.tip'); fitHeader(); }
 }
 addEventListener('resize', () => { const a = $('#pad'), b = $('#padPop'); if (a && !a.hidden) padPlace(a, padRect(a)); if (b) padPlace(b, padRect(b)); });
 
@@ -4540,11 +4625,12 @@ const TRASH_DAYS = 30;
 function normalizeTrash(a) {
   const out = [];
   for (const e of (Array.isArray(a) ? a : [])) {
-    if (!e || typeof e !== 'object' || !['task', 'card', 'note'].includes(e.kind) || !e.item || typeof e.item !== 'object' || typeof e.item.id !== 'string') continue;
+    if (!e || typeof e !== 'object' || !['task', 'card', 'note', 'kb'].includes(e.kind) || !e.item || typeof e.item !== 'object' || typeof e.item.id !== 'string') continue;
     let item = null;
     try {
       if (e.kind === 'task') item = normalizeTask(e.item);
       else if (e.kind === 'card') item = normalizeCard(e.item);
+      else if (e.kind === 'kb') { item = WLKB.normalize({ articles: [e.item] }).articles[0] || null; if (item) item.folder = typeof e.item.folder === 'string' ? e.item.folder : null; }
       else item = normalizeNotes([e.item])[0] || null;
     } catch (er) { item = null; }
     if (!item) continue;
@@ -4553,7 +4639,7 @@ function normalizeTrash(a) {
   return out;
 }
 const trashTitle = e => (e.kind === 'note' ? (e.item.title || e.item.text.split('\n')[0].slice(0, 60)) : e.item.title) || '—';
-const trashIcon = k => ({ task: '📋', card: '▦', note: '🗄' })[k];
+const trashIcon = k => ({ task: '📋', card: '▦', note: '🗄', kb: '📚' })[k];
 async function saveTrash() { await meta('trash', S.trash); markDirty(); }
 async function toTrash(kind, item, links) {
   const e = { kind, deleted: toStr(Date.now()), item: JSON.parse(JSON.stringify(item)), links: links || [] };
@@ -4565,14 +4651,16 @@ async function toTrash(kind, item, links) {
 function imageUsed(id, except) {
   for (const x of S.tasks.values()) for (const ev of x.events) if (ev.images.includes(id)) return true;
   for (const c of S.cards.values()) if (c.files.includes(id)) return true;
+  if (S.kb) for (const a of S.kb.articles) if (a.files.includes(id)) return true;
+  if (S.kbEdit && S.kbEdit.files.includes(id)) return true;
   for (const e of S.trash) if (e !== except && trashImages(e).includes(id)) return true;
   return false;
 }
-const trashImages = e => e.kind === 'task' ? e.item.events.flatMap(ev => ev.images) : e.kind === 'card' ? e.item.files.slice() : [];
+const trashImages = e => e.kind === 'task' ? e.item.events.flatMap(ev => ev.images) : (e.kind === 'card' || e.kind === 'kb') ? e.item.files.slice() : [];
 async function restoreTrash(e) {
   if (!S.trash.includes(e)) return false;
   const it = e.item;
-  if ((e.kind === 'task' && S.tasks.has(it.id)) || (e.kind === 'card' && S.cards.has(it.id)) || (e.kind === 'note' && drawerNote(it.id))) { toast(t('trash.exists'), true); return false; }
+  if ((e.kind === 'task' && S.tasks.has(it.id)) || (e.kind === 'card' && S.cards.has(it.id)) || (e.kind === 'note' && drawerNote(it.id)) || (e.kind === 'kb' && S.kb.articles.some(a => a.id === it.id))) { toast(t('trash.exists'), true); return false; }
   S.trash = S.trash.filter(y => y !== e);
   if (e.kind === 'task') {
     S.tasks.set(it.id, it); rev.set(it.id, (rev.get(it.id) || 0) + 1); infoCache.delete(it.id); hayCache.delete(it.id);
@@ -4580,6 +4668,9 @@ async function restoreTrash(e) {
   } else if (e.kind === 'card') {
     S.cards.set(it.id, it); await idb.put('cards', it);
     for (const id of e.links) { const x = S.tasks.get(id); if (x && !x.cards.includes(it.id)) { x.cards.push(it.id); await idb.put('tasks', x); rev.set(x.id, (rev.get(x.id) || 0) + 1); } }
+  } else if (e.kind === 'kb') {
+    if (it.folder && !WLKB.folder(S.kb, it.folder)) it.folder = null;
+    S.kb.articles.push(it); await meta('kb', S.kb);
   } else {
     S.notes.push(it); await meta('notes', S.notes);
   }
@@ -4751,11 +4842,24 @@ function allWaits() {
   for (const c of S.cards.values()) if (!c.archived) for (const w of c.waits) if (!w.done) r.push({ w, o: c, kind: 'card' });
   return r;
 }
+// nagłówek w jednej linii: gdy się nie mieści – węższe zakładki, sama ikona notatnika, bez znaczka wersji
+let fitHT = 0;
+function fitHeader() {
+  cancelAnimationFrame(fitHT);
+  fitHT = requestAnimationFrame(() => {
+    const h = $('header'); if (!h) return;
+    h.classList.remove('compact', 'compact2');
+    if (h.offsetHeight > 60) h.classList.add('compact');
+    if (h.offsetHeight > 60) h.classList.add('compact2');
+  });
+}
+addEventListener('resize', fitHeader);
 function renderWaitBtn() {
   const b = $('#btnWait'); if (!b) return;
   const L = allWaits(), today = ymd(Date.now()), late = L.filter(z => z.w.due && z.w.due < today).length;
   b.hidden = !L.length; b.textContent = '⏳ ' + L.length; b.classList.toggle('late', !!late);
   b.title = t('wait.btn.tip', { n: L.length, o: late });
+  fitHeader();
 }
 function waitOpenOwner(o, kind) {
   if (kind === 'task') { setView('tasks'); selectTask(o.id); }
@@ -4785,6 +4889,393 @@ function waitsModal() {
     if (z && await waitAction(e, z.o, z.kind)) { fill(); renderList(); if (S.view === 'kanban') renderBoard(); if (z.kind === 'task' && S.cur === z.o.id) renderDetail(); }
   });
 }
+/* =========================================================================
+   Baza wiedzy – zakładka „Baza wiedzy”. Model, wyszukiwanie i format wymiany: kb/kb-core.js (WLKB),
+   wspólny z samodzielną aplikacją Recall. Dane: S.kb (meta 'kb', data.json `kb`), załączniki w S.images.
+   ========================================================================= */
+const KB_OPEN = new Set((() => { try { return JSON.parse(localStorage.getItem('worklog.kb.open') || '[]'); } catch (e) { return []; } })());
+const kbPersistOpen = () => { try { localStorage.setItem('worklog.kb.open', JSON.stringify([...KB_OPEN])); } catch (e) { } };
+if (S.kbSel === undefined) { try { S.kbSel = localStorage.getItem('worklog.kb.sel') || ''; } catch (e) { S.kbSel = ''; } }
+const kbSetSel = id => { S.kbSel = id; try { localStorage.setItem('worklog.kb.sel', id); } catch (e) { } };
+async function kbSave() { await meta('kb', S.kb); markDirty(); }
+const kbArt = id => S.kb.articles.find(a => a.id === id) || null;
+function kbReveal(a) {
+  for (const f of WLKB.path(S.kb, a.folder)) if (f.id !== a.folder) KB_OPEN.add(f.id);
+  kbPersistOpen();
+  const inSel = S.kbSel === '' || (S.kbSel === '@none' ? !a.folder : a.folder && WLKB.descendants(S.kb, S.kbSel).has(a.folder));
+  if (!inSel) kbSetSel(a.folder || '@none');
+}
+function kbOpen(id) {
+  const a = kbArt(id); if (!a) return;
+  if (S.modal) S.modal.close();
+  S.kbEdit = null; S.kbArt = id; $('#kbQ').value = ''; kbReveal(a); setView('kb');
+}
+function renderKB() {
+  if (S.view !== 'kb' || !S.kb) return;
+  if (S.kbSel && S.kbSel !== '@none' && !WLKB.folder(S.kb, S.kbSel)) kbSetSel('');
+  kbTree(); kbList(); kbArticle();
+}
+function kbTree() {
+  const sel = S.kbSel;
+  const row = (f, d) => {
+    const kids = WLKB.children(S.kb, f.id), open = KB_OPEN.has(f.id), id = esc(f.id);
+    return '<div class="kbf' + (sel === f.id ? ' sel' : '') + '" data-kbf="' + id + '" style="--d:' + d + '" draggable="true"><span class="tw" data-kbtw="' + id + '">' + (kids.length ? (open ? '▾' : '▸') : '') + '</span>' +
+      '<span class="nm" title="' + esc(f.name) + '">📁 ' + esc(f.name) + '</span><span class="n">' + WLKB.articlesIn(S.kb, f.id, true).length + '</span>' +
+      '<span class="fa"><button data-kbfadd="' + id + '" title="' + esc(t('kb.subfolder')) + '">＋</button><button data-kbfren="' + id + '" title="' + esc(t('kb.rename')) + '">✎</button><button data-kbfdel="' + id + '" title="' + esc(t('kb.delFolder')) + '">🗑</button></span></div>' +
+      (open ? kids.map(k => row(k, d + 1)).join('') : '');
+  };
+  const none = WLKB.articlesIn(S.kb, null).length;
+  $('#kbTree').innerHTML = '<div class="kbf special' + (sel === '' ? ' sel' : '') + '" data-kbf=""><span class="tw"></span><span class="nm">📚 ' + t('kb.all') + '</span><span class="n">' + S.kb.articles.length + '</span></div>' +
+    WLKB.children(S.kb, null).map(f => row(f, 0)).join('') +
+    (none || sel === '@none' ? '<div class="kbf special' + (sel === '@none' ? ' sel' : '') + '" data-kbf="@none"><span class="tw"></span><span class="nm">📄 ' + t('kb.noFolder') + '</span><span class="n">' + none + '</span></div>' : '');
+}
+function kbItems() {
+  const q = $('#kbQ').value.trim();
+  if (q) return { q, list: WLKB.search(S.kb, q, norm) };
+  const list = S.kbSel === '' ? S.kb.articles.slice() : S.kbSel === '@none' ? WLKB.articlesIn(S.kb, null) : WLKB.articlesIn(S.kb, S.kbSel, true);
+  return { q: '', list: list.sort((a, b) => b.modified.localeCompare(a.modified)) };
+}
+function kbList() {
+  const { q, list } = kbItems(), terms = parseQuery(q).hl;
+  const head = q ? t('kb.results', { n: list.length }) : S.kbSel === '' ? t('kb.all') : S.kbSel === '@none' ? t('kb.noFolder') : WLKB.pathText(S.kb, S.kbSel);
+  $('#kbList').innerHTML = '<div class="kblh"><span class="crumb" title="' + esc(head) + '">' + esc(head) + '</span><button class="btn sm primary" id="kbNewA">' + t('kb.newArticle') + '</button></div>' +
+    (list.length ? list.map(a => '<div class="kbi' + (a.id === S.kbArt ? ' sel' : '') + '" data-kba="' + esc(a.id) + '" draggable="true"><div class="ttl">' + hl(a.title, terms) + '</div><small>' +
+      esc(((q || S.kbSel !== (a.folder || '@none')) ? (WLKB.pathText(S.kb, a.folder) || t('kb.noFolder')) + ' · ' : '') + fmtDM(pt(a.modified))) + (a.tags.length ? ' · ' + a.tags.map(x => '#' + esc(x)).join(' ') : '') + '</small></div>').join('')
+      : '<div class="empty">' + (q ? t('kb.noMatch') : S.kb.articles.length ? t('kb.emptyFolder') : t('kb.empty')) + '</div>');
+}
+function kbSourceLink(src) {
+  if (!src) return '';
+  const local = src.app === '0n0-worklog' && ((src.kind === 'task' && S.tasks.has(src.id)) || ((src.kind === 'card' || src.kind === 'blocker') && S.cards.has(src.id)));
+  const ic = src.kind === 'task' ? '📋 ' : '▦ ';
+  return esc(t('kb.source')) + ': ' + (local ? '<a href="#" data-kbsrc="' + esc(src.kind + ':' + src.id) + '">' + ic + esc(src.title || '—') + '</a>' : ic + esc(src.title || '—'));
+}
+function kbArticle() {
+  const el = $('#kbArt');
+  if (S.kbEdit) return kbEditor(el);
+  const a = kbArt(S.kbArt);
+  if (!a) { el.innerHTML = '<div class="empty kbintro" style="padding-top:50px;text-align:left;max-width:640px;margin:auto">' + t('kb.intro') + '</div>'; return; }
+  const terms = parseQuery($('#kbQ').value).hl, crumb = WLKB.path(S.kb, a.folder);
+  el.innerHTML = '<div class="kbcrumb">' + (crumb.length ? crumb.map(f => '<a href="#" data-kbgo="' + esc(f.id) + '">' + esc(f.name) + '</a>').join(' / ') : esc(t('kb.noFolder'))) + '</div>' +
+    '<div class="dhead"><h2 class="kbtitle">' + esc(a.title) + '</h2><button class="btn" id="kbEditBtn">' + t('kb.edit') + '</button><button class="btn" id="kbCopy" title="' + esc(t('kb.copy.tip')) + '">' + t('kb.copy') + '</button><button class="btn danger" id="kbDel">' + t('btn.delete') + '</button></div>' +
+    (a.tags.length ? '<div class="kbtags">' + a.tags.map(x => '<span class="kbtag" data-kbtag="' + esc(x) + '">#' + esc(x) + '</span>').join('') + '</div>' : '') +
+    '<div class="kbmeta">' + esc(t('kb.meta', { c: fmtDT(pt(a.created)), m: fmtDT(pt(a.modified)) })) + (a.source ? ' · ' + kbSourceLink(a.source) : '') + '</div>' +
+    '<div class="md kbbody" data-mdkb="' + esc(a.id) + '">' + (a.body.trim() ? md(a.body) : '<span class="muted">' + t('kb.noBody') + '</span>') + '</div>' + shotsHtml(a.files);
+  hydrate(el);
+  if (terms.length) $$('.md', el).forEach(m => hlDom(m, terms));
+}
+function kbFolderOptions(sel) {
+  const opt = (f, d) => '<option value="' + esc(f.id) + '"' + (f.id === sel ? ' selected' : '') + '>' + '   '.repeat(d) + esc(f.name) + '</option>' + WLKB.children(S.kb, f.id).map(k => opt(k, d + 1)).join('');
+  return '<option value="">' + esc(t('kb.noFolder')) + '</option>' + WLKB.children(S.kb, null).map(f => opt(f, 0)).join('');
+}
+function kbEditor(el) {
+  const d = S.kbEdit;
+  el.innerHTML = '<div class="kbedit"><label class="f">' + t('kb.f.title') + '<input id="kbT" value="' + esc(d.title) + '"></label>' +
+    '<div class="kbrow"><label class="f">' + t('kb.f.folder') + '<select id="kbF">' + kbFolderOptions(d.folder) + '</select></label>' +
+    '<label class="f">' + t('kb.f.tags') + '<input id="kbTags" value="' + esc(d.tagsText) + '" placeholder="' + esc(t('f.tags.ph')) + '"></label></div>' +
+    '<div class="mdlbl">' + t('kb.f.body') + '</div>' + mdBar('kbB') + '<textarea id="kbB" rows="16">' + esc(d.body) + '</textarea><div class="hint">' + t('md.hint') + '</div>' +
+    '<h3 class="sec">' + t('k.sec.files') + ' <button class="btn sm" id="kbAddFile">' + t('composer.file') + '</button><span class="cnt hint">' + t('kb.files.hint') + '</span></h3>' + attEditHtml(d.files) +
+    (d.source ? '<div class="kbmeta">' + kbSourceLink(d.source) + '</div>' : '') +
+    '<div class="mbtns"><button class="btn" id="kbCancel">' + t('common.cancel') + '</button><button class="btn primary" id="kbSaveBtn">' + t('common.save') + '  (Ctrl+Enter)</button></div></div>';
+  hydrate(el);
+}
+function kbSync() {
+  const d = S.kbEdit; if (!d || !$('#kbT')) return;
+  d.title = $('#kbT').value; d.folder = $('#kbF').value || null; d.tagsText = $('#kbTags').value; d.body = $('#kbB').value;
+}
+function kbStartEdit(d) {
+  S.kbEdit = Object.assign({ id: null, title: '', folder: null, tagsText: '', body: '', files: [], source: null, added: [], removed: [] }, d);
+  setView('kb'); renderKB();
+  setTimeout(() => { const f = S.kbEdit && (S.kbEdit.title ? $('#kbB') : $('#kbT')); if (f) f.focus(); }, 0);
+}
+const kbCurFolder = () => (S.kbSel && S.kbSel !== '@none' && WLKB.folder(S.kb, S.kbSel) ? S.kbSel : null);
+function kbNew() { kbStartEdit({ folder: kbCurFolder() }); }
+function kbNewFrom(o) {
+  kbStartEdit({ title: o.title || '', folder: kbCurFolder(), tagsText: (o.tags || []).join(', '), body: o.body || '', files: [...new Set(o.files || [])], source: o.source || null });
+}
+const kbSrc = (kind, id, title) => ({ app: '0n0-worklog', kind, id, title });
+function kbFromEvent(x, e) { kbNewFrom({ title: x.title, tags: x.tags, body: evText(e), files: e.images, source: kbSrc('task', x.id, x.title) }); }
+function kbFromTask(x) {
+  const notes = x.events.filter(e => !e.sys && (e.text || '').trim()).map(e => '### ' + fmtDT(pt(e.time)) + '\n\n' + e.text.trim()).join('\n\n');
+  const body = [x.description.trim(), notes ? '## ' + t('kb.notesH') + '\n\n' + notes : ''].filter(Boolean).join('\n\n');
+  kbNewFrom({ title: x.title, tags: x.tags, body, files: x.events.flatMap(e => e.images), source: kbSrc('task', x.id, x.title) });
+}
+function kbFromCard(c) {
+  const res = c.blockers.filter(b => b.resolved).map(b => '- **' + b.text.replace(/\n/g, ' ') + '** – ' + (b.resolution || '').replace(/\n/g, ' '));
+  const notes = c.notes.filter(n => !n.sys && (n.text || '').trim()).map(n => '### ' + fmtDT(pt(n.time)) + '\n\n' + n.text.trim());
+  const body = [c.description.trim(), res.length ? '## ' + t('kb.resolvedH') + '\n\n' + res.join('\n') : '', notes.length ? '## ' + t('kb.notesH') + '\n\n' + notes.join('\n\n') : ''].filter(Boolean).join('\n\n');
+  kbNewFrom({ title: c.title, body, files: c.files, source: kbSrc('card', c.id, c.title) });
+}
+function kbFromBlocker(c, b) {
+  kbNewFrom({ title: b.text.split('\n')[0].slice(0, 200), body: '**' + t('kb.problem') + ':** ' + b.text + '\n\n**' + t('kb.solution') + ':** ' + (b.resolution || ''), source: kbSrc('card', c.id, c.title) });
+}
+function kbRefsHtml(id) {
+  const L = S.kb.articles.filter(a => a.source && a.source.app === '0n0-worklog' && a.source.id === id);
+  return L.length ? '<div class="rels kbrefs">📚 ' + t('kb.refs') + ' ' + L.map(a => '<a href="#" data-kbopen="' + esc(a.id) + '">' + esc(a.title) + '</a>').join('') + '</div>' : '';
+}
+async function kbAddFiles(files) {
+  const d = S.kbEdit; if (!d) return;
+  kbSync();
+  for (const f of files) {
+    const name = clipName(f);
+    if (f.size > 100 * 1048576 && !confirm(t('file.big', { name, size: fmtSize(f.size) }))) continue;
+    const id = await storeImage(f, name, Date.now()); d.files.push(id); d.added.push(id);
+  }
+  kbArticle();
+}
+async function kbCommit() {
+  const d = S.kbEdit; if (!d) return;
+  kbSync();
+  const title = d.title.trim();
+  if (!title) { toast(t('kb.needTitle'), true); $('#kbT').focus(); return; }
+  const now = WLKB.now();
+  let a = d.id && kbArt(d.id);
+  if (!a) { a = { id: 'A' + uid(), created: now, source: d.source || null }; S.kb.articles.push(a); }
+  Object.assign(a, { title, folder: d.folder && WLKB.folder(S.kb, d.folder) ? d.folder : null, tags: parseTags(d.tagsText), body: d.body.replace(/\s+$/, ''), files: d.files.slice(), modified: now });
+  S.kbEdit = null; S.kbArt = a.id;
+  for (const id of d.removed) if (!imageUsed(id)) await deleteImage(id);
+  await kbSave(); kbReveal(a); renderKB();
+  toast(t('common.saved'), false, 1000);
+}
+async function kbCancel() {
+  const d = S.kbEdit; if (!d) return;
+  S.kbEdit = null;
+  for (const id of d.added) if (!imageUsed(id)) await deleteImage(id);
+  renderKB();
+}
+function kbNameModal(title, value) {
+  return new Promise(res => {
+    const { box, close } = modal('<h2>' + esc(title) + '</h2><label class="f">' + t('kb.folderName') + '<input id="kbNm" value="' + esc(value || '') + '" maxlength="200"></label>' +
+      '<div class="mbtns"><button class="btn" id="kbNmC">' + t('common.cancel') + '</button><button class="btn primary" id="kbNmOk">' + t('common.save') + '</button></div>',
+      { onCancel: () => { close(); res(null); }, onOk: () => ok() });
+    const ok = () => { const v = $('#kbNm', box).value.trim(); if (!v) return $('#kbNm', box).focus(); close(); res(v); };
+    box.addEventListener('click', e => { if (e.target.id === 'kbNmOk') ok(); if (e.target.id === 'kbNmC') { close(); res(null); } });
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'kbNm') { e.preventDefault(); ok(); } });
+    setTimeout(() => { $('#kbNm', box).focus(); $('#kbNm', box).select(); }, 0);
+  });
+}
+async function kbFolderAdd(parent) {
+  const p = parent ? WLKB.folder(S.kb, parent) : null;
+  const name = await kbNameModal(p ? t('kb.newSub.title', { name: p.name }) : t('kb.newFolder.title'), ''); if (!name) return;
+  const f = WLKB.addFolder(S.kb, name, parent || null);
+  if (parent) KB_OPEN.add(parent); kbPersistOpen(); kbSetSel(f.id); await kbSave(); renderKB();
+}
+// przeciąganie: artykuł → katalog, katalog → katalog (bez pętli); „Wszystkie” = korzeń, „Bez katalogu” = artykuł bez katalogu
+let kbDrag = null;
+function kbBind() {
+  const tree = $('#kbTree'), list = $('#kbList'), art = $('#kbArt');
+  tree.addEventListener('click', async e => {
+    const add = e.target.closest('[data-kbfadd]'), ren = e.target.closest('[data-kbfren]'), del = e.target.closest('[data-kbfdel]'), tw = e.target.closest('[data-kbtw]');
+    if (add) return kbFolderAdd(add.dataset.kbfadd);
+    if (ren) { const f = WLKB.folder(S.kb, ren.dataset.kbfren); const v = f && await kbNameModal(t('kb.rename.title'), f.name); if (v) { f.name = v; await kbSave(); renderKB(); } return; }
+    if (del) {
+      const f = WLKB.folder(S.kb, del.dataset.kbfdel); if (!f) return;
+      if (!confirm(t('kb.delFolder.confirm', { name: f.name, n: WLKB.articlesIn(S.kb, f.id, true).length }))) return;
+      WLKB.removeFolder(S.kb, f.id); if (S.kbSel === f.id) kbSetSel(f.parent || ''); await kbSave(); renderKB(); return;
+    }
+    if (tw && tw.textContent) { const id = tw.dataset.kbtw; if (KB_OPEN.has(id)) KB_OPEN.delete(id); else KB_OPEN.add(id); kbPersistOpen(); kbTree(); return; }
+    const r = e.target.closest('[data-kbf]'); if (!r) return;
+    const id = r.dataset.kbf;
+    if (id && id !== '@none' && S.kbSel === id && WLKB.children(S.kb, id).length) { if (KB_OPEN.has(id)) KB_OPEN.delete(id); else KB_OPEN.add(id); kbPersistOpen(); }
+    kbSetSel(id); $('#kbQ').value = ''; kbTree(); kbList();
+  });
+  tree.addEventListener('dblclick', async e => {
+    const r = e.target.closest('[data-kbf]'), id = r && r.dataset.kbf; if (!id || id === '@none') return;
+    const f = WLKB.folder(S.kb, id); const v = f && await kbNameModal(t('kb.rename.title'), f.name); if (v) { f.name = v; await kbSave(); renderKB(); }
+  });
+  const dragStart = e => {
+    const a = e.target.closest('[data-kba]'), f = e.target.closest('.kbf[data-kbf]');
+    kbDrag = a ? { a: a.dataset.kba } : f && f.dataset.kbf && f.dataset.kbf !== '@none' ? { f: f.dataset.kbf } : null;
+    if (kbDrag) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); }
+  };
+  tree.addEventListener('dragstart', dragStart); list.addEventListener('dragstart', dragStart);
+  tree.addEventListener('dragover', e => {
+    const r = e.target.closest('[data-kbf]'); if (!r || !kbDrag) return;
+    const id = r.dataset.kbf;
+    if (kbDrag.f && (id === '@none' || (id && !WLKB.canMove(S.kb, kbDrag.f, id)))) return;
+    e.preventDefault(); $$('.kbf.drop').forEach(x => x.classList.remove('drop')); r.classList.add('drop');
+  });
+  tree.addEventListener('dragleave', e => { const r = e.target.closest('[data-kbf]'); if (r && !r.contains(e.relatedTarget)) r.classList.remove('drop'); });
+  tree.addEventListener('drop', async e => {
+    const r = e.target.closest('[data-kbf]'); $$('.kbf.drop').forEach(x => x.classList.remove('drop'));
+    if (!r || !kbDrag) return; e.preventDefault();
+    const id = r.dataset.kbf, target = id && id !== '@none' ? id : null;
+    if (kbDrag.a) { const a = kbArt(kbDrag.a); if (a && (id !== '' || !a.folder)) { if (id === '') return; a.folder = target; a.modified = WLKB.now(); await kbSave(); toast(t('kb.moved', { title: a.title }), false, 1500); } }
+    else if (kbDrag.f) { if (WLKB.moveFolder(S.kb, kbDrag.f, target)) { if (target) KB_OPEN.add(target); kbPersistOpen(); await kbSave(); } }
+    kbDrag = null; renderKB();
+  });
+  document.addEventListener('dragend', () => { kbDrag = null; $$('.kbf.drop').forEach(x => x.classList.remove('drop')); });
+  list.addEventListener('click', e => {
+    if (e.target.id === 'kbNewA') return kbNew();
+    const it = e.target.closest('[data-kba]'); if (!it) return;
+    if (S.kbEdit && !confirm(t('kb.discard'))) return;
+    if (S.kbEdit) kbCancel();
+    S.kbArt = it.dataset.kba; kbList(); kbArticle(); art.scrollTop = 0;
+  });
+  art.addEventListener('click', async e => {
+    const id = e.target.id, a = kbArt(S.kbArt);
+    if (id === 'kbSaveBtn') return kbCommit();
+    if (id === 'kbCancel') return kbCancel();
+    if (id === 'kbAddFile') return $('#kbFileIn').click();
+    const rmi = e.target.closest('[data-rmi]');
+    if (rmi && S.kbEdit) { kbSync(); const d = S.kbEdit, fid = rmi.dataset.rmi; d.files = d.files.filter(x => x !== fid); if (d.added.includes(fid)) { d.added = d.added.filter(x => x !== fid); if (!imageUsed(fid)) await deleteImage(fid); } else d.removed.push(fid); kbArticle(); return; }
+    if (id === 'kbEditBtn' && a) return kbStartEdit({ id: a.id, title: a.title, folder: a.folder, tagsText: a.tags.join(', '), body: a.body, files: a.files.slice(), source: a.source });
+    if (id === 'kbCopy' && a) { try { await navigator.clipboard.writeText('# ' + a.title + '\n\n' + a.body); toast(t('kb.copied'), false, 1200); } catch (er) { toast(er.message, true); } return; }
+    if (id === 'kbDel' && a) { S.kb.articles = S.kb.articles.filter(x => x !== a); S.kbArt = null; await kbSave(); renderKB(); await toTrash('kb', a); return; }
+    const go = e.target.closest('[data-kbgo]'); if (go) { e.preventDefault(); kbSetSel(go.dataset.kbgo); renderKB(); return; }
+    const tg = e.target.closest('[data-kbtag]'); if (tg) { $('#kbQ').value = tg.dataset.kbtag; kbList(); return; }
+    const sr = e.target.closest('[data-kbsrc]');
+    if (sr) { e.preventDefault(); const [k, sid] = sr.dataset.kbsrc.split(':'); if (k === 'task') { setView('tasks'); selectTask(sid); } else { const c = S.cards.get(sid); if (c) { setView('kanban'); cardModal(c); } } return; }
+    const img = e.target.closest('img[data-img]');
+    if (img && img.closest('.shots')) { const ids = img.closest('.shots').dataset.imgs.split(','); openLb(ids, +img.dataset.k, a ? a.title : ''); }
+  });
+  art.addEventListener('input', () => kbSync());
+  $('#kbFileIn').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) kbAddFiles(f); });
+  art.addEventListener('dragover', e => { if (S.kbEdit && e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+  art.addEventListener('drop', e => { if (S.kbEdit && e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); kbAddFiles([...e.dataTransfer.files]); } });
+  let qT = 0;
+  $('#kbQ').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => { kbList(); if (!S.kbEdit) kbArticle(); }, 150); });
+  $('#kbNewF').addEventListener('click', () => kbFolderAdd(kbCurFolder()));
+  $('#kbIO').addEventListener('click', () => kbIOModal());
+  $('#kbImpIn').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) kbImport(f); });
+}
+kbBind();
+
+/* --- import / eksport (format wspólny z Recall – kb/FORMAT.md) --- */
+function kbScopeKB(folderId) {
+  if (!folderId) return S.kb;
+  const ids = WLKB.descendants(S.kb, folderId), root = WLKB.folder(S.kb, folderId);
+  // eksport gałęzi: katalog wraz z przodkami (ścieżka zostaje zachowana)
+  const keep = new Set(ids); for (const f of WLKB.path(S.kb, folderId)) keep.add(f.id);
+  return { folders: S.kb.folders.filter(f => keep.has(f.id)), articles: S.kb.articles.filter(a => a.folder && ids.has(a.folder)), root };
+}
+function kbDownload(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+async function kbExportJSON(folderId) {
+  busy(t('ex.preparing'));
+  try {
+    const kb = kbScopeKB(folderId), files = [];
+    for (const id of new Set(kb.articles.flatMap(a => a.files))) {
+      const r = S.images.get(id), b = await idb.get('blobs', id); if (!r || !b || !b.full) continue;
+      files.push({ id, name: r.name || id, type: r.type || b.full.type || '', size: b.full.size, data: await blobToDataURL(b.full) });
+    }
+    kbDownload(new Blob([JSON.stringify(WLKB.pack(kb, files, APP_NAME + ' ' + APP_VERSION), null, 1)], { type: 'application/json' }), 'knowledge-base-' + ymd(Date.now()) + '.json');
+    toast(t('kb.exported', { n: kb.articles.length }));
+  } catch (e) { toast(e.message, true); } finally { busy(); }
+}
+async function kbExportZip(folderId) {
+  busy(t('ex.preparing'));
+  try {
+    const kb = kbScopeKB(folderId), entries = [], used = new Set(), fileName = new Map();
+    for (const id of new Set(kb.articles.flatMap(a => a.files))) {
+      const r = S.images.get(id), b = await idb.get('blobs', id); if (!r || !b || !b.full) continue;
+      const n = '_files/' + id + '_' + WLKB.safeName(r.name || 'file');
+      fileName.set(id, n); entries.push({ name: n, data: new Uint8Array(await b.full.arrayBuffer()) });
+    }
+    for (const a of kb.articles) {
+      const dir = WLKB.path(kb, a.folder).map(f => WLKB.safeName(f.name)).join('/');
+      let base = (dir ? dir + '/' : '') + WLKB.slug(a.title), n = base, k = 2;
+      while (used.has(n.toLowerCase())) n = base + '-' + k++;
+      used.add(n.toLowerCase());
+      const rel = '../'.repeat(dir ? dir.split('/').length : 0);
+      entries.push({ name: n + '.md', data: WLKB.toMarkdown(kb, a, a.files.filter(id => fileName.has(id)).map(id => rel + fileName.get(id))) });
+    }
+    entries.push({ name: 'README.txt', data: t('kb.zip.readme') + '\n' });
+    kbDownload(new Blob([WLKB.zip(entries)], { type: 'application/zip' }), 'knowledge-base-' + ymd(Date.now()) + '.zip');
+    toast(t('kb.exported', { n: kb.articles.length }));
+  } catch (e) { toast(e.message, true); } finally { busy(); }
+}
+const kbB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(s); };
+// przychodzące pliki → S.images (te same id nie są dublowane); zwraca mapę stare id → id lokalne
+async function kbStoreFiles(files) {
+  const map = new Map();
+  for (const f of files) {
+    if (S.images.has(f.id)) { map.set(f.id, f.id); continue; }
+    const blob = f.blob || dataURLToBlob(f.data);
+    map.set(f.id, await storeImage(blob, f.name || 'file', Date.now()));
+  }
+  return map;
+}
+async function kbImport(files) {
+  const inc = WLKB.normalize({}), stored = [];
+  let warn = '';
+  busy(t('fs.loading'));
+  try {
+    for (const file of files) {
+      try {
+        const name = file.name || '';
+        if (/\.zip$/i.test(name)) {
+          const ents = await WLKB.unzip(new Uint8Array(await file.arrayBuffer()));
+          const bin = new Map(ents.filter(x => !/\.(md|markdown)$/i.test(x.name)).map(x => [x.name, x.data]));
+          const top = ents.filter(x => /\.(md|markdown)$/i.test(x.name));
+          for (const en of top) {
+            const parts = en.name.split('/'), fname = parts.pop();
+            const m = WLKB.fromMarkdown(new TextDecoder().decode(en.data), fname, parts);
+            const fids = [];
+            for (const fn of m.fileNames) {
+              const path = parts.concat(fn.split('/')).reduce((acc, seg) => (seg === '..' ? acc.slice(0, -1) : seg === '.' ? acc : acc.concat(seg)), []).join('/');
+              const data = bin.get(path); if (!data) continue;
+              const base = path.split('/').pop(), id = (/^([A-Za-z0-9]+)_/.exec(base) || [])[1] || 'I' + uid();
+              const orig = base.replace(/^[A-Za-z0-9]+_/, '');
+              stored.push({ id, name: orig, blob: new Blob([data], { type: kbMime(orig) }) }); fids.push(id);
+            }
+            kbIncMd(inc, m, fids);
+          }
+        } else if (/\.(md|markdown|txt)$/i.test(name)) {
+          kbIncMd(inc, WLKB.fromMarkdown(await file.text(), name, []), []);
+        } else {
+          const u = WLKB.unpack(JSON.parse(await file.text()));
+          if (u.newer) warn = t('kb.newer');
+          const fmap = new Map(); for (const f of u.files) fmap.set(f.id, f);
+          stored.push(...u.files);
+          // katalogi i artykuły pakietu przenosimy do wspólnej bazy importu (ścieżki po nazwach)
+          for (const a of u.kb.articles) { const names = WLKB.path(u.kb, a.folder).map(f => f.name); inc.articles.push(Object.assign({}, a, { folder: WLKB.ensurePath(inc, names) })); }
+        }
+      } catch (e) { toast(t('kb.importErr', { name: file.name, msg: e.message === 'not-kb' || e instanceof SyntaxError ? t('kb.notKb') : e.message }), true); }
+    }
+    if (!inc.articles.length) return;
+    if (S.kb.articles.length) await backupBeforeReplace();
+    const map = await kbStoreFiles(stored.filter((f, i, arr) => arr.findIndex(g => g.id === f.id) === i));
+    for (const a of inc.articles) a.files = a.files.map(id => map.get(id) || id).filter(id => S.images.has(id));
+    const st = WLKB.merge(S.kb, inc);
+    await kbSave(); renderKB();
+    toast(t('kb.imported', { a: st.added, u: st.updated, s: st.skipped }) + (warn ? ' ' + warn : ''), false, 5000);
+  } finally { busy(); }
+}
+const kbMime = n => ({ png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', pdf: 'application/pdf', txt: 'text/plain', log: 'text/plain', md: 'text/markdown', csv: 'text/csv', json: 'application/json' })[(String(n).split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
+function kbIncMd(inc, m, fids) {
+  const now = WLKB.now();
+  inc.articles.push({ id: m.id || 'A' + uid(), title: m.title, folder: WLKB.ensurePath(inc, m.folderPath), tags: m.tags, body: m.body, files: fids, source: m.source, created: m.created || now, modified: m.modified || m.created || now });
+}
+function kbIOModal() {
+  const f = kbCurFolder(), path = f ? WLKB.pathText(S.kb, f) : '';
+  const { box, close } = modal('<h2>' + t('kb.io.title') + '</h2><p class="hint">' + t('kb.io.hint') + '</p><div class="kbio">' +
+    (f ? '<label class="chk"><input type="checkbox" id="kbScope"> ' + esc(t('kb.io.scope', { path })) + '</label>' : '') +
+    '<button class="btn" id="kbExJ"' + (S.kb.articles.length ? '' : ' disabled') + '>' + t('kb.io.json') + '</button>' +
+    '<button class="btn" id="kbExZ"' + (S.kb.articles.length ? '' : ' disabled') + '>' + t('kb.io.zip') + '</button>' +
+    '<button class="btn primary" id="kbIm">' + t('kb.io.import') + '</button></div>' +
+    '<div class="mbtns"><span class="spacer"></span><button class="btn" id="kbIOc">' + t('common.close') + '</button></div>');
+  const scope = () => ($('#kbScope', box) && $('#kbScope', box).checked ? f : null);
+  box.addEventListener('click', e => {
+    const id = e.target.id;
+    if (id === 'kbExJ') { const sc = scope(); close(); kbExportJSON(sc); }
+    if (id === 'kbExZ') { const sc = scope(); close(); kbExportZip(sc); }
+    if (id === 'kbIm') { close(); $('#kbImpIn').click(); }
+    if (id === 'kbIOc') close();
+  });
+}
+// „to już było” – podobne artykuły przy tworzeniu zadania
+function kbSimilarHtml(text) {
+  const L = WLKB.similar(S.kb, text, norm, 3);
+  return L.length ? '<b>📚 ' + t('kb.similar') + '</b>' + L.map(a => '<details><summary>' + esc(a.title) + ' <span class="muted">· ' + esc(WLKB.pathText(S.kb, a.folder) || t('kb.noFolder')) + '</span></summary><div class="md">' + md(a.body.slice(0, 1500)) + '</div></details>').join('') : '';
+}
+document.addEventListener('input', e => {
+  if (e.target.id !== 'nTitle') return;
+  const box = $('#nSim'); if (!box) return;
+  clearTimeout(kbSimT); kbSimT = setTimeout(() => { const h = kbSimilarHtml(e.target.value); box.innerHTML = h; box.hidden = !h; }, 250);
+});
+let kbSimT = 0;
 function notifyScan() {
   if (!notifyOK() || S.inactive || !S.ready) return;
   const now = Date.now(), today = ymd(now);
@@ -4989,7 +5480,9 @@ function paletteItems() {
   const T = [...S.tasks.values()].sort((a, b) => info(b).last - info(a).last).map(x => ({ g: 't', ic: '●', cls: 'st-' + info(x).st, label: x.title, sub: ST(info(x).st) + (x.ticket ? ' · ' + x.ticket : '') + ' · ' + fmtD(info(x).last), fn: () => selectTask(x.id), hay: norm(x.title + ' ' + x.ticket + ' ' + x.tags.join(' ')) }));
   const C = [...S.cards.values()].sort((a, b) => a.col - b.col || a.order - b.order).map(c => ({ g: 'c', ic: '▦', label: c.title, sub: cardLabel(c) + (c.archived ? ' · ' + t('pc.archived') : ''), fn: () => { setView('kanban'); cardModal(c); }, hay: norm(c.title) }));
   const N = S.notes.map(n => ({ g: 'n', ic: '🗄', label: n.title || n.text.split('\n')[0].slice(0, 80) || '—', sub: t('drawer.title'), fn: () => { if (!padNote(n.id)) PAD.notes.push({ id: n.id, title: n.title, text: n.text, keep: true }); if (PAD.pop !== n.id) PAD.active = n.id; padShow(); }, hay: norm(n.title + ' ' + n.text) }));
-  return { A, AT, T, C, N };
+  const K = S.kb.articles.map(a => ({ g: 'k', ic: '📚', label: a.title, sub: WLKB.pathText(S.kb, a.folder) || t('kb.noFolder'), fn: () => kbOpen(a.id), hay: norm(a.title + ' ' + a.tags.join(' ') + ' ' + WLKB.pathText(S.kb, a.folder)) }));
+  act('📚', t('kb.newArticle').replace(/^\+\s*/, ''), () => kbNew(), 'knowledge base article kb');
+  return { A, AT, T, C, N, K };
 }
 function palette() {
   if (S.modal) return;
@@ -5001,7 +5494,7 @@ function palette() {
     const q = norm($('#cpQ', box).value.trim()), terms = q.split(/\s+/).filter(Boolean);
     const m = it => terms.every(w => it.hay.includes(w));
     if (!terms.length) list = src.AT.filter(it => it.ic !== '📄').concat(src.A.slice(0, 10), src.T.slice(0, 8));
-    else list = src.A.filter(m).slice(0, 12).concat(src.T.filter(m).slice(0, 25), src.AT.filter(m).slice(0, 8), src.C.filter(m).slice(0, 15), src.N.filter(m).slice(0, 10));
+    else list = src.A.filter(m).slice(0, 12).concat(src.T.filter(m).slice(0, 25), src.AT.filter(m).slice(0, 8), src.C.filter(m).slice(0, 15), src.K.filter(m).slice(0, 15), src.N.filter(m).slice(0, 10));
     sel = Math.min(sel, Math.max(0, list.length - 1));
     let g = '';
     $('#cpList', box).innerHTML = list.length ? list.map((it, i) => {
@@ -5082,6 +5575,7 @@ async function init() {
   S.recurring = ((await idb.get('meta', 'recurring')) || []).map(normalizeRecur);
   S.absences = normalizeAbsences(await idb.get('meta', 'absences'));
   S.notes = normalizeNotes(await idb.get('meta', 'notes'));
+  S.kb = WLKB.normalize(await idb.get('meta', 'kb'));
   S.trash = normalizeTrash(await idb.get('meta', 'trash'));
   S.templates = normalizeTemplates(await idb.get('meta', 'templates'));
   const hc = await idb.get('meta', 'holidays'); S.holidays = hc === undefined ? null : hc;

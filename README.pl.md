@@ -51,6 +51,13 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 - **Powiadomienia** (Ustawienia) – nowe zaplanowane zadania, terminy kart, data zmiany zadania (15 min przed i w chwili)
   i opcjonalne przypomnienie o przerwie, jako powiadomienia systemowe, gdy aplikacja jest otwarta.
 
+**Baza wiedzy** (zakładka 📚)
+- Artykuły w drzewie katalogów, z tagami, Markdownem i załącznikami; przeciąganie, szybkie wyszukiwanie.
+- Jednym kliknięciem z zadania, notatki na osi czasu, karty Kanban albo rozwiązanego blokera – artykuł linkuje do źródła.
+- „Może to już było”: przy tworzeniu zadania aplikacja podpowiada podobne artykuły.
+- Import / eksport jako pakiet JSON albo pliki Markdown (ZIP) – format wspólny z przyszłą samodzielną aplikacją
+  **Recall** ([kb/FORMAT.md](kb/FORMAT.md)).
+
 **Tablica Kanban**
 - 5 stanów, konfigurowalne **etapy** w każdym stanie, przeciąganie kart, archiwum.
 - Karty z opisem, terminem, notatkami z historią, linkami i plikami.

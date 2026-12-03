@@ -51,6 +51,13 @@ nothing that needs admin rights, no account and no server. Your data never leave
 - **Notifications** (Settings) – new scheduled tasks, card due dates, a task's change date (15 min before and
   at the time) and an optional break reminder, as system notifications while the app is open.
 
+**Knowledge base** (tab 📚)
+- Articles in a folder tree with tags, Markdown and attachments; drag & drop, fast search.
+- One click from a task, a timeline note, a Kanban card or a resolved blocker – the article links back to its source.
+- "Maybe this happened before": similar articles are suggested when you create a new task.
+- Import / export as a JSON package or Markdown files (ZIP) – the format shared with the upcoming standalone app
+  **Recall** ([kb/FORMAT.md](kb/FORMAT.md)).
+
 **Kanban board**
 - 5 states, configurable **stages** inside each state, drag & drop, archive.
 - Cards with description, due date, notes with history, links, files.

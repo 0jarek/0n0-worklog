@@ -3,6 +3,22 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.10.5-nightly.5 – 2026-12-03
+- **📚 Baza wiedzy** – nowa zakładka: artykuły w **drzewie katalogów** (podkatalogi, przeciąganie katalogów i artykułów,
+  zmiana nazwy, usunięcie katalogu przenosi jego zawartość piętro wyżej), tagi, treść w Markdown (także klikane ☐),
+  załączniki (przycisk, przeciągnięcie, Ctrl+V), szybkie wyszukiwanie bez polskich znaków, kosz z cofaniem.
+- **Do bazy wiedzy prosto z pracy**: przycisk „📚 Do bazy wiedzy” przy zadaniu (opis + notatki + załączniki), przy karcie
+  Kanban (opis, rozwiązane blokery, notatki) i przy rozwiązanym blokerze (problem + rozwiązanie), a 📚 przy notatce na osi
+  czasu. Artykuł pamięta źródło (link do zadania / karty), a zadanie i karta pokazują „W bazie wiedzy: …”.
+- **„Może to już było”** – przy tworzeniu nowego zadania aplikacja podpowiada podobne artykuły z bazy wiedzy.
+- **Import / eksport** w formacie wspólnym z przyszłą samodzielną aplikacją **Recall**: pakiet JSON (z załącznikami)
+  albo Markdown w ZIP (zwykłe pliki .md w katalogach), cała baza albo tylko bieżący katalog. Import dokłada artykuły –
+  nowe dodaje, istniejące aktualizuje tylko nowszą wersją. Opis formatu: `kb/FORMAT.md`, wspólny kod: `kb/kb-core.js`.
+- Baza wiedzy w palecie poleceń (Ctrl+P) i zapisywana razem z dziennikiem (`data.json`, klucz `kb`).
+- Plik zapisany przez starszą wersję (bez bazy wiedzy i „Czekam na”) nie kasuje tych danych przy wczytaniu – ważne,
+  bo worklog.0n0.pl i worklog.0n0.pl/night korzystają z tych samych danych.
+- Nagłówek przy węższym oknie robi się kompaktowy (węższe zakładki, sama ikona 📝 notatnika) zamiast łamać się na dwie linie.
+
 ## 0.10.5-nightly.4 – 2026-12-03
 - **⏳ Czekam na…** – sprawy, na które czekasz (np. „Kowalski – akceptacja okna migracji”), przy zadaniu i przy karcie
   Kanban: od kogo, na co, opcjonalny termin. Wiersz pokazuje, od kiedy czekasz i ile zostało do terminu (po terminie –
