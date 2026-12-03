@@ -3,6 +3,11 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.10.5-nightly.1 – 2026-12-03
+- **Listy zadań `- [ ]` można odhaczać kliknięciem.** Kwadracik ☐ w sformatowanym tekście (opis zadania, opis karty,
+  notatki na osi czasu, notatki kart, raport dnia) zmienia się po kliknięciu w ☑ i z powrotem – zmiana od razu
+  zapisuje się w treści (`- [ ]` ↔ `- [x]`), bez otwierania edytora. Działa też z klawiatury (Tab, potem Spacja lub Enter).
+
 ## 0.10.4 – 2026-12-01
 Poprawka: szkic pola notatki i „inna godzina zdarzenia” są osobne dla każdego zadania.
 

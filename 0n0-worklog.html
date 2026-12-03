@@ -541,6 +541,8 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 .mdlbl{font-size:12px;color:var(--muted)}
 .mdlbl a{margin-left:6px;font-size:12px}
 .mdview{border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-height:34px;cursor:text;background:var(--panel);font-size:14px;color:var(--fg)}
+.md .cb[data-ln]{cursor:pointer;border-radius:3px}
+.md .cb[data-ln]:hover,.md .cb[data-ln]:focus-visible{color:var(--acc);outline:1px solid var(--acc);outline-offset:1px}
 .mdview:hover{border-color:var(--acc)}
 .mdedit textarea{width:100%;color:var(--fg);font-size:14px}
 .mdedit .hint{margin-top:2px}
@@ -749,7 +751,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.4';
+const APP_VERSION = '0.10.5-nightly.1';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1150,11 +1152,11 @@ function mdInline(s) {
 }
 const MD_LIST = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
 const MD_BLOCK = /^```|^#{1,4}\s|^\s*>|^\s*([-*+]|\d+[.)])\s+|^\s*([-*_])(\s*\2){2,}\s*$|^\|.*\|\s*$/;
-function mdList(lines, i) {
+function mdList(lines, i, off) {
   const items = [];
   while (i < lines.length) {
     const m = MD_LIST.exec(lines[i]);
-    if (m) { items.push({ ind: m[1].replace(/\t/g, '    ').length, ord: /\d/.test(m[2]), text: m[3] }); i++; }
+    if (m) { items.push({ ind: m[1].replace(/\t/g, '    ').length, ord: /\d/.test(m[2]), text: m[3], ln: i + (off || 0) }); i++; }
     else if (items.length && lines[i].trim() && /^\s{2,}/.test(lines[i])) { items[items.length - 1].text += '\n' + lines[i].trim(); i++; }
     else break;
   }
@@ -1171,12 +1173,13 @@ function mdList(lines, i) {
     else html += '</li>';
     const tm = /^\[([ xX])\]\s+([\s\S]*)$/.exec(it.text);
     const body = (tm ? tm[2] : it.text).split('\n').map(mdInline).join('<br>');
-    html += tm ? '<li class="task' + (tm[1] !== ' ' ? ' on' : '') + '"><span class="cb">' + (tm[1] !== ' ' ? '☑' : '☐') + '</span><span class="tx">' + body + '</span>' : '<li>' + body;
+    html += tm ? '<li class="task' + (tm[1] !== ' ' ? ' on' : '') + '"><span class="cb" data-ln="' + it.ln + '" title="' + esc(t('md.cb.tip')) + '" role="checkbox" tabindex="0" aria-checked="' + (tm[1] !== ' ') + '">' + (tm[1] !== ' ' ? '☑' : '☐') + '</span><span class="tx">' + body + '</span>' : '<li>' + body;
   }
   while (stack.length) html += '</li></' + stack.pop().tag + '>';
   return { html, i };
 }
-function md(src) {
+function md(src, off) {
+  off = off || 0;
   const lines = String(src == null ? '' : src).replace(/\r\n?/g, '\n').split('\n');
   let html = '', i = 0;
   while (i < lines.length) {
@@ -1193,12 +1196,12 @@ function md(src) {
     if ((m = /^(#{1,4})\s+(.*)$/.exec(l))) { const n = m[1].length + 2; html += '<h' + n + ' class="mdh">' + mdInline(m[2]) + '</h' + n + '>'; i++; continue; }
     if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { html += '<hr>'; i++; continue; }
     if (/^\s*>/.test(l)) {
-      const buf = [];
+      const buf = [], from = i;
       while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, ''));
-      html += '<blockquote>' + md(buf.join('\n')) + '</blockquote>';
+      html += '<blockquote>' + md(buf.join('\n'), off + from) + '</blockquote>';
       continue;
     }
-    if (MD_LIST.test(l)) { const r = mdList(lines, i); html += r.html; i = r.i; continue; }
+    if (MD_LIST.test(l)) { const r = mdList(lines, i, off); html += r.html; i = r.i; continue; }
     if (/^\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1])) {
       const row = x => x.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
       const head = row(l); i += 2;
@@ -1212,6 +1215,19 @@ function md(src) {
     html += '<p>' + buf.map(mdInline).join('<br>') + '</p>';
   }
   return html;
+}
+// odhaczenie punktu listy zadań „- [ ]” w źródle: ln = numer linii (data-ln z md())
+function mdToggle(src, ln) {
+  const lines = String(src == null ? '' : src).replace(/\r\n?/g, '\n').split('\n');
+  const m = /^((?:\s*>)*\s*(?:[-*+]|\d+[.)])\s+\[)([ xX])(\])/.exec(lines[ln] || '');
+  if (!m) return null;
+  lines[ln] = m[1] + (m[2] === ' ' ? 'x' : ' ') + m[3] + lines[ln].slice(m[0].length);
+  return lines.join('\n');
+}
+function mdCbFlip(cb) {
+  const on = cb.getAttribute('aria-checked') !== 'true';
+  cb.setAttribute('aria-checked', on); cb.textContent = on ? '☑' : '☐';
+  cb.closest('li').classList.toggle('on', on);
 }
 // podświetlenie wyników wyszukiwania w już wyrenderowanym HTML
 function hlDom(root, terms) {
@@ -1790,7 +1806,7 @@ function renderDetail() {
       const ms = pt(e.time), d = ymd(ms);
       if (d !== lastDay) { tl += '<div class="tld">' + esc(fmtDay(ms)) + '</div>'; lastDay = d; }
       tl += '<div class="ev e-' + esc(e.type) + '" data-ev="' + esc(e.id) + '"><div class="et">' + fmtHM(ms) + '</div><div class="eb">' + esc(EV(e.type)) + '</div><div class="ex">' +
-        (evText(e) ? '<div class="etx md' + (e.sys ? ' sys' : '') + '">' + md(evText(e)) + '</div>' : '') + shotsHtml(e.images) + '</div><button class="eedit" data-edit="' + esc(e.id) + '" title="' + esc(t('tl.edit')) + '">✎</button></div>';
+        (evText(e) ? '<div class="etx md' + (e.sys ? ' sys' : '') + '"' + (e.sys ? '' : ' data-mdtask="' + esc(x.id) + '" data-mdev="' + esc(e.id) + '"') + '>' + md(evText(e)) + '</div>' : '') + shotsHtml(e.images) + '</div><button class="eedit" data-edit="' + esc(e.id) + '" title="' + esc(t('tl.edit')) + '">✎</button></div>';
     }
   }
 
@@ -1864,7 +1880,7 @@ function renderDay() {
         '</div></div>').join('') + '</div></div>';
     h += '<div class="card"><h4>' + t('day.events', { n: evs.length }) + '</h4>' + evs.map(y =>
       '<div class="dayev e-' + esc(y.e.type) + '"><div class="et">' + fmtHM(y.ms) + '</div><div><a href="#" data-goto="' + esc(y.x.id) + '">' + esc(y.x.title) + '</a></div><div><span class="eb">' + esc(EV(y.e.type)) + '</span></div><div>' +
-      (evText(y.e) ? '<div class="etx md">' + md(evText(y.e)) + '</div>' : '') + shotsHtml(y.e.images) + '</div></div>').join('') + '</div>';
+      (evText(y.e) ? '<div class="etx md"' + (y.e.sys ? '' : ' data-mdtask="' + esc(y.x.id) + '" data-mdev="' + esc(y.e.id) + '"') + '>' + md(evText(y.e)) + '</div>' : '') + shotsHtml(y.e.images) + '</div></div>').join('') + '</div>';
   }
   $('#dMain').innerHTML = h;
   hydrate($('#dMain'));
@@ -3632,7 +3648,7 @@ function cardModal(c) {
     const col = S.board.cols[c.col];
     const stOpts = (!c.stage || col.stages.includes(c.stage)) ? col.stages : [c.stage].concat(col.stages);
     const links = c.links.length ? c.links.map(l => '<div class="klink">' + (linkTag(l.url, esc(l.title || l.url)) || '<span title="' + esc(t('link.unsafe')) + '">' + esc(l.title || l.url) + '</span>') + (l.title ? '<small class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(l.url) + '</small>' : '') + '<button class="x" data-rml="' + esc(l.id) + '" title="' + esc(t('k.link.remove')) + '">×</button></div>').join('') : '<span class="muted">' + t('common.none') + '</span>';
-    const notes = c.notes.slice().reverse().map(n => '<div class="knote' + (n.sys ? ' sys' : '') + '"><span class="kn-t">' + fmtDT(pt(n.time)) + '</span>' + (n.sys ? esc(noteText(n)) : '<div class="md">' + md(n.text) + '</div>') + (n.sys ? '' : ' <button class="x" data-rmn="' + esc(n.id) + '" title="' + esc(t('k.note.remove')) + '">×</button>') + '</div>').join('');
+    const notes = c.notes.slice().reverse().map(n => '<div class="knote' + (n.sys ? ' sys' : '') + '"><span class="kn-t">' + fmtDT(pt(n.time)) + '</span>' + (n.sys ? esc(noteText(n)) : '<div class="md" data-mdcard="' + esc(c.id) + '" data-mdnote="' + esc(n.id) + '">' + md(n.text) + '</div>') + (n.sys ? '' : ' <button class="x" data-rmn="' + esc(n.id) + '" title="' + esc(t('k.note.remove')) + '">×</button>') + '</div>').join('');
     const ob = openBlockers(c), blks = ob.concat(c.blockers.filter(b => b.resolved).sort((a, b) => pt(b.resolved) - pt(a.resolved)));
     const done = c.checklist.filter(i => i.done).length, pct = c.checklist.length ? Math.round(done / c.checklist.length * 100) : 0;
     box.innerHTML =
@@ -3891,6 +3907,36 @@ document.addEventListener('click', e => {
   const v = e.target.closest('.mdview');
   if (v && !e.target.closest('a')) mdOpen(v.dataset.mdview);
 });
+document.addEventListener('click', e => {
+  const cb = e.target.closest('.cb[data-ln]');
+  if (cb) { e.preventDefault(); e.stopPropagation(); mdCheck(cb); }
+}, true);
+document.addEventListener('keydown', e => {
+  const cb = e.target.closest && e.target.closest('.cb[data-ln]');
+  if (cb && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); e.stopPropagation(); mdCheck(cb); }
+}, true);
+// klik w ☐/☑ w sformatowanym tekście: zmiana w źródle i zapis, bez przebudowy widoku
+async function mdCheck(cb) {
+  const ln = +cb.dataset.ln, v = cb.closest('.mdview'), ev = cb.closest('[data-mdev]'), kn = cb.closest('[data-mdnote]');
+  if (v) {
+    const ta = document.getElementById(v.dataset.mdview); if (!ta) return;
+    const nv = mdToggle(ta.value, ln); if (nv == null) return;
+    ta.value = nv; ta.dataset.orig = nv; ta.dispatchEvent(new Event('change', { bubbles: true }));
+    mdCbFlip(cb);
+  } else if (ev) {
+    const x = S.tasks.get(ev.dataset.mdtask), y = x && x.events.find(z => z.id === ev.dataset.mdev);
+    if (!y || y.sys) return;
+    const nv = mdToggle(y.text, ln); if (nv == null) return;
+    y.text = nv; await saveTask(x);
+    $$('[data-mdev="' + CSS.escape(y.id) + '"] .cb[data-ln="' + ln + '"]').forEach(mdCbFlip);
+  } else if (kn) {
+    const c = S.cards.get(kn.dataset.mdcard), n = c && c.notes.find(z => z.id === kn.dataset.mdnote);
+    if (!n || n.sys) return;
+    const nv = mdToggle(n.text, ln); if (nv == null) return;
+    n.text = nv; await saveCard(c);
+    mdCbFlip(cb);
+  }
+}
 document.addEventListener('change', e => { if (e.target.tagName === 'TEXTAREA') e.target.dataset.orig = e.target.value; }, true);
 document.addEventListener('focusout', e => {
   const ta = e.target;

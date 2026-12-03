@@ -742,6 +742,7 @@ window.WORKLOG_LANG.pl = {
   'md.ul': "Lista punktowana",
   'md.ol': "Lista numerowana",
   'md.task': "Lista zadań [ ]",
+  'md.cb.tip': "Kliknij, aby odhaczyć",
   'md.quote': "Cytat",
   'md.link': "Link (Ctrl+K)",
   'md.text': "tekst",
@@ -750,7 +751,7 @@ window.WORKLOG_LANG.pl = {
   'md.edit': "edytuj",
   'md.clickEdit': "Kliknij, aby edytować",
   'md.hint': "Markdown: **pogrubienie**, *kursywa*, `kod`, ```blok kodu```, - lista, - [ ] zadanie, &gt; cytat, [tekst](adres), | tabela |",
-  'help.md': "<p><b>Markdown</b> – w notatkach, opisach, blokerach i listach możesz formatować tekst: <code>**pogrubienie**</code>, <code>*kursywa*</code>, <code>~~przekreślenie~~</code>, <code>`kod`</code>, blok kodu między liniami <code>```</code>, nagłówki <code>## Tytuł</code>, listy <code>- punkt</code> / <code>1. punkt</code>, lista zadań <code>- [ ]</code> / <code>- [x]</code>, cytat <code>&gt; tekst</code>, link <code>[tekst](https://adres)</code>, tabela <code>| a | b |</code>. Skróty: Ctrl+B, Ctrl+I, Ctrl+K.</p>",
+  'help.md': "<p><b>Markdown</b> – w notatkach, opisach, blokerach i listach możesz formatować tekst: <code>**pogrubienie**</code>, <code>*kursywa*</code>, <code>~~przekreślenie~~</code>, <code>`kod`</code>, blok kodu między liniami <code>```</code>, nagłówki <code>## Tytuł</code>, listy <code>- punkt</code> / <code>1. punkt</code>, lista zadań <code>- [ ]</code> / <code>- [x]</code> (kliknięcie ☐ odhacza punkt), cytat <code>&gt; tekst</code>, link <code>[tekst](https://adres)</code>, tabela <code>| a | b |</code>. Skróty: Ctrl+B, Ctrl+I, Ctrl+K.</p>",
 
   'settings.theme': "Motyw kolorystyczny",
   'theme.auto': "Domyślny",

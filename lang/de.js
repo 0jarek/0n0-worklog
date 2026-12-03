@@ -740,6 +740,7 @@ window.WORKLOG_LANG.de = {
   'md.ul': "Aufzählung",
   'md.ol': "Nummerierte Liste",
   'md.task': "Aufgabenliste [ ]",
+  'md.cb.tip': "Klicken zum Abhaken",
   'md.quote': "Zitat",
   'md.link': "Link (Strg+K)",
   'md.text': "Text",
@@ -748,7 +749,7 @@ window.WORKLOG_LANG.de = {
   'md.edit': "bearbeiten",
   'md.clickEdit': "Zum Bearbeiten klicken",
   'md.hint': "Markdown: **fett**, *kursiv*, `Code`, ```Codeblock```, - Liste, - [ ] Aufgabe, &gt; Zitat, [Text](Adresse), | Tabelle |",
-  'help.md': "<p><b>Markdown</b> – Notizen, Beschreibungen, Blocker und Checklisten lassen sich formatieren: <code>**fett**</code>, <code>*kursiv*</code>, <code>~~durchgestrichen~~</code>, <code>`Code`</code>, Codeblock zwischen <code>```</code>-Zeilen, Überschriften <code>## Titel</code>, Listen <code>- Punkt</code> / <code>1. Punkt</code>, Aufgabenlisten <code>- [ ]</code> / <code>- [x]</code>, Zitate <code>&gt; Text</code>, Links <code>[Text](https://adresse)</code>, Tabellen <code>| a | b |</code>. Kürzel: Strg+B, Strg+I, Strg+K.</p>",
+  'help.md': "<p><b>Markdown</b> – Notizen, Beschreibungen, Blocker und Checklisten lassen sich formatieren: <code>**fett**</code>, <code>*kursiv*</code>, <code>~~durchgestrichen~~</code>, <code>`Code`</code>, Codeblock zwischen <code>```</code>-Zeilen, Überschriften <code>## Titel</code>, Listen <code>- Punkt</code> / <code>1. Punkt</code>, Aufgabenlisten <code>- [ ]</code> / <code>- [x]</code> (Klick auf ☐ hakt den Punkt ab), Zitate <code>&gt; Text</code>, Links <code>[Text](https://adresse)</code>, Tabellen <code>| a | b |</code>. Kürzel: Strg+B, Strg+I, Strg+K.</p>",
 
   'settings.theme': "Farbschema",
   'theme.auto': "Standard",

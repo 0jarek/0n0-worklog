@@ -5,6 +5,11 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.10.5-nightly.1 – 2026-12-03
+- **Task lists `- [ ]` can be ticked with a click.** The ☐ box in formatted text (task description, card description,
+  timeline notes, card notes, day report) turns into ☑ and back when clicked – the change is saved straight into the
+  text (`- [ ]` ↔ `- [x]`) without opening the editor. Works from the keyboard too (Tab, then Space or Enter).
+
 ## 0.10.4 – 2026-12-01
 Fix: the note box draft and "different event time" are kept per task.
 

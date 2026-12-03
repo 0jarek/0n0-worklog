@@ -742,6 +742,7 @@ window.WORKLOG_LANG.en = {
   'md.ul': "Bulleted list",
   'md.ol': "Numbered list",
   'md.task': "Task list [ ]",
+  'md.cb.tip': "Click to tick off",
   'md.quote': "Quote",
   'md.link': "Link (Ctrl+K)",
   'md.text': "text",
@@ -750,7 +751,7 @@ window.WORKLOG_LANG.en = {
   'md.edit': "edit",
   'md.clickEdit': "Click to edit",
   'md.hint': "Markdown: **bold**, *italic*, `code`, ```code block```, - list, - [ ] task, &gt; quote, [text](url), | table |",
-  'help.md': "<p><b>Markdown</b> – notes, descriptions, blockers and checklists support formatting: <code>**bold**</code>, <code>*italic*</code>, <code>~~strike~~</code>, <code>`code`</code>, a code block between <code>```</code> lines, headings <code>## Title</code>, lists <code>- item</code> / <code>1. item</code>, task lists <code>- [ ]</code> / <code>- [x]</code>, quotes <code>&gt; text</code>, links <code>[text](https://url)</code>, tables <code>| a | b |</code>. Shortcuts: Ctrl+B, Ctrl+I, Ctrl+K.</p>",
+  'help.md': "<p><b>Markdown</b> – notes, descriptions, blockers and checklists support formatting: <code>**bold**</code>, <code>*italic*</code>, <code>~~strike~~</code>, <code>`code`</code>, a code block between <code>```</code> lines, headings <code>## Title</code>, lists <code>- item</code> / <code>1. item</code>, task lists <code>- [ ]</code> / <code>- [x]</code> (click ☐ to tick an item), quotes <code>&gt; text</code>, links <code>[text](https://url)</code>, tables <code>| a | b |</code>. Shortcuts: Ctrl+B, Ctrl+I, Ctrl+K.</p>",
 
   'settings.theme': "Colour theme",
   'theme.auto': "Default",
