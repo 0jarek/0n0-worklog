@@ -18,7 +18,8 @@ window.WORKLOG_LANG.en = {
   'btn.resume': '▶ Resume',
   'btn.start.tip': 'Start / resume work (with the note text, if any)',
   'btn.pause': '❚❚ Pause',
-  'btn.pause.tip': 'Pause (with the note text, if any)',
+  'btn.pause.tip': 'Pause (with the note text, if any) · Ctrl+Shift+Enter',
+  'btn.pauseNote': '❚❚ Pause with note',
   'btn.done': '✔ Finish',
   'btn.done.tip': 'Finish the task (with the note text, if any)',
   'btn.cancelTask': '✖ Cancel task',
@@ -136,7 +137,7 @@ window.WORKLOG_LANG.en = {
   'tl.edit': 'Edit event (time, text, attachments)',
   'run.none': 'No task running',
 
-  'composer.ph': 'Note: what was done, decisions, problems…   Ctrl+V – paste a screenshot,  drop files,  Ctrl+Enter – add note.\nThe text and attachments are also attached to Start / Pause / Finish.',
+  'composer.ph': 'Note: what was done, decisions, problems…   Ctrl+V – paste a screenshot,  drop files,  Ctrl+Enter – add note,  Ctrl+Shift+Enter – note + pause.\nThe text and attachments are also attached to Start / Pause / Finish.',
   'composer.add': 'Add note',
   'composer.file': 'Add file',
   'composer.file.tip': 'Any file: image, PDF, log, document…',
@@ -255,7 +256,7 @@ window.WORKLOG_LANG.en = {
   'help.version': 'beta version',
   'help.html': '<ul>' +
     '<li><b>Ctrl+V</b> – paste a screenshot from the clipboard into the note (e.g. after <b>Win+Shift+S</b>). You can also attach any file (button or drag &amp; drop). Web addresses and \\\\server\\share paths in text become links.</li>' +
-    '<li><b>Ctrl+Enter</b> – add note · <b>Ctrl+S</b> – save · <b>Alt+N</b> – new task · <b>Alt+M</b> – notepad · <b>Ctrl+P</b> – command palette · <b>Ctrl+Z</b> – undo delete · <b>/</b> – search</li>' +
+    '<li><b>Ctrl+Enter</b> – add note · <b>Ctrl+Shift+Enter</b> – note + pause · <b>Ctrl+S</b> – save · <b>Alt+N</b> – new task · <b>Alt+M</b> – notepad · <b>Ctrl+P</b> – command palette · <b>Ctrl+Z</b> – undo delete · <b>/</b> – search</li>' +
     '<li>The note text and attachments are attached to <b>Start / Pause / Finish</b>, e.g. “paused – waiting for the vendor”.</li>' +
     '<li>“<b>different event time</b>” – when you forgot to click on time. Every event can be corrected with ✎ on the timeline.</li>' +
     '<li>Search: words (all must match), <b>"exact phrase"</b>, <b>#tag</b>, <b>-exclude</b>. Diacritics are ignored.</li>' +

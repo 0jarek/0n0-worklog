@@ -5,6 +5,12 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.10.5-nightly.2 – 2026-12-03
+- **"Pause with note"**: when the note box contains text or an attachment, the "❚❚ Pause" button turns into
+  "❚❚ Pause with note" – so it is clear the note is saved together with the pause (it already worked like that, but it
+  wasn't visible). New shortcut **Ctrl+Shift+Enter** – adds the note and pauses the task right away (when the task is not
+  running, it just adds the note).
+
 ## 0.10.5-nightly.1 – 2026-12-03
 - **Task lists `- [ ]` can be ticked with a click.** The ☐ box in formatted text (task description, card description,
   timeline notes, card notes, day report) turns into ☑ and back when clicked – the change is saved straight into the

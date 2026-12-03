@@ -3,6 +3,12 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.10.5-nightly.2 – 2026-12-03
+- **„Pauza z notatką”**: gdy w polu notatki jest wpisany tekst albo załącznik, przycisk „❚❚ Pauza” zmienia się
+  w „❚❚ Pauza z notatką” – widać od razu, że notatka zapisze się razem z pauzą (tak działało już wcześniej, ale nie było
+  tego widać). Nowy skrót **Ctrl+Shift+Enter** – dodaje notatkę i od razu wstrzymuje zadanie (gdy zadanie nie trwa,
+  dodaje samą notatkę).
+
 ## 0.10.5-nightly.1 – 2026-12-03
 - **Listy zadań `- [ ]` można odhaczać kliknięciem.** Kwadracik ☐ w sformatowanym tekście (opis zadania, opis karty,
   notatki na osi czasu, notatki kart, raport dnia) zmienia się po kliknięciu w ☑ i z powrotem – zmiana od razu

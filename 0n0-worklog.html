@@ -751,7 +751,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.5-nightly.1';
+const APP_VERSION = '0.10.5-nightly.2';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1566,6 +1566,7 @@ function renderPending() {
   $('#pending').innerHTML = S.pending.map((p, i) => '<div class="pimg" title="' + esc(p.name) + '">' +
     (p.url ? '<img src="' + p.url + '" alt="">' : '<span class="fchip"><span class="fext">' + esc(extLabel(p.name)) + '</span><span class="fname">' + esc(p.name) + '</span><small>' + fmtSize(p.blob.size) + '</small></span>') +
     '<button data-rmp="' + i + '" title="' + esc(t('common.remove')) + '">×</button></div>').join('');
+  updatePauseBtn();
 }
 /* Szkic pola notatki – osobno dla każdego zadania (tekst, załączniki, „inna godzina zdarzenia”), meta 'drafts'.
    composerSync() przy pokazaniu innego zadania odkłada szkic bieżącego i wczytuje szkic nowego. */
@@ -1575,7 +1576,12 @@ function draftFromComposer() {
   return d.text.trim() || d.imgs.length || d.timeOn ? d : null;
 }
 function persistDrafts() { clearTimeout(draftTimer); draftTimer = setTimeout(() => meta('drafts', S.drafts), 400); }
+// „Pauza” → „Pauza z notatką”, gdy w polu notatki jest treść lub załącznik
+const composerHasNote = () => !!($('#cText').value.trim() || S.pending.length);
+const pauseLabel = () => t(composerHasNote() ? 'btn.pauseNote' : 'btn.pause');
+function updatePauseBtn() { const b = $('#dcontent [data-act=pause]'); if (b) b.textContent = pauseLabel(); }
 function saveDraft() {
+  updatePauseBtn();
   if (!draftFor) return;
   const d = draftFromComposer();
   if (d) S.drafts[draftFor] = d; else delete S.drafts[draftFor];
@@ -1770,7 +1776,7 @@ function renderDetail() {
   const A = (act, label, cls, tip) => '<button class="btn ' + (cls || '') + '" data-act="' + act + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + label + '</button>';
   let acts = '';
   if (i.st !== 'running') acts += A('start', i.st === 'todo' ? t('btn.start') : t('btn.resume'), 'go', t('btn.start.tip'));
-  else acts += A('pause', t('btn.pause'), 'warn', t('btn.pause.tip'));
+  else acts += A('pause', pauseLabel(), 'warn', t('btn.pause.tip'));
   if (isOpen(i.st)) acts += A('done', t('btn.done'), 'ok', t('btn.done.tip')) + A('cancel', t('btn.cancelTask'), '');
   else acts += A('reopen', t('btn.reopen'), '');
   acts += '<div class="dd"><button class="btn" data-dd>' + t('btn.newLinked') + '</button><div class="ddm" hidden>' +
@@ -4146,7 +4152,7 @@ document.addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && (e.key === 'm' || e.key === 'M')) { e.preventDefault(); padToggle(); return; }
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z') && undoFn && !/INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); undoRun(); return; }
   if (e.target.closest && e.target.closest('.pad')) return; // w notatniku pozostałe skróty nie działają
-  if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); const ae = document.activeElement, fe = ae && ae.closest ? (ae.closest('wl-dt') || ae) : ae; if (fe && /^f[A-Z]/.test(fe.id || '')) ae.blur(); doAction(curTask(), 'note'); return; }
+  if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); const ae = document.activeElement, fe = ae && ae.closest ? (ae.closest('wl-dt') || ae) : ae; if (fe && /^f[A-Z]/.test(fe.id || '')) ae.blur(); const x = curTask(); doAction(x, e.shiftKey && x && info(x).st === 'running' ? 'pause' : 'note'); return; }
   const inField = /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
   if (e.key === '/' && !inField) { e.preventDefault(); if (S.view === 'kanban') { $('#kq').focus(); $('#kq').select(); } else { setView('tasks'); $('#q').focus(); $('#q').select(); } }
   if (e.key === 'Escape' && document.activeElement === $('#q')) { $('#q').value = ''; S.q = ''; renderList(); renderDetail(); }

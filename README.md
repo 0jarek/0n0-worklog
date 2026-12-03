@@ -160,6 +160,7 @@ your data anywhere. The installed app adds `sw.js` and `manifest.webmanifest`, w
 | `/` | Search |
 | `Ctrl+V` | Paste a screenshot into a note |
 | `Ctrl+Enter` | Add note |
+| `Ctrl+Shift+Enter` | Add note and pause the task |
 | `Ctrl+S` | Save to folder |
 | `Ctrl+B` / `Ctrl+I` / `Ctrl+K` | Bold / italic / link |
 

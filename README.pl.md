@@ -161,6 +161,7 @@ przechowują wyłącznie pliki samej aplikacji.
 | `/` | Szukaj |
 | `Ctrl+V` | Wklej zrzut ekranu do notatki |
 | `Ctrl+Enter` | Dodaj notatkę |
+| `Ctrl+Shift+Enter` | Dodaj notatkę i wstrzymaj zadanie |
 | `Ctrl+S` | Zapisz do folderu |
 | `Ctrl+B` / `Ctrl+I` / `Ctrl+K` | Pogrubienie / kursywa / link |
 
