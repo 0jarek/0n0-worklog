@@ -44,10 +44,19 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 - **Szablony zadań** (⋯ → Szablony zadań) – gotowy tytuł, nr zgłoszenia, tagi i lista kroków, wybierane przy tworzeniu zadania.
 - **Paleta poleceń** (Ctrl+P) – wpisz kilka liter, żeby przejść do zadania, karty lub notatki albo uruchomić akcję
   (pauza, zakończ, nowe zadanie z szablonu, widoki, ustawienia…).
+- **Czekam na…** (⏳ w nagłówku) – sprawy, na które czekasz od innych, przy zadaniach i kartach Kanban, z opcjonalnym
+  terminem; jedna lista wszystkiego, po terminie na czerwono, powiadomienie w dniu terminu.
 - **Kosz z cofaniem** – usunięte zadania, karty i notatki z szuflady trafiają na 30 dni do ⋯ → Kosz; zaraz po usunięciu
   możesz kliknąć *Cofnij* (albo Ctrl+Z).
 - **Powiadomienia** (Ustawienia) – nowe zaplanowane zadania, terminy kart, data zmiany zadania (15 min przed i w chwili)
   i opcjonalne przypomnienie o przerwie, jako powiadomienia systemowe, gdy aplikacja jest otwarta.
+
+**Baza wiedzy** (zakładka 📚)
+- Artykuły w drzewie katalogów, z tagami, Markdownem i załącznikami; przeciąganie, szybkie wyszukiwanie.
+- Jednym kliknięciem z zadania, notatki na osi czasu, karty Kanban albo rozwiązanego blokera – artykuł linkuje do źródła.
+- „Może to już było”: przy tworzeniu zadania aplikacja podpowiada podobne artykuły.
+- Import / eksport jako pakiet JSON albo pliki Markdown (ZIP) – format wspólny z przyszłą samodzielną aplikacją
+  **Recall** ([kb/FORMAT.md](kb/FORMAT.md)).
 
 **Tablica Kanban**
 - 5 stanów, konfigurowalne **etapy** w każdym stanie, przeciąganie kart, archiwum.
@@ -161,6 +170,7 @@ przechowują wyłącznie pliki samej aplikacji.
 | `/` | Szukaj |
 | `Ctrl+V` | Wklej zrzut ekranu do notatki |
 | `Ctrl+Enter` | Dodaj notatkę |
+| `Ctrl+Shift+Enter` | Dodaj notatkę i wstrzymaj zadanie (albo wznów, gdy jest wstrzymane) |
 | `Ctrl+S` | Zapisz do folderu |
 | `Ctrl+B` / `Ctrl+I` / `Ctrl+K` | Pogrubienie / kursywa / link |
 

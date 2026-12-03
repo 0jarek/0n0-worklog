@@ -5,6 +5,60 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.10.6 – 2026-12-03
+Knowledge base with a folder tree, "Waiting for…", the "Add note ▾" menu, clickable ☐ task lists with the time recorded on the
+timeline. (Test builds were numbered 0.10.5-nightly.N – 0.10.5 was not released on its own.)
+
+- **PWA fix**: the app installed from worklog.0n0.pl also covered worklog.0n0.pl/night – it opened the test version in its
+  window and reported an "update". Each version is now a separate app (scope: `0n0-worklog.html` only). If the app window
+  still shows the night version, close it and open it again.
+
+### 0.10.5-nightly.5 – 2026-12-03
+- **📚 Knowledge base** – a new tab: articles in a **folder tree** (subfolders, drag & drop of folders and articles,
+  renaming, deleting a folder moves its content one level up), tags, Markdown content (clickable ☐ too), attachments
+  (button, drag & drop, Ctrl+V), fast accent-insensitive search, trash with undo.
+- **Straight from your work**: the "📚 To knowledge base" button on a task (description + notes + attachments), on a Kanban
+  card (description, resolved blockers, notes) and on a resolved blocker (problem + solution), and 📚 on a timeline note.
+  The article remembers its source (a link to the task / card), and the task and card show "In the knowledge base: …".
+- **"Maybe this happened before"** – when you create a new task, similar knowledge base articles are suggested.
+- **Import / export** in the format shared with the upcoming standalone **Recall** app: a JSON package (with attachments)
+  or Markdown in a ZIP (plain .md files in folders), the whole base or the current folder only. Import adds articles –
+  new ones are added, existing ones only updated by a newer version. Format: `kb/FORMAT.md`, shared code: `kb/kb-core.js`.
+- The knowledge base is in the command palette (Ctrl+P) and is saved with the journal (`data.json`, key `kb`).
+- A file saved by an older version (without the knowledge base and "Waiting for") no longer wipes that data on load –
+  important because worklog.0n0.pl and worklog.0n0.pl/night share the same data.
+- In a narrower window the header becomes compact (narrower tabs, notepad icon only) instead of wrapping to two lines.
+
+### 0.10.5-nightly.4 – 2026-12-03
+- **⏳ Waiting for…** – things you are waiting for (e.g. "Smith – approval of the migration window") on a task and on
+  a Kanban card: from whom, what, an optional due date. Each row shows how long you have been waiting and how long until
+  the due date (overdue in red). **✓ Received** moves it to a collapsed "Received" list, from where it can be restored.
+  Adding, receiving and restoring leave an entry on the task timeline / in the card history.
+- **⏳ n** button in the header (red when something is overdue) and ⋯ → Waiting for… – one list from all tasks and cards,
+  grouped: overdue / today / with a due date / no due date; tick off, change the date, jump to the task or card.
+- ⏳ n badge in the task list and on Kanban cards, search also by "who / what", a notification on the due date and when
+  overdue (if notifications are on), an entry in the command palette (Ctrl+P).
+
+### 0.10.5-nightly.3 – 2026-12-03
+- **"Add note ▾" button** instead of the changing "Pause with note" label from nightly.2: it adds just the note by default,
+  and the ▾ arrow opens **Add and pause** (task running), **Add and resume** / **Add and start** (paused / not started yet)
+  and **Add and finish**. The "❚❚ Pause" button at the top looks as before.
+  Shortcut **Ctrl+Shift+Enter** = note + pause, or note + resume when the task is paused.
+- **Ticking an item records the time (change log / runbook)**: clicking ☐ in a task description adds
+  "✓ Ticked: database backup" with the time to the timeline, unticking adds "☐ Unticked: …". In a Kanban card
+  description the entry goes to the card history. A mistake (clicking back within 2 minutes) simply removes the entry.
+
+### 0.10.5-nightly.2 – 2026-12-03
+- **"Pause with note"**: when the note box contains text or an attachment, the "❚❚ Pause" button turns into
+  "❚❚ Pause with note" – so it is clear the note is saved together with the pause (it already worked like that, but it
+  wasn't visible). New shortcut **Ctrl+Shift+Enter** – adds the note and pauses the task right away (when the task is not
+  running, it just adds the note).
+
+### 0.10.5-nightly.1 – 2026-12-03
+- **Task lists `- [ ]` can be ticked with a click.** The ☐ box in formatted text (task description, card description,
+  timeline notes, card notes, day report) turns into ☑ and back when clicked – the change is saved straight into the
+  text (`- [ ]` ↔ `- [x]`) without opening the editor. Works from the keyboard too (Tab, then Space or Enter).
+
 ## 0.10.4 – 2026-12-01
 Fix: the note box draft and "different event time" are kept per task.
 

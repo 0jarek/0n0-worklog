@@ -2,7 +2,7 @@
    Network first (always the newest version when online), cache as fallback.
    Only the app's own files; nothing is ever sent anywhere. */
 const CACHE = '0n0-worklog-v1';
-const FILES = ['0n0-worklog.html', 'lang/pl.js', 'lang/en.js', 'lang/de.js', 'lang/it.js', 'lang/es.js', 'lang/fr.js',
+const FILES = ['0n0-worklog.html', 'lang/pl.js', 'lang/en.js', 'lang/de.js', 'lang/it.js', 'lang/es.js', 'lang/fr.js', 'kb/kb-core.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'favicon.ico'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

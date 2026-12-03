@@ -44,10 +44,19 @@ nothing that needs admin rights, no account and no server. Your data never leave
 - **Task templates** (⋯ → Task templates) – ready-made title, ticket, tags and checklist, picked when creating a task.
 - **Command palette** (Ctrl+P) – type a few letters to jump to a task, card or note, or run an action
   (pause, finish, new task from a template, views, settings…).
+- **Waiting for…** (⏳ in the header) – things you wait for from other people, on tasks and Kanban cards, with an optional
+  due date; one list of everything, overdue items in red, a notification on the due date.
 - **Trash with undo** – deleted tasks, cards and drawer notes go to ⋯ → Trash for 30 days; right after deleting
   you can click *Undo* (or press Ctrl+Z).
 - **Notifications** (Settings) – new scheduled tasks, card due dates, a task's change date (15 min before and
   at the time) and an optional break reminder, as system notifications while the app is open.
+
+**Knowledge base** (tab 📚)
+- Articles in a folder tree with tags, Markdown and attachments; drag & drop, fast search.
+- One click from a task, a timeline note, a Kanban card or a resolved blocker – the article links back to its source.
+- "Maybe this happened before": similar articles are suggested when you create a new task.
+- Import / export as a JSON package or Markdown files (ZIP) – the format shared with the upcoming standalone app
+  **Recall** ([kb/FORMAT.md](kb/FORMAT.md)).
 
 **Kanban board**
 - 5 states, configurable **stages** inside each state, drag & drop, archive.
@@ -160,6 +169,7 @@ your data anywhere. The installed app adds `sw.js` and `manifest.webmanifest`, w
 | `/` | Search |
 | `Ctrl+V` | Paste a screenshot into a note |
 | `Ctrl+Enter` | Add note |
+| `Ctrl+Shift+Enter` | Add note and pause the task (or resume it, when paused) |
 | `Ctrl+S` | Save to folder |
 | `Ctrl+B` / `Ctrl+I` / `Ctrl+K` | Bold / italic / link |
 
