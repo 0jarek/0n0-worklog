@@ -4,7 +4,7 @@
   "description": "Offline work-day journal and Kanban board. Your data stays on your device.",
   "id": "./0n0-worklog.html",
   "start_url": "./0n0-worklog.html",
-  "scope": "./",
+  "scope": "./0n0-worklog.html",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone"],
   "launch_handler": { "client_mode": "focus-existing" },

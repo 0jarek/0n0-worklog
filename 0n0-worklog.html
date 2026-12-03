@@ -839,7 +839,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.5-nightly.5';
+const APP_VERSION = '0.10.6';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -5545,7 +5545,12 @@ let installEv = null;
 const standalone = () => matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay)').matches || navigator.standalone === true;
 if (/^https?:$/.test(location.protocol)) {
   const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  // zakres tylko „0n0-worklog.html” – wersja z / nie obejmuje /night/ (i odwrotnie): osobne aplikacje PWA, osobne service workery
+  if ('serviceWorker' in navigator) {
+    const scope = new URL('0n0-worklog.html', location.href).href, old = new URL('./', location.href).href;
+    navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { if (r.scope === old) r.unregister(); })).catch(() => {});
+    navigator.serviceWorker.register('sw.js', { scope }).catch(() => {});
+  }
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; });
   addEventListener('appinstalled', () => { installEv = null; $('#mInstall').hidden = true; toast(t('app.installed')); });
 }

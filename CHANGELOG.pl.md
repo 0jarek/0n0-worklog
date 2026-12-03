@@ -3,7 +3,15 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
-## 0.10.5-nightly.5 – 2026-12-03
+## 0.10.6 – 2026-12-03
+Baza wiedzy z drzewem katalogów, „Czekam na…”, rozwijany przycisk „Dodaj notatkę ▾”, klikane listy zadań ☐ z zapisem godziny
+na osi czasu. (Wersje testowe nosiły numer 0.10.5-nightly.N – 0.10.5 nie było wydane osobno.)
+
+- **Poprawka PWA**: zainstalowana aplikacja z worklog.0n0.pl obejmowała też worklog.0n0.pl/night – otwierała wersję
+  testową w swoim oknie i zgłaszała „aktualizację”. Teraz każda wersja jest osobną aplikacją (zakres tylko
+  `0n0-worklog.html`). Jeśli okno aplikacji nadal pokazuje wersję night – zamknij je i otwórz ponownie.
+
+### 0.10.5-nightly.5 – 2026-12-03
 - **📚 Baza wiedzy** – nowa zakładka: artykuły w **drzewie katalogów** (podkatalogi, przeciąganie katalogów i artykułów,
   zmiana nazwy, usunięcie katalogu przenosi jego zawartość piętro wyżej), tagi, treść w Markdown (także klikane ☐),
   załączniki (przycisk, przeciągnięcie, Ctrl+V), szybkie wyszukiwanie bez polskich znaków, kosz z cofaniem.
@@ -19,7 +27,7 @@ Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmienia�
   bo worklog.0n0.pl i worklog.0n0.pl/night korzystają z tych samych danych.
 - Nagłówek przy węższym oknie robi się kompaktowy (węższe zakładki, sama ikona 📝 notatnika) zamiast łamać się na dwie linie.
 
-## 0.10.5-nightly.4 – 2026-12-03
+### 0.10.5-nightly.4 – 2026-12-03
 - **⏳ Czekam na…** – sprawy, na które czekasz (np. „Kowalski – akceptacja okna migracji”), przy zadaniu i przy karcie
   Kanban: od kogo, na co, opcjonalny termin. Wiersz pokazuje, od kiedy czekasz i ile zostało do terminu (po terminie –
   na czerwono). **✓ Otrzymane** odkłada sprawę do zwiniętej listy „Otrzymane”, skąd można ją przywrócić.
@@ -29,7 +37,7 @@ Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmienia�
 - Znaczek ⏳ n na liście zadań i na kartach Kanban, wyszukiwanie także po „od kogo / na co”, powiadomienie w dniu
   terminu i po terminie (gdy powiadomienia są włączone), pozycja w palecie poleceń (Ctrl+P).
 
-## 0.10.5-nightly.3 – 2026-12-03
+### 0.10.5-nightly.3 – 2026-12-03
 - **Przycisk „Dodaj notatkę ▾”** zamiast zmieniającego się napisu „Pauza z notatką” z nightly.2: domyślnie dodaje
   samą notatkę, a strzałka ▾ rozwija **Dodaj i wstrzymaj** (gdy zadanie trwa), **Dodaj i wznów** / **Dodaj i rozpocznij**
   (gdy jest wstrzymane / jeszcze nie rozpoczęte) oraz **Dodaj i zakończ**. Przycisk „❚❚ Pauza” u góry wygląda jak dawniej.
@@ -38,13 +46,13 @@ Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmienia�
   „✓ Odhaczono: backup bazy” z godziną, a odznaczenie – „☐ Odznaczono: …”. W opisie karty Kanban wpis trafia do historii
   karty. Pomyłkę (odwrotne kliknięcie w ciągu 2 minut) aplikacja po prostu wycofuje, bez dodatkowego wpisu.
 
-## 0.10.5-nightly.2 – 2026-12-03
+### 0.10.5-nightly.2 – 2026-12-03
 - **„Pauza z notatką”**: gdy w polu notatki jest wpisany tekst albo załącznik, przycisk „❚❚ Pauza” zmienia się
   w „❚❚ Pauza z notatką” – widać od razu, że notatka zapisze się razem z pauzą (tak działało już wcześniej, ale nie było
   tego widać). Nowy skrót **Ctrl+Shift+Enter** – dodaje notatkę i od razu wstrzymuje zadanie (gdy zadanie nie trwa,
   dodaje samą notatkę).
 
-## 0.10.5-nightly.1 – 2026-12-03
+### 0.10.5-nightly.1 – 2026-12-03
 - **Listy zadań `- [ ]` można odhaczać kliknięciem.** Kwadracik ☐ w sformatowanym tekście (opis zadania, opis karty,
   notatki na osi czasu, notatki kart, raport dnia) zmienia się po kliknięciu w ☑ i z powrotem – zmiana od razu
   zapisuje się w treści (`- [ ]` ↔ `- [x]`), bez otwierania edytora. Działa też z klawiatury (Tab, potem Spacja lub Enter).
