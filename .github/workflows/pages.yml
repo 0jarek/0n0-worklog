@@ -1,0 +1,39 @@
+# GitHub Pages: main → https://worklog.0n0.pl/ , nightly → https://worklog.0n0.pl/night/
+# Both run on the same origin, so they share the same browser data on purpose.
+name: Pages
+
+on:
+  push:
+    branches: [main, nightly]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: site }
+      - uses: actions/checkout@v4
+        with: { ref: nightly, path: site/night }
+      - name: Prepare site
+        run: |
+          rm -rf site/.git site/.github site/night/.git site/night/.github site/night/CNAME
+          sed -i 's/"name": "0n0 WorkLog"/"name": "0n0 WorkLog Nightly"/; s/"short_name": "WorkLog"/"short_name": "WorkLog Night"/' site/night/manifest.webmanifest
+          touch site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
