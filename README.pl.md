@@ -44,6 +44,8 @@ uprawnienia administratora, konto ani serwer. Dane nie opuszczają Twojego kompu
 - **Szablony zadań** (⋯ → Szablony zadań) – gotowy tytuł, nr zgłoszenia, tagi i lista kroków, wybierane przy tworzeniu zadania.
 - **Paleta poleceń** (Ctrl+P) – wpisz kilka liter, żeby przejść do zadania, karty lub notatki albo uruchomić akcję
   (pauza, zakończ, nowe zadanie z szablonu, widoki, ustawienia…).
+- **Czekam na…** (⏳ w nagłówku) – sprawy, na które czekasz od innych, przy zadaniach i kartach Kanban, z opcjonalnym
+  terminem; jedna lista wszystkiego, po terminie na czerwono, powiadomienie w dniu terminu.
 - **Kosz z cofaniem** – usunięte zadania, karty i notatki z szuflady trafiają na 30 dni do ⋯ → Kosz; zaraz po usunięciu
   możesz kliknąć *Cofnij* (albo Ctrl+Z).
 - **Powiadomienia** (Ustawienia) – nowe zaplanowane zadania, terminy kart, data zmiany zadania (15 min przed i w chwili)

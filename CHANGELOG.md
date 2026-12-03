@@ -5,6 +5,16 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.10.5-nightly.4 – 2026-12-03
+- **⏳ Waiting for…** – things you are waiting for (e.g. "Smith – approval of the migration window") on a task and on
+  a Kanban card: from whom, what, an optional due date. Each row shows how long you have been waiting and how long until
+  the due date (overdue in red). **✓ Received** moves it to a collapsed "Received" list, from where it can be restored.
+  Adding, receiving and restoring leave an entry on the task timeline / in the card history.
+- **⏳ n** button in the header (red when something is overdue) and ⋯ → Waiting for… – one list from all tasks and cards,
+  grouped: overdue / today / with a due date / no due date; tick off, change the date, jump to the task or card.
+- ⏳ n badge in the task list and on Kanban cards, search also by "who / what", a notification on the due date and when
+  overdue (if notifications are on), an entry in the command palette (Ctrl+P).
+
 ## 0.10.5-nightly.3 – 2026-12-03
 - **"Add note ▾" button** instead of the changing "Pause with note" label from nightly.2: it adds just the note by default,
   and the ▾ arrow opens **Add and pause** (task running), **Add and resume** / **Add and start** (paused / not started yet)

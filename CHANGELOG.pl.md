@@ -3,6 +3,16 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.10.5-nightly.4 – 2026-12-03
+- **⏳ Czekam na…** – sprawy, na które czekasz (np. „Kowalski – akceptacja okna migracji”), przy zadaniu i przy karcie
+  Kanban: od kogo, na co, opcjonalny termin. Wiersz pokazuje, od kiedy czekasz i ile zostało do terminu (po terminie –
+  na czerwono). **✓ Otrzymane** odkłada sprawę do zwiniętej listy „Otrzymane”, skąd można ją przywrócić.
+  Dodanie, otrzymanie i przywrócenie zostawiają wpis na osi czasu zadania / w historii karty.
+- Przycisk **⏳ n** w nagłówku (czerwony, gdy coś jest po terminie) i ⋯ → Czekam na… – jedna lista ze wszystkich zadań i kart,
+  pogrupowana: po terminie / dziś / z terminem / bez terminu; odhaczanie, zmiana terminu i przejście do zadania lub karty.
+- Znaczek ⏳ n na liście zadań i na kartach Kanban, wyszukiwanie także po „od kogo / na co”, powiadomienie w dniu
+  terminu i po terminie (gdy powiadomienia są włączone), pozycja w palecie poleceń (Ctrl+P).
+
 ## 0.10.5-nightly.3 – 2026-12-03
 - **Przycisk „Dodaj notatkę ▾”** zamiast zmieniającego się napisu „Pauza z notatką” z nightly.2: domyślnie dodaje
   samą notatkę, a strzałka ▾ rozwija **Dodaj i wstrzymaj** (gdy zadanie trwa), **Dodaj i wznów** / **Dodaj i rozpocznij**

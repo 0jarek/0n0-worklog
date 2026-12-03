@@ -610,6 +610,26 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 .plink::after{content:" ⧉";font-size:.85em;opacity:.7}
 .rbadge{font-variant-numeric:tabular-nums}
 .rbadge.late{color:var(--cancel);font-weight:600}
+.waits{margin-bottom:8px}
+.wt{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin-bottom:5px;background:var(--panel)}
+.wt-ic{width:18px;text-align:center;flex:none}
+.wt-b{flex:1;min-width:0}
+.wt-b small{color:var(--muted);font-size:12px}
+.wt.over{border-color:var(--cancel)}
+.wt.over .wt-due{color:var(--cancel);font-weight:600}
+.wt.today .wt-due{font-weight:600}
+.wt.done{opacity:.75}
+.wt.done .wt-b>div{text-decoration:line-through}
+.wt wl-dt,.wadd wl-dt{flex:none;width:auto}
+.wdone summary{cursor:pointer;color:var(--muted);font-size:13px;margin:4px 0 6px}
+.wadd{flex-wrap:wrap}
+.wadd input[data-wwho]{width:170px;flex:none}
+.wadd input[data-wwhat]{flex:1;min-width:160px}
+.wsrc{color:var(--muted)}
+.wbadge{font-variant-numeric:tabular-nums}
+.wbadge.late,#btnWait.late{color:var(--cancel);font-weight:600}
+.wgrp{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:12px 0 6px}
+.wgrp.over{color:var(--cancel)}
 .recinfo{font-size:13px;margin:-4px 0 10px;color:var(--muted)}
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .theme{border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
@@ -635,6 +655,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
   <div id="running"></div>
   <div class="spacer"></div>
   <button class="btn primary" id="btnNew" data-i18n="btn.newTask" data-i18n-title="btn.newTask.tip"></button>
+  <button class="btn" id="btnWait" hidden></button>
   <button class="btn" id="btnPad" data-i18n-title="pad.btn.tip"></button>
   <button class="btn" id="btnSave"></button>
   <div class="menuwrap">
@@ -648,6 +669,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
       <button data-m="absence" data-i18n="menu.absence"></button>
       <button data-m="holidays" data-i18n="menu.holidays"></button>
       <button data-m="templates" data-i18n="menu.templates"></button>
+      <button data-m="waits" data-i18n="menu.waits"></button>
       <button data-m="drawer" data-i18n="menu.drawer"></button>
       <button data-m="trash" data-i18n="menu.trash"></button>
       <hr>
@@ -757,7 +779,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.5-nightly.3';
+const APP_VERSION = '0.10.5-nightly.4';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1369,6 +1391,7 @@ function normalizeTask(x) {
   }
   x.events.sort((a, b) => pt(a.time) - pt(b.time));
   if (!x.created) x.created = x.events.length ? x.events[0].time : toStr(Date.now());
+  normalizeWaits(x);
   return x;
 }
 
@@ -1416,7 +1439,7 @@ function hay(x) {
   const r = rev.get(x.id) || 0, c = hayCache.get(x.id);
   if (c && c.r === r) return c.v;
   const v = {
-    main: norm([x.title, x.ticket, x.tags.join(' '), x.description, x.changeDate].join('\n')),
+    main: norm([x.title, x.ticket, x.tags.join(' '), x.description, x.changeDate, (x.waits || []).map(waitLabel).join('\n')].join('\n')),
     notes: norm(x.events.map(e => evText(e)).join('\n') + '\n' + x.events.map(e => e.images.map(id => (S.images.get(id) || {}).name || '').join(' ')).join(' ')),
     tags: x.tags.map(norm)
   };
@@ -1735,6 +1758,7 @@ function renderList() {
       const i = info(x), wt = worked(x, today, addDays(today, 1)), wa = worked(x);
       const sub = [];
       if (x.ticket) sub.push(hl(x.ticket, q.hl));
+      const wb = waitBadge(x); if (wb) sub.push(wb);
       if (isOpen(i.st)) {
         if (wt) sub.push(t('list.today') + ' <b>' + fmtDur(wt) + '</b>');
         if (wa) sub.push(t('list.total') + ' <b>' + fmtDur(wa) + '</b>');
@@ -1828,7 +1852,7 @@ function renderDetail() {
       mdField('fDesc', t('f.desc'), x.description, t('f.desc.ph'), 'full') +
     '</div>' +
     '<h3 class="sec">' + t('sec.links') + '</h3><div class="rels">' + rels + '</div>' + chain +
-    taskCardsHtml(x) +
+    taskCardsHtml(x) + waitsHtml(x) +
     '<h3 class="sec">' + t('sec.timeline') + '</h3><div id="timeline">' + tl + '</div>';
   hydrate(dc);
   if (terms.length) $$('.md', dc).forEach(el => hlDom(el, terms));
@@ -1841,7 +1865,7 @@ function renderRunning() {
   document.title = '▶ ' + fmtDur(Date.now() - info(run[0]).run) + ' ' + run[0].title + ' – ' + APP_NAME;
 }
 function renderAll() {
-  renderList(); renderDetail(); renderRunning(); updateSaveBtn();
+  renderList(); renderDetail(); renderRunning(); updateSaveBtn(); renderWaitBtn();
   if (S.view === 'day') renderDay();
   if (S.view === 'kanban') renderBoard();
   if (S.view === 'cal') renderCal();
@@ -2254,7 +2278,7 @@ async function readRemote(dir) {
   return JSON.parse(await (await readFile(dir, F.data)).text());
 }
 function cleanTask(x) {
-  return { id: x.id, title: x.title, ticket: x.ticket, tags: x.tags, description: x.description, changeDate: x.changeDate, status: x.status, created: x.created, modified: x.modified, links: x.links, cards: x.cards, events: x.events, recur: x.recur || undefined };
+  return { id: x.id, title: x.title, ticket: x.ticket, tags: x.tags, description: x.description, changeDate: x.changeDate, status: x.status, created: x.created, modified: x.modified, links: x.links, cards: x.cards, events: x.events, recur: x.recur || undefined, waits: x.waits && x.waits.length ? x.waits : undefined };
 }
 function buildData() {
   return {
@@ -3443,6 +3467,7 @@ function normalizeCard(c) {
   for (const k of ['title', 'description', 'stage', 'due', 'created', 'modified']) if (c[k] == null) c[k] = '';
   c.col = Math.min(4, Math.max(0, +c.col || 0));
   for (const k of ['notes', 'files', 'links', 'blockers', 'checklist']) if (!Array.isArray(c[k])) c[k] = [];
+  normalizeWaits(c);
   if (typeof c.order !== 'number') c.order = pt(c.created) || Date.now();
   c.archived = !!c.archived;
   c.stage = stageToken(c.stage, c.col + 1);
@@ -3532,7 +3557,7 @@ async function deleteCard(c) {
 }
 function matchCard(c, q) {
   const h = norm([c.title, c.description, lbl(c.stage), colName(c.col), c.notes.map(n => n.text).join('\n'), c.links.map(l => l.title + ' ' + l.url).join(' '),
-    c.blockers.map(b => b.text + ' ' + (b.resolution || '')).join('\n'), c.checklist.map(i => i.text).join('\n'),
+    c.blockers.map(b => b.text + ' ' + (b.resolution || '')).join('\n'), c.checklist.map(i => i.text).join('\n'), c.waits.map(waitLabel).join('\n'),
     c.files.map(id => (S.images.get(id) || {}).name || '').join(' '), cardTasks(c.id).map(x => x.title + ' ' + x.ticket).join(' ')].join('\n'));
   for (const y of q.terms.concat(q.tags)) if (!h.includes(y)) return false;
   for (const y of q.neg.concat(q.negTags)) if (h.includes(y)) return false;
@@ -3561,6 +3586,7 @@ function cardHtml(c, terms, today, last) {
   const nNotes = c.notes.filter(n => !n.sys).length, ob = openBlockers(c).length, m = [];
   if (c.stage) m.push('<span class="kstage' + (isBlockStage(c.stage) ? ' block' : '') + '">' + esc(lbl(c.stage)) + '</span>');
   if (ob) m.push('<span class="kblk" title="' + esc(t('k.blkOpen.tip')) + '">⚠ ' + t('k.blkN', { n: ob }) + '</span>');
+  const wb = waitBadge(c); if (wb) m.push(wb);
   if (c.checklist.length) { const d = c.checklist.filter(i => i.done).length; m.push('<span class="kchk' + (d === c.checklist.length ? ' full' : '') + '" title="' + esc(t('k.sec.chk')) + '">✓ ' + d + '/' + c.checklist.length + '</span>'); }
   if (c.due) m.push('<span class="kdue' + (!last && c.due < today ? ' late' : '') + '" title="' + esc(t('k.f.due')) + '">' + t('k.due', { d: fmtD(pt(c.due)) }) + '</span>');
   if (ts.length) m.push('<span title="' + esc(t('k.tasks.tip')) + '">' + (run ? '<span class="pulse"></span> ' : '') + t('k.tasksN', { n: ts.length }) + (tot ? ' · ' + fmtDur(tot) : '') + '</span>');
@@ -3679,6 +3705,7 @@ function cardModal(c) {
         '<h3 class="sec">' + t('k.sec.chk') + (c.checklist.length ? ' <span class="cnt">' + done + '/' + c.checklist.length + '</span>' : '') + '</h3>' +
         (c.checklist.length ? '<div class="pbar"><i style="width:' + pct + '%"></i></div><div class="cl">' + c.checklist.map(i => '<label class="ci' + (i.done ? ' done' : '') + '"><input type="checkbox" data-cdone="' + esc(i.id) + '"' + (i.done ? ' checked' : '') + '><span class="md">' + mdInline(i.text) + '</span>' + (i.done && i.doneAt ? '<small>' + fmtDM(pt(i.doneAt)) + '</small>' : '') + '<button class="x" data-crm="' + esc(i.id) + '" title="' + esc(t('common.remove')) + '">×</button></label>').join('') + '</div>' : '<div class="muted" style="font-size:13px">' + t('k.chk.none') + '</div>') +
         '<div class="kladd"><input id="kChk" placeholder="' + esc(t('k.chk.add.ph')) + '"><button class="btn sm" id="kAddChk">' + t('k.chk.add') + '</button></div>' +
+        waitsHtml(c) +
         '<h3 class="sec">' + t('k.sec.tasks', { n: ts.length }) + (tot ? ' <span class="cnt">· ' + fmtDurL(tot) + '</span>' : '') + '</h3>' +
         '<div class="cbar" style="margin:0 0 10px"><button class="btn sm primary" id="kNewTask">' + t('k.newTask') + '</button><button class="btn sm" id="kLinkTask">' + t('k.linkTask') + '</button></div>' +
         (ts.length ? ts.map(taskPreview).join('') : '<p class="muted">' + t('k.noTasks') + '</p>') +
@@ -3692,6 +3719,7 @@ function cardModal(c) {
   box.dataset.card = c.id;
   box.addEventListener('wl-redraw', () => draw());
   box.addEventListener('click', async e => {
+    if (await waitAction(e, c, 'card')) { draw(); refresh(); return; }
     const id = e.target.id;
     if (id === 'kClose') { close(); refresh(); return; }
     if (id === 'kAddNote') return addNote();
@@ -3742,6 +3770,7 @@ function cardModal(c) {
     if (img) { const ids = c.files.filter(y => attKind(S.images.get(y)) === 'image'); openLb(ids, ids.indexOf(img.dataset.img), c.title); }
   });
   box.addEventListener('change', async e => {
+    if (await waitAction(e, c, 'card')) { draw(); refresh(); return; }
     const id = e.target.id, v = e.target.value, ds = e.target.dataset;
     if (id === 'kFileIn') { const f = [...e.target.files]; e.target.value = ''; return addFiles(f); }
     if (ds.cdone) { const i = c.checklist.find(y => y.id === ds.cdone); if (i) { i.done = e.target.checked; i.doneAt = i.done ? toStr(Date.now()) : ''; await saveCard(c); draw(); } return; }
@@ -3851,6 +3880,7 @@ $('#cNext').addEventListener('click', () => calStep(1));
 $('#cToday').addEventListener('click', () => { S.calMs = Date.now(); renderCal(); });
 $$('[data-cm]').forEach(b => b.addEventListener('click', () => calSetMode(b.dataset.cm)));
 $('#cMain').addEventListener('click', e => { if (e.target.closest('[data-goto]')) return; const d = e.target.closest('[data-cday]'); if (d) { S.dayMs = +d.dataset.cday; setView('day'); } });
+$('#btnWait').addEventListener('click', () => waitsModal());
 $('#btnPad').addEventListener('click', () => { if (PAD.open && !PAD.min) { PAD.min = true; padPersist(); padRender(); } else padShow(); });
 $('#btnSave').addEventListener('click', onSaveBtn);
 $('#btnMenu').addEventListener('click', e => { e.stopPropagation(); $('#menu').hidden = !$('#menu').hidden; });
@@ -3868,6 +3898,7 @@ function menuAction(a) {
   if (a === 'drawer') drawerModal();
   if (a === 'templates') tplListModal();
   if (a === 'trash') trashModal();
+  if (a === 'waits') waitsModal();
   if (a === 'theme') themeModal();
   if (a === 'retryLock') folderLock().then(ok => { if (!ok) toast(t('lock.still', { name: lockWho(S.lockedBy) }), true); });
   if (a === 'takeLock') takeLock();
@@ -3997,6 +4028,7 @@ $('#tlist').addEventListener('click', e => { const it = e.target.closest('.titem
 
 $('#dcontent').addEventListener('click', async e => {
   const x = curTask(); if (!x) return;
+  if (await waitAction(e, x, 'task')) { renderDetail(); renderList(); return; }
   const dd = e.target.closest('[data-dd]');
   if (dd) { const m = dd.nextElementSibling; m.hidden = !m.hidden; return; }
   const nl = e.target.closest('[data-newlink]');
@@ -4039,6 +4071,7 @@ $('#dcontent').addEventListener('dblclick', e => {
 });
 $('#dcontent').addEventListener('change', async e => {
   const x = curTask(); if (!x) return;
+  if (await waitAction(e, x, 'task')) { renderDetail(); renderList(); return; }
   if (e.target.classList.contains('cstage')) {
     const c = S.cards.get(e.target.dataset.card);
     if (c) { const [ci, ...st] = e.target.value.split('|'); await setCardState(c, +ci, st.join('|')); renderDetail(); toast(t('k.chipChanged', { label: cardLabel(c) })); }
@@ -4634,6 +4667,124 @@ function notifyOnce(key, title, body, onClick) {
   try { localStorage.setItem('worklog.notified', JSON.stringify(notified)); } catch (e) { }
   return notifyShow(title, body, onClick, key);
 }
+/* =========================================================================
+   Czekam na… – sprawy w oczekiwaniu (x.waits / c.waits):
+   {id, who, what, since, due 'YYYY-MM-DD' | '', done czas | ''}; wspólne dla zadań i kart Kanban.
+   Dodanie / otrzymanie / przywrócenie zostawia wpis w historii (klucz + dane, tłumaczony przy wyświetlaniu).
+   ========================================================================= */
+function normalizeWaits(o) {
+  o.waits = (Array.isArray(o.waits) ? o.waits : []).filter(w => w && typeof w === 'object').map(w => ({
+    id: String(w.id || 'W' + uid()), who: String(w.who || '').slice(0, 200), what: String(w.what || '').slice(0, 2000),
+    since: isNaN(pt(w.since)) ? toStr(Date.now()) : String(w.since), due: /^\d{4}-\d\d-\d\d$/.test(w.due || '') ? w.due : '',
+    done: w.done && !isNaN(pt(w.done)) ? String(w.done) : '' }));
+  return o;
+}
+function waitLabel(w) { return [w.who, w.what].filter(Boolean).join(' – '); }
+function waitState(w, today) { return w.done ? 'done' : !w.due ? 'open' : w.due < today ? 'over' : w.due === today ? 'today' : 'open'; }
+function waitDueText(w, today) {
+  if (!w.due) return '';
+  if (w.due === today) return t('wait.today');
+  const n = Math.round((dayStart(pt(w.due)) - dayStart(pt(today))) / 86400000);
+  return n < 0 ? t('wait.over', { date: fmtD(pt(w.due)), n: -n }) : t('wait.dueIn', { date: fmtD(pt(w.due)), n });
+}
+function waitBadge(o) {
+  const open = (o.waits || []).filter(w => !w.done); if (!open.length) return '';
+  const today = ymd(Date.now()), late = open.some(w => w.due && w.due < today);
+  return '<span class="wbadge' + (late ? ' late' : '') + '" title="' + esc(t('wait.badge.tip', { n: open.length })) + '">⏳ ' + open.length + '</span>';
+}
+function waitSort(a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : pt(a.since) - pt(b.since); }
+function waitRow(w, today, src) {
+  const st = waitState(w, today), id = esc(w.id);
+  return '<div class="wt ' + st + '" data-wid="' + id + '"><span class="wt-ic">' + (w.done ? '✓' : '⏳') + '</span><div class="wt-b"><div class="md">' + (w.who ? '<b>' + esc(w.who) + '</b>' + (w.what ? ' – ' : '') : '') + mdInline(w.what) + '</div><small>' +
+    (w.done ? esc(t('wait.doneAt', { date: fmtDT(pt(w.done)) })) : esc(t('wait.since', { d: fmtSpan(Math.max(0, Date.now() - pt(w.since))) })) + (w.due ? ' · <span class="wt-due">' + esc(waitDueText(w, today)) + '</span>' : '')) +
+    (src || '') + '</small></div>' +
+    (w.done ? '<button class="btn sm" data-wreopen="' + id + '">' + t('wait.reopen') + '</button>'
+            : '<wl-dt type="date" data-wdue="' + id + '" value="' + esc(w.due) + '" title="' + esc(t('wait.due')) + '"></wl-dt><button class="btn sm ok" data-wok="' + id + '">' + t('wait.ok') + '</button>') +
+    '<button class="x" data-wrm="' + id + '" title="' + esc(t('common.remove')) + '">×</button></div>';
+}
+function waitsHtml(o) {
+  const today = ymd(Date.now()), open = o.waits.filter(w => !w.done).sort(waitSort), done = o.waits.filter(w => w.done).sort((a, b) => pt(b.done) - pt(a.done));
+  return '<h3 class="sec">' + t('sec.waits') + (open.length ? ' <span class="cnt">' + open.length + '</span>' : '') + '</h3><div class="waits">' +
+    open.map(w => waitRow(w, today)).join('') +
+    (done.length ? '<details class="wdone"><summary>' + t('wait.doneN', { n: done.length }) + '</summary>' + done.map(w => waitRow(w, today)).join('') + '</details>' : '') +
+    '<div class="kladd wadd"><input data-wwho placeholder="' + esc(t('wait.who.ph')) + '"><input data-wwhat placeholder="' + esc(t('wait.what.ph')) + '">' +
+    '<wl-dt type="date" data-wnewdue title="' + esc(t('wait.due')) + '"></wl-dt><button class="btn sm" data-wadd>' + t('wait.add') + '</button></div></div>';
+}
+// zmiana stanu oczekiwania + wpis w historii zadania (oś czasu) albo karty
+async function waitOp(o, kind, op, w) {
+  const now = Date.now(); let key = null;
+  if (op === 'add') { o.waits.push(w); key = 'wait.log.add'; }
+  else if (op === 'ok') { w.done = toStr(now); key = 'wait.log.ok'; }
+  else if (op === 'reopen') { w.done = ''; key = 'wait.log.reopen'; }
+  else if (op === 'rm') o.waits = o.waits.filter(z => z !== w);
+  if (key) { const v = [key, { w: waitLabel(w) }]; if (kind === 'task') addEvent(o, 'note', now, '', null, v); else o.notes.push(sysNote([v])); }
+  if (kind === 'task') await saveTask(o); else await saveCard(o);
+  renderWaitBtn();
+}
+// obsługa kliknięć / zmian w sekcji „Czekam na” (zadanie lub karta); true = obsłużone
+async function waitAction(e, o, kind) {
+  const el = e.target; if (!el || !el.closest) return false;
+  if (e.type === 'change') {
+    const d = el.closest('[data-wdue]'); if (!d) return false;
+    const w = o.waits.find(z => z.id === d.dataset.wdue); if (!w) return true;
+    w.due = String(d.value || '').slice(0, 10); await waitOp(o, kind, 'due', w); return true;
+  }
+  const b = el.closest('[data-wadd],[data-wok],[data-wrm],[data-wreopen]'); if (!b) return false;
+  if (b.hasAttribute('data-wadd')) {
+    const box = b.closest('.wadd'), who = $('[data-wwho]', box).value.trim(), what = $('[data-wwhat]', box).value.trim();
+    if (!who && !what) { toast(t('wait.need'), true); $('[data-wwhat]', box).focus(); return true; }
+    await waitOp(o, kind, 'add', { id: 'W' + uid(), who, what, since: toStr(Date.now()), due: String($('[data-wnewdue]', box).value || '').slice(0, 10), done: '' });
+    toast(t('wait.added'), false, 1200);
+    return true;
+  }
+  const id = b.dataset.wok || b.dataset.wrm || b.dataset.wreopen, w = o.waits.find(z => z.id === id); if (!w) return true;
+  await waitOp(o, kind, b.dataset.wok ? 'ok' : b.dataset.wreopen ? 'reopen' : 'rm', w);
+  return true;
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.ctrlKey || !e.target.matches || !e.target.matches('[data-wwho],[data-wwhat]')) return;
+  e.preventDefault(); e.stopPropagation(); e.target.closest('.wadd').querySelector('[data-wadd]').click();
+}, true);
+function allWaits() {
+  const r = [];
+  for (const x of S.tasks.values()) for (const w of x.waits) if (!w.done) r.push({ w, o: x, kind: 'task' });
+  for (const c of S.cards.values()) if (!c.archived) for (const w of c.waits) if (!w.done) r.push({ w, o: c, kind: 'card' });
+  return r;
+}
+function renderWaitBtn() {
+  const b = $('#btnWait'); if (!b) return;
+  const L = allWaits(), today = ymd(Date.now()), late = L.filter(z => z.w.due && z.w.due < today).length;
+  b.hidden = !L.length; b.textContent = '⏳ ' + L.length; b.classList.toggle('late', !!late);
+  b.title = t('wait.btn.tip', { n: L.length, o: late });
+}
+function waitOpenOwner(o, kind) {
+  if (kind === 'task') { setView('tasks'); selectTask(o.id); }
+  else { setView('kanban'); cardModal(o); }
+}
+function waitsModal() {
+  const { box, close } = modal('<h2>' + t('wait.title') + '</h2><p class="hint">' + t('wait.hint') + '</p><div id="wList"></div>' +
+    '<div class="mbtns"><span class="spacer"></span><button class="btn primary" id="wClose">' + t('common.close') + '</button></div>', { wide: true });
+  const own = new Map();
+  const fill = () => {
+    const today = ymd(Date.now()), L = allWaits().sort((a, b) => waitSort(a.w, b.w)); own.clear();
+    const G = [['over', L.filter(z => z.w.due && z.w.due < today)], ['today', L.filter(z => z.w.due === today)], ['soon', L.filter(z => z.w.due > today)], ['none', L.filter(z => !z.w.due)]];
+    $('#wList', box).innerHTML = L.length ? G.filter(g => g[1].length).map(([g, arr]) => '<div class="wgrp ' + g + '">' + t('wait.grp.' + g) + ' (' + arr.length + ')</div>' +
+      arr.map(z => { own.set(z.w.id, z); return waitRow(z.w, today, ' · <a href="#" class="wsrc" data-wsrc="' + esc(z.w.id) + '">' + (z.kind === 'task' ? '☰ ' : '▦ ') + esc(z.o.title) + '</a>'); }).join('')).join('')
+      : '<div class="empty">' + t('wait.none') + '</div>';
+  };
+  fill();
+  box.addEventListener('click', async e => {
+    if (e.target.id === 'wClose') return close();
+    const s = e.target.closest('[data-wsrc]');
+    if (s) { e.preventDefault(); const z = own.get(s.dataset.wsrc); if (z) { close(); waitOpenOwner(z.o, z.kind); } return; }
+    const row = e.target.closest('[data-wid]'), z = row && own.get(row.dataset.wid);
+    if (z && await waitAction(e, z.o, z.kind)) { fill(); renderList(); if (S.view === 'kanban') renderBoard(); if (z.kind === 'task' && S.cur === z.o.id) renderDetail(); }
+  });
+  box.addEventListener('change', async e => {
+    const row = e.target.closest('[data-wid]'), z = row && own.get(row.dataset.wid);
+    if (z && await waitAction(e, z.o, z.kind)) { fill(); renderList(); if (S.view === 'kanban') renderBoard(); if (z.kind === 'task' && S.cur === z.o.id) renderDetail(); }
+  });
+}
 function notifyScan() {
   if (!notifyOK() || S.inactive || !S.ready) return;
   const now = Date.now(), today = ymd(now);
@@ -4648,6 +4799,10 @@ function notifyScan() {
     const at = pt(x.changeDate); if (!at || isNaN(at)) continue;
     if (now >= at - 15 * 60000 && now < at) notifyOnce('chg15:' + x.id + ':' + x.changeDate, t('nf.changeSoon', { time: fmtHM(at) }), x.title, () => selectTask(x.id));
     else if (now >= at && now < at + 10 * 60000) notifyOnce('chg:' + x.id + ':' + x.changeDate, t('nf.changeNow', { time: fmtHM(at) }), x.title, () => selectTask(x.id));
+  }
+  for (const { w, o, kind } of allWaits()) {
+    if (!w.due || w.due > today) continue;
+    notifyOnce('wait:' + w.id + ':' + today, t(w.due < today ? 'nf.waitOver' : 'nf.waitToday', { who: w.who || w.what }), waitLabel(w) + '\n' + o.title, () => waitOpenOwner(o, kind));
   }
   const brk = NOTIFY.brk;
   if (brk) {
@@ -4827,7 +4982,7 @@ function paletteItems() {
   act('▦', t('k.new'), () => { setView('kanban'); setTimeout(() => $('#kNew').click(), 0); }, 'card');
   if (curTask()) tact('📄', t('cp.saveTpl', { title: curTask().title }), () => tplEditModal(tplFromTask(curTask())), 'template');
   const M = [['recurring', 'menu.recurring', recurListModal], ['templates', 'menu.templates', tplListModal], ['absence', 'menu.absence', absenceModal], ['holidays', 'menu.holidays', holidayModal],
-    ['drawer', 'menu.drawer', drawerModal], ['trash', 'menu.trash', trashModal], ['settings', 'menu.settings', () => settingsModal(false)], ['theme', 'menu.theme', themeModal],
+    ['waits', 'menu.waits', waitsModal], ['drawer', 'menu.drawer', drawerModal], ['trash', 'menu.trash', trashModal], ['settings', 'menu.settings', () => settingsModal(false)], ['theme', 'menu.theme', themeModal],
     ['export', 'menu.export', exportFile], ['import', 'menu.import', () => $('#fileImport').click()], ['help', 'menu.help', helpModal], ['about', 'menu.about', aboutModal]];
   if (S.mode !== 'browser') M.unshift(['save', 'save.btn', () => onSaveBtn()]);
   for (const [k, key, fn] of M) act('⋯', t(key).replace(/…$/, ''), fn, k);

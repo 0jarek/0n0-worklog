@@ -44,6 +44,8 @@ nothing that needs admin rights, no account and no server. Your data never leave
 - **Task templates** (⋯ → Task templates) – ready-made title, ticket, tags and checklist, picked when creating a task.
 - **Command palette** (Ctrl+P) – type a few letters to jump to a task, card or note, or run an action
   (pause, finish, new task from a template, views, settings…).
+- **Waiting for…** (⏳ in the header) – things you wait for from other people, on tasks and Kanban cards, with an optional
+  due date; one list of everything, overdue items in red, a notification on the due date.
 - **Trash with undo** – deleted tasks, cards and drawer notes go to ⋯ → Trash for 30 days; right after deleting
   you can click *Undo* (or press Ctrl+Z).
 - **Notifications** (Settings) – new scheduled tasks, card due dates, a task's change date (15 min before and
