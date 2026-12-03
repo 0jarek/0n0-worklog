@@ -18,8 +18,7 @@ window.WORKLOG_LANG.pl = {
   'btn.resume': '▶ Wznów',
   'btn.start.tip': 'Rozpocznij / wznów pracę (z treścią notatki, jeśli wpisana)',
   'btn.pause': '❚❚ Pauza',
-  'btn.pause.tip': 'Wstrzymaj (z treścią notatki, jeśli wpisana) · Ctrl+Shift+Enter',
-  'btn.pauseNote': '❚❚ Pauza z notatką',
+  'btn.pause.tip': 'Wstrzymaj (z treścią notatki, jeśli wpisana)',
   'btn.done': '✔ Zakończ',
   'btn.done.tip': 'Zakończ zadanie (z treścią notatki, jeśli wpisana)',
   'btn.cancelTask': '✖ Anuluj zadanie',
@@ -90,6 +89,8 @@ window.WORKLOG_LANG.pl = {
   'ev.reopen': 'Ponowne otwarcie',
   'ev.note': 'Notatka',
   'ev.autoPause': 'Automatyczna pauza – przejście do: {title}',
+  'ev.chkOn': '✓ Odhaczono: {item}',
+  'ev.chkOff': '☐ Odznaczono: {item}',
 
   'link.continuation.short': 'Kontynuacja',
   'link.continuation.out': 'Kontynuacja zadania',
@@ -137,8 +138,13 @@ window.WORKLOG_LANG.pl = {
   'tl.edit': 'Edytuj zdarzenie (godzina, treść, załączniki)',
   'run.none': 'Brak zadania w toku',
 
-  'composer.ph': 'Notatka: co zrobiono, ustalenia, problem…   Ctrl+V – wklej zrzut,  przeciągnij pliki,  Ctrl+Enter – dodaj notatkę,  Ctrl+Shift+Enter – notatka + pauza.\nTreść i załączniki dołączą się też do akcji Start / Pauza / Zakończ.',
+  'composer.ph': 'Notatka: co zrobiono, ustalenia, problem…   Ctrl+V – wklej zrzut,  przeciągnij pliki,  Ctrl+Enter – dodaj notatkę,  Ctrl+Shift+Enter – notatka + pauza/wznowienie.\nTreść i załączniki dołączą się też do akcji Start / Pauza / Zakończ.',
   'composer.add': 'Dodaj notatkę',
+  'composer.addPause': 'Dodaj i wstrzymaj',
+  'composer.addResume': 'Dodaj i wznów',
+  'composer.addStart': 'Dodaj i rozpocznij',
+  'composer.addDone': 'Dodaj i zakończ',
+  'composer.more.tip': 'Dodaj notatkę razem z akcją',
   'composer.file': 'Dodaj plik',
   'composer.file.tip': 'Dowolny plik: obraz, PDF, log, dokument…',
   'composer.shot': 'Zrzut ekranu',
@@ -256,7 +262,7 @@ window.WORKLOG_LANG.pl = {
   'help.version': 'wersja beta',
   'help.html': '<ul>' +
     '<li><b>Ctrl+V</b> – wklej zrzut ze schowka do notatki (np. po <b>Win+Shift+S</b>). Do notatek dodasz też dowolne pliki (przycisk lub przeciągnięcie). Adresy www i \\\\serwer\\udział w treści stają się linkami.</li>' +
-    '<li><b>Ctrl+Enter</b> – dodaj notatkę · <b>Ctrl+Shift+Enter</b> – notatka + pauza · <b>Ctrl+S</b> – zapisz · <b>Alt+N</b> – nowe zadanie · <b>Alt+M</b> – notatnik · <b>Ctrl+P</b> – paleta poleceń · <b>Ctrl+Z</b> – cofnij usunięcie · <b>/</b> – szukaj</li>' +
+    '<li><b>Ctrl+Enter</b> – dodaj notatkę · <b>Ctrl+Shift+Enter</b> – notatka + pauza/wznowienie · <b>Ctrl+S</b> – zapisz · <b>Alt+N</b> – nowe zadanie · <b>Alt+M</b> – notatnik · <b>Ctrl+P</b> – paleta poleceń · <b>Ctrl+Z</b> – cofnij usunięcie · <b>/</b> – szukaj</li>' +
     '<li>Treść notatki i załączniki dołączają się do akcji <b>Start / Pauza / Zakończ</b>, np. „wstrzymane – czekam na dostawcę”.</li>' +
     '<li>„<b>inna godzina zdarzenia</b>” – gdy zapomnisz kliknąć na czas. Każde zdarzenie poprawisz przyciskiem ✎ na osi czasu.</li>' +
     '<li>Wyszukiwanie: słowa (wszystkie muszą wystąpić), <b>"dokładna fraza"</b>, <b>#tag</b>, <b>-wyklucz</b>. Działa bez polskich znaków.</li>' +

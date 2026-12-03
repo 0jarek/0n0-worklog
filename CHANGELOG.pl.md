@@ -3,6 +3,15 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.10.5-nightly.3 – 2026-12-03
+- **Przycisk „Dodaj notatkę ▾”** zamiast zmieniającego się napisu „Pauza z notatką” z nightly.2: domyślnie dodaje
+  samą notatkę, a strzałka ▾ rozwija **Dodaj i wstrzymaj** (gdy zadanie trwa), **Dodaj i wznów** / **Dodaj i rozpocznij**
+  (gdy jest wstrzymane / jeszcze nie rozpoczęte) oraz **Dodaj i zakończ**. Przycisk „❚❚ Pauza” u góry wygląda jak dawniej.
+  Skrót **Ctrl+Shift+Enter** = notatka + pauza, a przy wstrzymanym zadaniu notatka + wznowienie.
+- **Odhaczenie punktu z godziną (przebieg zmiany / runbook)**: kliknięcie ☐ w opisie zadania zapisuje na osi czasu
+  „✓ Odhaczono: backup bazy” z godziną, a odznaczenie – „☐ Odznaczono: …”. W opisie karty Kanban wpis trafia do historii
+  karty. Pomyłkę (odwrotne kliknięcie w ciągu 2 minut) aplikacja po prostu wycofuje, bez dodatkowego wpisu.
+
 ## 0.10.5-nightly.2 – 2026-12-03
 - **„Pauza z notatką”**: gdy w polu notatki jest wpisany tekst albo załącznik, przycisk „❚❚ Pauza” zmienia się
   w „❚❚ Pauza z notatką” – widać od razu, że notatka zapisze się razem z pauzą (tak działało już wcześniej, ale nie było

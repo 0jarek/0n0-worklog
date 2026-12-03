@@ -16,8 +16,7 @@ window.WORKLOG_LANG.de = {
   'btn.resume': '▶ Fortsetzen',
   'btn.start.tip': 'Arbeit starten / fortsetzen (mit dem Notiztext, falls vorhanden)',
   'btn.pause': '❚❚ Pause',
-  'btn.pause.tip': 'Pausieren (mit dem Notiztext, falls vorhanden) · Strg+Umschalt+Enter',
-  'btn.pauseNote': '❚❚ Pause + Notiz',
+  'btn.pause.tip': 'Pausieren (mit dem Notiztext, falls vorhanden)',
   'btn.done': '✔ Abschließen',
   'btn.done.tip': 'Aufgabe abschließen (mit dem Notiztext, falls vorhanden)',
   'btn.cancelTask': '✖ Aufgabe abbrechen',
@@ -88,6 +87,8 @@ window.WORKLOG_LANG.de = {
   'ev.reopen': 'Wiedereröffnung',
   'ev.note': 'Notiz',
   'ev.autoPause': 'Automatische Pause – gewechselt zu: {title}',
+  'ev.chkOn': '✓ Abgehakt: {item}',
+  'ev.chkOff': '☐ Haken entfernt: {item}',
 
   'link.continuation.short': 'Fortsetzung',
   'link.continuation.out': 'Fortsetzung von',
@@ -135,8 +136,13 @@ window.WORKLOG_LANG.de = {
   'tl.edit': 'Ereignis bearbeiten (Zeit, Text, Anhänge)',
   'run.none': 'Keine laufende Aufgabe',
 
-  'composer.ph': 'Notiz: was erledigt wurde, Absprachen, Probleme…   Strg+V – Screenshot einfügen,  Dateien ziehen,  Strg+Enter – Notiz hinzufügen,  Strg+Umschalt+Enter – Notiz + Pause.\nText und Anhänge werden auch an Start / Pause / Abschluss angehängt.',
+  'composer.ph': 'Notiz: was erledigt wurde, Absprachen, Probleme…   Strg+V – Screenshot einfügen,  Dateien ziehen,  Strg+Enter – Notiz hinzufügen,  Strg+Umschalt+Enter – Notiz + Pause/Fortsetzen.\nText und Anhänge werden auch an Start / Pause / Abschluss angehängt.',
   'composer.add': 'Notiz hinzufügen',
+  'composer.addPause': 'Hinzufügen und pausieren',
+  'composer.addResume': 'Hinzufügen und fortsetzen',
+  'composer.addStart': 'Hinzufügen und starten',
+  'composer.addDone': 'Hinzufügen und abschließen',
+  'composer.more.tip': 'Notiz zusammen mit einer Aktion hinzufügen',
   'composer.file': 'Datei hinzufügen',
   'composer.file.tip': 'Beliebige Datei: Bild, PDF, Log, Dokument…',
   'composer.shot': 'Screenshot',
@@ -254,7 +260,7 @@ window.WORKLOG_LANG.de = {
   'help.version': 'Beta-Version',
   'help.html': '<ul>' +
     '<li><b>Strg+V</b> – Screenshot aus der Zwischenablage in die Notiz einfügen (z. B. nach <b>Win+Umschalt+S</b>). Beliebige Dateien lassen sich ebenfalls anhängen (Schaltfläche oder Drag &amp; Drop). Webadressen und \\\\server\\freigabe-Pfade im Text werden zu Links.</li>' +
-    '<li><b>Strg+Enter</b> – Notiz hinzufügen · <b>Strg+Umschalt+Enter</b> – Notiz + Pause · <b>Strg+S</b> – speichern · <b>Alt+N</b> – neue Aufgabe · <b>Alt+M</b> – Notizblock · <b>Strg+P</b> – Befehlspalette · <b>Strg+Z</b> – Löschen rückgängig · <b>/</b> – suchen</li>' +
+    '<li><b>Strg+Enter</b> – Notiz hinzufügen · <b>Strg+Umschalt+Enter</b> – Notiz + Pause/Fortsetzen · <b>Strg+S</b> – speichern · <b>Alt+N</b> – neue Aufgabe · <b>Alt+M</b> – Notizblock · <b>Strg+P</b> – Befehlspalette · <b>Strg+Z</b> – Löschen rückgängig · <b>/</b> – suchen</li>' +
     '<li>Notiztext und Anhänge werden an <b>Start / Pause / Abschluss</b> angehängt, z. B. „pausiert – warte auf den Lieferanten“.</li>' +
     '<li>„<b>andere Ereigniszeit</b>“ – wenn du nicht rechtzeitig geklickt hast. Jedes Ereignis lässt sich mit ✎ auf der Zeitachse korrigieren.</li>' +
     '<li>Suche: Wörter (alle müssen vorkommen), <b>"genaue Phrase"</b>, <b>#tag</b>, <b>-ausschließen</b>. Umlaute/Akzente werden ignoriert.</li>' +

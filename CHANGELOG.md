@@ -5,6 +5,15 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.10.5-nightly.3 – 2026-12-03
+- **"Add note ▾" button** instead of the changing "Pause with note" label from nightly.2: it adds just the note by default,
+  and the ▾ arrow opens **Add and pause** (task running), **Add and resume** / **Add and start** (paused / not started yet)
+  and **Add and finish**. The "❚❚ Pause" button at the top looks as before.
+  Shortcut **Ctrl+Shift+Enter** = note + pause, or note + resume when the task is paused.
+- **Ticking an item records the time (change log / runbook)**: clicking ☐ in a task description adds
+  "✓ Ticked: database backup" with the time to the timeline, unticking adds "☐ Unticked: …". In a Kanban card
+  description the entry goes to the card history. A mistake (clicking back within 2 minutes) simply removes the entry.
+
 ## 0.10.5-nightly.2 – 2026-12-03
 - **"Pause with note"**: when the note box contains text or an attachment, the "❚❚ Pause" button turns into
   "❚❚ Pause with note" – so it is clear the note is saved together with the pause (it already worked like that, but it

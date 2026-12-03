@@ -128,6 +128,12 @@ header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(
 .menuwrap,.dd{position:relative;display:inline-block}
 .menu,.ddm{position:absolute;right:0;top:calc(100% + 4px);background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:4px;z-index:30;min-width:240px}
 .ddm{left:0;right:auto;min-width:180px}
+.ddm.up{top:auto;bottom:calc(100% + 4px)}
+.split{display:inline-flex}
+.split #cAdd:has(+ #cAddMore:not([hidden])){border-top-right-radius:0;border-bottom-right-radius:0}
+.split .ddarrow{border-top-left-radius:0;border-bottom-left-radius:0;padding-left:8px;padding-right:8px;margin-left:1px}
+#cAddMenu button{display:flex;justify-content:space-between;align-items:baseline;gap:18px;white-space:nowrap}
+.ddm button kbd{color:var(--muted);font:inherit;font-size:11px}
 .menu button,.ddm button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px;border-radius:5px;cursor:pointer}
 .menu button:hover,.ddm button:hover{background:var(--hover)}
 .menu [hidden]{display:none}
@@ -678,7 +684,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
       <div id="cBarSlot"></div>
       <textarea id="cText" rows="3" data-i18n-ph="composer.ph"></textarea>
       <div class="cbar">
-        <button class="btn primary" id="cAdd" data-i18n="composer.add"></button>
+        <div class="dd split"><button class="btn primary" id="cAdd" data-i18n="composer.add"></button><button class="btn primary ddarrow" id="cAddMore" data-i18n-title="composer.more.tip" aria-haspopup="menu">▾</button><div class="ddm up" id="cAddMenu" role="menu" hidden></div></div>
         <button class="btn" id="cFile" data-i18n="composer.file" data-i18n-title="composer.file.tip"></button>
         <button class="btn" id="cShot" data-i18n="composer.shot" data-i18n-title="composer.shot.tip"></button>
         <span class="spacer"></span>
@@ -751,7 +757,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.5-nightly.2';
+const APP_VERSION = '0.10.5-nightly.3';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1566,7 +1572,6 @@ function renderPending() {
   $('#pending').innerHTML = S.pending.map((p, i) => '<div class="pimg" title="' + esc(p.name) + '">' +
     (p.url ? '<img src="' + p.url + '" alt="">' : '<span class="fchip"><span class="fext">' + esc(extLabel(p.name)) + '</span><span class="fname">' + esc(p.name) + '</span><small>' + fmtSize(p.blob.size) + '</small></span>') +
     '<button data-rmp="' + i + '" title="' + esc(t('common.remove')) + '">×</button></div>').join('');
-  updatePauseBtn();
 }
 /* Szkic pola notatki – osobno dla każdego zadania (tekst, załączniki, „inna godzina zdarzenia”), meta 'drafts'.
    composerSync() przy pokazaniu innego zadania odkłada szkic bieżącego i wczytuje szkic nowego. */
@@ -1576,12 +1581,7 @@ function draftFromComposer() {
   return d.text.trim() || d.imgs.length || d.timeOn ? d : null;
 }
 function persistDrafts() { clearTimeout(draftTimer); draftTimer = setTimeout(() => meta('drafts', S.drafts), 400); }
-// „Pauza” → „Pauza z notatką”, gdy w polu notatki jest treść lub załącznik
-const composerHasNote = () => !!($('#cText').value.trim() || S.pending.length);
-const pauseLabel = () => t(composerHasNote() ? 'btn.pauseNote' : 'btn.pause');
-function updatePauseBtn() { const b = $('#dcontent [data-act=pause]'); if (b) b.textContent = pauseLabel(); }
 function saveDraft() {
-  updatePauseBtn();
   if (!draftFor) return;
   const d = draftFromComposer();
   if (d) S.drafts[draftFor] = d; else delete S.drafts[draftFor];
@@ -1773,10 +1773,11 @@ function renderDetail() {
   }
   $('#composer').hidden = false; composerSync(x.id);
   const i = info(x), terms = parseQuery(S.q).hl;
+  $('#cAddMore').hidden = !isOpen(i.st); $('#cAddMenu').hidden = true;
   const A = (act, label, cls, tip) => '<button class="btn ' + (cls || '') + '" data-act="' + act + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + label + '</button>';
   let acts = '';
   if (i.st !== 'running') acts += A('start', i.st === 'todo' ? t('btn.start') : t('btn.resume'), 'go', t('btn.start.tip'));
-  else acts += A('pause', pauseLabel(), 'warn', t('btn.pause.tip'));
+  else acts += A('pause', t('btn.pause'), 'warn', t('btn.pause.tip'));
   if (isOpen(i.st)) acts += A('done', t('btn.done'), 'ok', t('btn.done.tip')) + A('cancel', t('btn.cancelTask'), '');
   else acts += A('reopen', t('btn.reopen'), '');
   acts += '<div class="dd"><button class="btn" data-dd>' + t('btn.newLinked') + '</button><div class="ddm" hidden>' +
@@ -3688,6 +3689,8 @@ function cardModal(c) {
     hydrate(box);
   };
   const findB = id => c.blockers.find(b => b.id === id);
+  box.dataset.card = c.id;
+  box.addEventListener('wl-redraw', () => draw());
   box.addEventListener('click', async e => {
     const id = e.target.id;
     if (id === 'kClose') { close(); refresh(); return; }
@@ -3921,6 +3924,33 @@ document.addEventListener('keydown', e => {
   const cb = e.target.closest && e.target.closest('.cb[data-ln]');
   if (cb && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); e.stopPropagation(); mdCheck(cb); }
 }, true);
+// odhaczenie punktu w opisie zadania/karty zostawia ślad z godziną (przebieg zmiany, runbook);
+// odwrotne kliknięcie w ciągu 2 min tylko usuwa poprzedni wpis (pomyłka)
+const CHK_UNDO_MS = 120000;
+function chkEntry(list, isSys, key, item, now) {
+  const last = list[list.length - 1], other = key === 'ev.chkOn' ? 'ev.chkOff' : 'ev.chkOn';
+  const sys = isSys(last);
+  if (sys && sys[0] === other && sys[1] && sys[1].item === item && now - pt(last.time) < CHK_UNDO_MS) { list.pop(); return null; }
+  return [key, { item }];
+}
+async function chkLog(fieldId, src, ln, cb) {
+  const line = String(src).replace(/\r\n?/g, '\n').split('\n')[ln] || '';
+  const m = /^(?:\s*>)*\s*(?:[-*+]|\d+[.)])\s+\[([ xX])\]\s*(.*)$/.exec(line); if (!m) return;
+  const key = m[1] === ' ' ? 'ev.chkOff' : 'ev.chkOn', item = m[2].trim() || '…', now = Date.now();
+  if (fieldId === 'fDesc') {
+    const x = curTask(); if (!x) return;
+    const sys = chkEntry(x.events, e => e && e.sys, key, item, now);
+    if (sys) addEvent(x, 'note', now, '', null, sys);
+    await saveTask(x); renderDetail();
+  } else if (fieldId === 'kDesc') {
+    const box = cb.closest('.mbox'), c = box && S.cards.get(box.dataset.card || '');
+    if (!c) return;
+    const sys = chkEntry(c.notes, n => n && n.sys && n.parts && n.parts.length === 1 ? n.parts[0] : null, key, item, now);
+    if (sys) c.notes.push(sysNote([sys]));
+    await saveCard(c);
+    if (box) box.dispatchEvent(new Event('wl-redraw'));
+  }
+}
 // klik w ☐/☑ w sformatowanym tekście: zmiana w źródle i zapis, bez przebudowy widoku
 async function mdCheck(cb) {
   const ln = +cb.dataset.ln, v = cb.closest('.mdview'), ev = cb.closest('[data-mdev]'), kn = cb.closest('[data-mdnote]');
@@ -3929,6 +3959,7 @@ async function mdCheck(cb) {
     const nv = mdToggle(ta.value, ln); if (nv == null) return;
     ta.value = nv; ta.dataset.orig = nv; ta.dispatchEvent(new Event('change', { bubbles: true }));
     mdCbFlip(cb);
+    await chkLog(v.dataset.mdview, nv, ln, cb);
   } else if (ev) {
     const x = S.tasks.get(ev.dataset.mdtask), y = x && x.events.find(z => z.id === ev.dataset.mdev);
     if (!y || y.sys) return;
@@ -4030,6 +4061,25 @@ $('#dMain').addEventListener('click', e => {
 $('#running').addEventListener('click', e => { const c = e.target.closest('[data-goto]'); if (c) selectTask(c.dataset.goto); });
 
 $('#cAdd').addEventListener('click', () => doAction(curTask(), 'note'));
+// „Dodaj notatkę ▾”: notatka razem z akcją – wstrzymaj / wznów (rozpocznij) / zakończ
+function noteAction2(x) { if (!x) return 'note'; const st = info(x).st; return st === 'running' ? 'pause' : isOpen(st) ? 'start' : 'note'; }
+$('#cAddMore').addEventListener('click', e => {
+  e.stopPropagation();
+  const m = $('#cAddMenu'), x = curTask(); if (!x) return;
+  if (!m.hidden) { m.hidden = true; return; }
+  $$('.ddm').forEach(y => { y.hidden = true; });
+  const st = info(x).st, a2 = noteAction2(x), items = [];
+  if (a2 === 'pause') items.push(['pause', t('composer.addPause'), true]);
+  if (a2 === 'start') items.push(['start', t(st === 'todo' ? 'composer.addStart' : 'composer.addResume'), true]);
+  if (isOpen(st)) items.push(['done', t('composer.addDone'), false]);
+  if (!items.length) return;
+  m.innerHTML = items.map(([a, l, k]) => '<button role="menuitem" data-cadd="' + a + '">' + esc(l) + (k ? '<kbd>Ctrl+Shift+Enter</kbd>' : '') + '</button>').join('');
+  m.hidden = false;
+});
+$('#cAddMenu').addEventListener('click', e => {
+  const b = e.target.closest('[data-cadd]'); if (!b) return;
+  $('#cAddMenu').hidden = true; doAction(curTask(), b.dataset.cadd);
+});
 $('#cFile').addEventListener('click', () => $('#fileImg').click());
 $('#fileImg').addEventListener('change', e => { for (const f of e.target.files) addPending(f, f.name); e.target.value = ''; });
 $('#cShot').addEventListener('click', captureScreen);
@@ -4152,7 +4202,7 @@ document.addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && (e.key === 'm' || e.key === 'M')) { e.preventDefault(); padToggle(); return; }
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z') && undoFn && !/INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); undoRun(); return; }
   if (e.target.closest && e.target.closest('.pad')) return; // w notatniku pozostałe skróty nie działają
-  if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); const ae = document.activeElement, fe = ae && ae.closest ? (ae.closest('wl-dt') || ae) : ae; if (fe && /^f[A-Z]/.test(fe.id || '')) ae.blur(); const x = curTask(); doAction(x, e.shiftKey && x && info(x).st === 'running' ? 'pause' : 'note'); return; }
+  if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); const ae = document.activeElement, fe = ae && ae.closest ? (ae.closest('wl-dt') || ae) : ae; if (fe && /^f[A-Z]/.test(fe.id || '')) ae.blur(); const x = curTask(); doAction(x, e.shiftKey ? noteAction2(x) : 'note'); return; }
   const inField = /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
   if (e.key === '/' && !inField) { e.preventDefault(); if (S.view === 'kanban') { $('#kq').focus(); $('#kq').select(); } else { setView('tasks'); $('#q').focus(); $('#q').select(); } }
   if (e.key === 'Escape' && document.activeElement === $('#q')) { $('#q').value = ''; S.q = ''; renderList(); renderDetail(); }
