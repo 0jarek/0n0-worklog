@@ -3,6 +3,12 @@
 Wersje 0.x to wersje beta: format danych i interfejs mogą się jeszcze zmieniać
 (dane ze starszych wersji są przenoszone automatycznie).
 
+## 0.10.7 – 2026-12-04
+- **Nowe zadanie „rozpoczęte wcześniej”** – gdy dodajesz zadanie w trakcie albo po pracy: zaznacz „rozpoczęte wcześniej”
+  i podaj początek pracy – czas liczy się od tej godziny (zadanie dostaje taki start i datę utworzenia). Opcja
+  „już zakończone o” od razu zapisuje zadanie jako wykonane z podanym czasem pracy (bez wstrzymywania innych zadań).
+  Podpowiedź pokazuje, ile czasu się naliczy; data w przyszłości i koniec przed początkiem są odrzucane.
+
 ## 0.10.6 – 2026-12-03
 Baza wiedzy z drzewem katalogów, „Czekam na…”, rozwijany przycisk „Dodaj notatkę ▾”, klikane listy zadań ☐ z zapisem godziny
 na osi czasu. (Wersje testowe nosiły numer 0.10.5-nightly.N – 0.10.5 nie było wydane osobno.)

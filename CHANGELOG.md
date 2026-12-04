@@ -5,6 +5,12 @@
 Versions 0.x are beta: the data format and interface may still change
 (data from older versions is migrated automatically).
 
+## 0.10.7 – 2026-12-04
+- **New task "started earlier"** – when you add a task while or after working on it: tick "started earlier" and set when
+  the work began – time is counted from then (the task gets that start and creation time). "Already finished at" saves
+  the task as done straight away with the given time worked (without pausing other tasks). A hint shows how much time
+  will be counted; a future date or an end before the start is refused.
+
 ## 0.10.6 – 2026-12-03
 Knowledge base with a folder tree, "Waiting for…", the "Add note ▾" menu, clickable ☐ task lists with the time recorded on the
 timeline. (Test builds were numbered 0.10.5-nightly.N – 0.10.5 was not released on its own.)

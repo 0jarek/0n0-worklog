@@ -358,6 +358,11 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 #composer textarea{min-height:58px}
 .cbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .cbar wl-dt .dt-in{padding:2px 6px}
+.ntstart{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+#nPastBox{margin-top:6px}
+#nPastBox .f>span{display:flex;align-items:center;gap:4px}
+#nPastBox .f>span input{margin:0;height:1em;width:1em}
+#nPastHint.err{color:var(--bad,#c0392b)}
 wl-dt{display:inline-flex;align-items:stretch;vertical-align:middle;min-width:0}
 label.f wl-dt,.fields label wl-dt{display:flex}
 wl-dt .dt-in{flex:1;min-width:0;border-top-right-radius:0;border-bottom-right-radius:0;font-variant-numeric:tabular-nums}
@@ -839,7 +844,7 @@ h3.sec .cnt{text-transform:none;letter-spacing:0;font-weight:400}
 (function () {
 'use strict';
 const APP_NAME = '0n0 WorkLog';
-const APP_VERSION = '0.10.6';
+const APP_VERSION = '0.10.7';
 
 /* =========================================================================
    Narzędzia DOM + języki (teksty są w plikach lang/*.js)
@@ -1770,14 +1775,20 @@ async function doAction(x, act, opts) {
 }
 async function createTask(d) {
   const now = Date.now();
+  const from = d.start && d.startMs != null && !isNaN(d.startMs) ? Math.min(d.startMs, now) : now;
+  const to = d.start && d.endMs != null && !isNaN(d.endMs) && d.endMs > from ? Math.min(d.endMs, now) : null;
   const x = normalizeTask({
     id: 'T' + uid(), title: d.title, ticket: d.ticket, tags: d.tags, description: d.description,
-    changeDate: d.changeDate, links: d.links, cards: d.cards || [], events: [], status: 'todo', created: toStr(now), modified: ''
+    changeDate: d.changeDate, links: d.links, cards: d.cards || [], events: [], status: 'todo', created: toStr(from), modified: ''
   });
-  if (d.start) { addEvent(x, 'start', now); if (S.autoPause) await pauseOthers(x, now); }
+  if (d.start) {
+    addEvent(x, 'start', from);
+    if (to !== null) addEvent(x, 'done', to);
+    else if (S.autoPause) await pauseOthers(x, from);
+  }
   await saveTask(x);
   selectTask(x.id);
-  toast(t(d.start ? 'task.createdStarted' : 'task.created', { title: x.title }));
+  toast(t(to !== null ? 'task.createdDone' : d.start ? 'task.createdStarted' : 'task.created', { title: x.title }) + (d.start && from < now - 60000 ? ' ' + t('act.atTime', { time: fmtHM(from) }) : ''));
 }
 // usunięcie → kosz (załączniki zostają do opróżnienia kosza), pasek „Cofnij”
 async function deleteTask(x) {
@@ -2061,7 +2072,11 @@ function newTaskModal(linkTo, linkType, cardId, pre) {
       '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select id="nLinkType">' + opts + '</select> <b id="nLinkLbl" class="muted">' + t('nt.notChosen') + '</b> <button class="btn sm" id="nPick">' + t('nt.pick') + '</button> <button class="btn sm" id="nUnlink" title="' + esc(t('link.remove')) + '">×</button></div>' +
       (quick.length ? '<div class="qchips"><span class="hint">' + t('nt.recentClosed') + '</span>' + quick.map(y => '<button data-q="' + esc(y.id) + '" title="' + esc(y.title) + '">' + esc(y.title) + ' <span class="muted">' + fmtDM(info(y).end || info(y).last) + '</span></button>').join('') + '</div>' : '') +
     '</fieldset>' +
-    '<label class="chk"><input type="checkbox" id="nStart" checked> ' + t('nt.startNow') + '</label>' +
+    '<div class="ntstart"><label class="chk"><input type="checkbox" id="nStart" checked> ' + t('nt.startNow') + '</label>' +
+      '<label class="chk hint" title="' + esc(t('nt.past.tip')) + '"><input type="checkbox" id="nPast"> ' + t('nt.past') + '</label></div>' +
+    '<div id="nPastBox" hidden><div class="row2"><label class="f">' + t('nt.pastFrom') + '<wl-dt id="nFrom" type="datetime"></wl-dt></label>' +
+      '<label class="f"><span><input type="checkbox" id="nDoneOn"> ' + t('nt.pastDone') + '</span><wl-dt id="nTo" type="datetime" disabled></wl-dt></label></div>' +
+      '<div class="hint" id="nPastHint"></div></div>' +
     '<div class="mbtns"><button class="btn" id="nCancel">' + t('common.cancel') + '</button><button class="btn primary" id="nOk">' + t('nt.create') + '</button></div>',
     { onOk: () => ok() });
   const setLink = (y) => {
@@ -2087,16 +2102,49 @@ function newTaskModal(linkTo, linkType, cardId, pre) {
   };
   if ($('#nTpl', box)) $('#nTpl', box).addEventListener('change', e => applyTpl(e.target.value));
   if (pre && pre.tpl) applyTpl(pre.tpl);
+  // „rozpoczęte wcześniej” – czas pracy liczy się od podanej godziny; opcjonalnie od razu zakończone
+  const past = () => {
+    const on = $('#nPast', box).checked, dn = on && $('#nDoneOn', box).checked;
+    const a = on ? pt($('#nFrom', box).value) : NaN, b = dn ? pt($('#nTo', box).value) : NaN, now = Date.now();
+    let err = '';
+    if (on) {
+      if (isNaN(a)) err = t('nt.past.errFrom');
+      else if (a > now + 60000) err = t('nt.past.errFuture');
+      else if (dn && (isNaN(b) || b <= a)) err = t('nt.past.errTo');
+      else if (dn && b > now + 60000) err = t('nt.past.errFuture');
+    }
+    return { on, dn, a, b, err };
+  };
+  const pastUi = () => {
+    const on = $('#nPast', box).checked;
+    $('#nPastBox', box).hidden = !on;
+    $('#nStart', box).disabled = on; if (on) $('#nStart', box).checked = true;
+    $('#nTo', box).disabled = !$('#nDoneOn', box).checked;
+    const v = past(), h = $('#nPastHint', box);
+    h.classList.toggle('err', !!v.err);
+    h.textContent = !on ? '' : v.err ? v.err : v.dn ? t('nt.past.hintDone', { d: fmtDurL(v.b - v.a) }) : t('nt.past.hint', { time: (dayStart(v.a) === dayStart(Date.now()) ? '' : fmtD(v.a) + ' ') + fmtHM(v.a), d: fmtDurL(Math.max(0, Date.now() - v.a)) });
+  };
+  $('#nPast', box).addEventListener('change', e => {
+    if (e.target.checked && !$('#nFrom', box).value) $('#nFrom', box).value = toInput(Date.now() - 3600000);
+    pastUi();
+  });
+  $('#nDoneOn', box).addEventListener('change', e => {
+    if (e.target.checked && !$('#nTo', box).value) $('#nTo', box).value = toInput(Date.now());
+    pastUi();
+  });
+  for (const id of ['#nFrom', '#nTo']) { $(id, box).addEventListener('change', pastUi); $(id, box).addEventListener('input', pastUi); }
   const ok = async () => {
     const title = $('#nTitle', box).value.trim();
     if (!title) { $('#nTitle', box).focus(); return toast(t('nt.needTitle'), true); }
-    const ty = $('#nLinkType', box).value;
+    const ty = $('#nLinkType', box).value, pv = past();
+    if (pv.err) { pastUi(); return toast(pv.err, true); }
     const d = {
       title, ticket: $('#nTicket', box).value.trim(), tags: parseTags($('#nTags', box).value),
       description: $('#nDesc', box).value.trim(),
       changeDate: $('#nChange', box).value ? $('#nChange', box).value.replace('T', ' ').slice(0, 16) : '',
       links: link && ty ? [{ type: ty, id: link.id, title: link.title }] : [],
-      start: $('#nStart', box).checked,
+      start: $('#nStart', box).checked || pv.on,
+      startMs: pv.on ? pv.a : null, endMs: pv.dn ? pv.b : null,
       cards: $('#nCard', box).value ? [$('#nCard', box).value] : []
     };
     close();
